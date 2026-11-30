@@ -68,7 +68,7 @@ window.CV = {
       id: 'ft-moment',
       kicker: '[oratory] → [MOMENT] · mar → nov 2026',
       title: 'brand + site sprints for software companies',
-      role: 'project lead, design + site development',
+      role: 'project lead, design + site development support',
       body: [
         "[oratory], which became [MOMENT], sold short brand + site sprints: a few weeks from kickoff to a live site. i ran the projects and did most of the building: scoping, client calls, figma to production in next.js or astro with a real cms, then a handoff the client could run without us. over about nine months that added up to nearly 30 launched sites.",
       ],
