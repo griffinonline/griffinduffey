@@ -324,6 +324,11 @@
 
 /* Reduced motion: one calm finished frame, no loops. */
 .v-sheaf .vs-root.still *, .v-sheaf .vs-root.still *::before, .v-sheaf .vs-root.still *::after { animation: none !important; transition: none !important; }
+/* Reduced motion: still plays, but things fade in place instead of sliding,
+   and the chat jumps to its new bottom instead of scrolling. */
 @media (prefers-reduced-motion: reduce) {
-  .v-sheaf .vs-canvas *, .v-sheaf .vs-canvas *::before, .v-sheaf .vs-canvas *::after { animation: none !important; transition: none !important; }
+  .v-sheaf .vs-canvas *, .v-sheaf .vs-canvas *::before, .v-sheaf .vs-canvas *::after { transition-property: opacity, color, background-color, border-color !important; }
+  .v-sheaf .vs-new, .v-sheaf .vs-turn, .v-sheaf .vs-row, .v-sheaf .vs-steps .vs-summary,
+  .v-sheaf .vs-toast, .v-sheaf .vs-push, .v-sheaf .vs-turn.folded .vs-rows { transform: none !important; }
+  .v-sheaf .vs-chat.sent .vs-send { transform: none; }
 }

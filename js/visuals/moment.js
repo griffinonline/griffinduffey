@@ -16,8 +16,8 @@
 //
 // Each scene is a pure function of time (frame(t)): the page is laid out at a
 // fixed design width, scaled to the stage, and auto-scrolled by transform.
-// Pausing (off-screen / hidden tab), looping and the reduced-motion still frame
-// all come from that one code path.
+// Pausing (off-screen / hidden tab), looping and the reduced-motion "calm"
+// version all come from that one code path.
 window.CVVisuals = window.CVVisuals || {};
 
 (function () {
@@ -28,6 +28,26 @@ window.CVVisuals = window.CVVisuals || {};
   const lerp = (a, b, p) => a + (b - a) * p;
   const on = (el, c, v) => { if (el && el.classList.contains(c) !== !!v) el.classList.toggle(c, !!v); };
   const txt = (el, s) => { if (el && el.textContent !== s) el.textContent = s; };
+
+  // Reduced motion ("calm"): the demos still play, minus the big movement.
+  // Scrolls become a jump halfway through each move, hidden by a quick fade
+  // (calmFade), and the cursor stays hidden.
+  function stepped(keys, t) {
+    if (t <= keys[0][0]) return keys[0][1];
+    for (let i = 1; i < keys.length; i++) {
+      if (t <= keys[i][0]) return t < (keys[i - 1][0] + keys[i][0]) / 2 ? keys[i - 1][1] : keys[i][1];
+    }
+    return keys[keys.length - 1][1];
+  }
+  // 1 normally, dipping to 0 around each jump (±0.3s).
+  function calmFade(keys, t) {
+    let o = 1;
+    for (let i = 1; i < keys.length; i++) {
+      if (Math.abs(keys[i][1] - keys[i - 1][1]) < 1) continue;
+      o = Math.min(o, clamp(Math.abs(t - (keys[i - 1][0] + keys[i][0]) / 2) / 0.3));
+    }
+    return o;
+  }
 
   // Piecewise eased interpolation through [time, value] keys.
   function keyed(keys, t) {
@@ -117,13 +137,14 @@ window.CVVisuals = window.CVVisuals || {};
     ctx.reveal = (k) => { const b = ctx.pos[k]; return b ? Math.max(0, b.y + b.h - ctx.vh + 16) : 0; };
     ctx.scrollAt = (t) => {
       const max = Math.max(0, (ctx.pageH || 0) - ctx.vh);
-      return Math.min(max, keyed(ctx.scrollKeys, t));
+      return Math.min(max, RM.matches ? stepped(ctx.scrollKeys, t) : keyed(ctx.scrollKeys, t));
     };
 
     function render(t) {
       ctx.t = t;
       const y = ctx.scrollAt(t);
       ctx.page.style.transform = `translate3d(0,${-y.toFixed(2)}px,0)`;
+      ctx.page.style.opacity = RM.matches ? calmFade(ctx.scrollKeys, t).toFixed(3) : '';
       // cursor: eased between keyframes, each glued to its element while the page scrolls
       const ks = spec.cursor;
       let i = ks.findIndex((k) => k.t > t);
@@ -149,12 +170,11 @@ window.CVVisuals = window.CVVisuals || {};
       schedule();
     };
     const schedule = () => {
-      if (RM.matches) { stop(); render(spec.still); return; }
       if (!raf && inView && !document.hidden) raf = requestAnimationFrame(tick);
     };
     const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; };
     const onVis = () => { if (!stage.isConnected) return cleanup(); if (document.hidden) stop(); else schedule(); };
-    const onRM = () => { stop(); if (!RM.matches) ctx.t = 0; schedule(); };
+    const onRM = () => { render(ctx.t); };
 
     const ro = window.ResizeObserver ? new ResizeObserver(() => layout()) : null;
     const io = window.IntersectionObserver ? new IntersectionObserver((es) => {
@@ -173,7 +193,7 @@ window.CVVisuals = window.CVVisuals || {};
     if (io) io.observe(stage); else inView = true;
     document.addEventListener('visibilitychange', onVis);
     RM.addEventListener && RM.addEventListener('change', onRM);
-    if (!RM.matches) ctx.t = 0;
+    ctx.t = 0;
     stage.__vmSeek = (t) => render(((t % spec.loop) + spec.loop) % spec.loop); // test hook
     requestAnimationFrame(() => { layout(); schedule(); });
     // fonts can shift measurements a hair after first paint
@@ -440,7 +460,7 @@ window.CVVisuals = window.CVVisuals || {};
       <section class="l-feat" data-k="feat">
         <p class="l-eyebrow">FEATURES</p>
         <h2>Let Less handle the wrangle</h2>
-        <div class="l-tabs"><span class="l-tab on" data-k="tabget">Get the data</span><span class="l-tab">Work the data</span><span class="l-tab l-hide-n">Send the data out</span><span class="l-tab" data-k="tabref">Refresh the data</span><i class="l-tabhl"></i></div>
+        <div class="l-tabs" data-k="ltabs"><span class="l-tab on" data-k="tabget">Get the data</span><span class="l-tab">Work the data</span><span class="l-tab l-hide-n">Send the data out</span><span class="l-tab" data-k="tabref">Refresh the data</span><i class="l-tabhl"></i></div>
         <div class="l-panels" data-k="panels">
           <div class="l-panel l-p-get on">
             <div class="l-ptext">
@@ -480,7 +500,10 @@ window.CVVisuals = window.CVVisuals || {};
       const pipe = c.pos.pipe ? c.pos.pipe.y : 300;
       const top = c.reveal('cta');
       const pipeStop = Math.max(0, pipe + (c.pos.pipe ? c.pos.pipe.h : 200) - c.vh + 30);
-      const feat = c.fit('feat', 'panels', 52, 6);
+      // If the panels don't fit under the heading (phones), scroll past the
+      // heading to the tabs instead of leaving it half cut off.
+      let feat = c.fit('feat', 'panels', 52, 6);
+      if (c.pos.feat && c.pos.ltabs && feat > c.pos.feat.y - 58 + 1) feat = Math.max(0, c.pos.ltabs.y - 58);
       return [[0, top], [3.1, top], [4.1, pipeStop], [5.9, pipeStop], [6.9, feat], [13.7, feat], [14.8, top]];
     },
     cursor: [

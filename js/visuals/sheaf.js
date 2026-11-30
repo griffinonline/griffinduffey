@@ -6,8 +6,8 @@
 // line, the reply streams in, and a "done" notice lands on the laptop and the
 // phone. Tokens, icons and type are copied from the real app (sheaf/public).
 //
-// The scene is a pure function of time (render(t)), so pausing, looping and the
-// reduced-motion still frame all fall out of one code path. Everything is laid
+// The scene is a pure function of time (render(t)), so pausing and looping fall
+// out of one code path. Reduced motion still plays; sheaf.css swaps slides for fades. Everything is laid
 // out at a fixed design size and scaled to the stage with a transform.
 window.CVVisuals = window.CVVisuals || {};
 
@@ -20,7 +20,6 @@ window.CVVisuals = window.CVVisuals || {};
     s5: 9.7, fold: 10.6, reply: 11.0, replyEnd: 13.0,
     done: 13.3, toast: 13.7, toastOut: 17.7, fadeOut: 18.2,
   };
-  const STILL = 15; // the reduced-motion frame
 
   const PROMPT = 'make the pricing table responsive and run the tests';
   const REPLY = 'Done. Under 640px the pricing table now stacks into a single column, and the feature list wraps with it instead of overflowing. All 42 tests pass.';
@@ -387,14 +386,12 @@ window.CVVisuals = window.CVVisuals || {};
     }
     function schedule() {
       if (raf || destroyed) return;
-      if (!visible || document.hidden || reduce.matches) return;
+      if (!visible || document.hidden) return;
       raf = requestAnimationFrame((n) => { last = n; raf = requestAnimationFrame(frame); });
     }
     function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
-    function onMotion() {
-      if (reduce.matches) { stop(); t = STILL; render(t, true); root.classList.add('still'); }
-      else { root.classList.remove('still'); schedule(); }
-    }
+    // Reduced motion keeps playing; sheaf.css swaps slides for fades.
+    function onMotion() { render(t, true); }
     function onVis() { if (document.hidden) stop(); else schedule(); }
 
     const ro = new ResizeObserver(() => layout());
@@ -427,7 +424,6 @@ window.CVVisuals = window.CVVisuals || {};
     const api = { destroy, seek(x) { held = true; t = x; render(t, true); }, play() { held = false; } };
     stage.__vsheaf = api;
 
-    if (reduce.matches) { t = STILL; root.classList.add('still'); }
     layout();
     render(t, true);
   };

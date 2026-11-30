@@ -9,8 +9,8 @@
 //                 row to PAID. Columns mirror scripts/orders-sheet.gs in
 //                 votive-site. Cafe names and amounts are made up.
 //
-// Both pause off-screen and in hidden tabs and show one still frame for
-// prefers-reduced-motion. votive-system draws on a fixed design canvas scaled
+// Both pause off-screen and in hidden tabs. Under prefers-reduced-motion they
+// still play, with fades instead of movement (votive.css). votive-system draws on a fixed design canvas scaled
 // to the stage; votive-brand lazy-loads its images when the stage gets close.
 window.CVVisuals = window.CVVisuals || {};
 (() => {
@@ -157,8 +157,9 @@ window.CVVisuals = window.CVVisuals || {};
       cleanup.push(() => { ioNear.disconnect(); ioOn.disconnect(); });
     } else { near = true; vis(true); }
 
-    if (still) el.classList.add('vv-still');
-    else loop(el, (t) => show(Math.floor(t / HOLD) % PIECES.length), cleanup);
+    // Reduced motion: the 3d scans and nav logo stay on their still frame,
+    // but the pieces still cycle (a crossfade, not movement).
+    loop(el, (t) => show(Math.floor(t / HOLD) % PIECES.length), cleanup);
     el._vvDestroy = () => { cleanup.forEach((fn) => fn()); el._vvDestroy = null; };
   };
 
@@ -399,7 +400,8 @@ window.CVVisuals = window.CVVisuals || {};
       } else put(packet, 'opacity', '0');
     }
 
-    if (reduce()) { el.classList.add('vv-still'); draw(PACK_AT - 0.4); return; }
+    // Reduced motion plays too: votive.css hides the travelling packet and
+    // turns slides into fades.
     loop(el, (ms) => draw(ms / 1000), cleanup);
     el._vvDestroy = () => { cleanup.forEach((fn) => fn()); el._vvDestroy = null; };
   };

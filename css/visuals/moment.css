@@ -403,3 +403,10 @@
    typed text sits on top of it, so the box never grows while typing. */
 .v-g360 .g-ghost { visibility: hidden; display: block; }
 .v-g360 .g-typed { position: absolute; left: 9px; right: 9px; top: 7px; }
+
+/* Reduced motion: the demos still play (moment.js jumps the page with a quick
+   fade instead of scrolling, and hides the cursor); here, slides become fades. */
+@media (prefers-reduced-motion: reduce) {
+  .v-moment .vm-canvas *, .v-moment .vm-canvas *::before, .v-moment .vm-canvas *::after { transition-property: opacity, color, background-color, border-color, box-shadow, max-width, padding !important; }
+  .v-moment .vm-cursor { display: none; }
+}
