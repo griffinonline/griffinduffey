@@ -9,7 +9,13 @@
      <= 900px   the moment + oratory table turns into cards
      <= 720px   phone: everything stacks, no timeline chart */
 
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital@0;1&display=swap');
+@font-face {
+  font-family: 'ABC Areal';
+  src: url('/assets/fonts/ABCArealVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --bg: #efefef;
@@ -23,7 +29,7 @@
   --row: 1.5rem;
   --gutter: 2.75rem;
   --month: 2.5rem;
-  --font: 'Arial Narrow', 'Archivo Narrow', Arial, sans-serif;
+  --font: 'Arial Narrow', 'ABC Areal', Arial, sans-serif; /* Areal only downloads where Arial Narrow isn't installed (phones) */
 }
 
 *,
