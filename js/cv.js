@@ -258,25 +258,13 @@
   }, true);
   window.addEventListener('resize', () => { if (!hatPop.hidden) { hatPop.hidden = true; hatOn = null; } });
 
-  // Last.fm: top albums this week (falls back to the latest track).
-  async function loadListening(ul) {
-    const lf = CV.lastfm;
-    if (!lf || !ul) return;
-    const api = (method, extra) => fetch(`https://ws.audioscrobbler.com/2.0/?method=${method}&user=${lf.user}&api_key=${lf.key}&format=json&${extra}`).then((r) => r.json());
-    try {
-      const d = await api('user.gettopalbums', 'period=1month&limit=4');
-      const art = (imgs) => { const pick = (imgs || []).find((i) => i.size === 'large' && i['#text']) || (imgs || []).find((i) => i['#text']); return pick ? pick['#text'] : ''; };
-      let rows = ((d.topalbums || {}).album || []).map((a) => [a.name, a.artist && a.artist.name, a.url, art(a.image)]);
-      if (!rows.length) {
-        const r = await api('user.getrecenttracks', 'limit=1');
-        rows = ((r.recenttracks || {}).track || []).slice(0, 1).map((t) => [t.name, t.artist && t.artist['#text'], t.url, art(t.image)]);
-      }
-      ul.innerHTML = rows.length
-        ? rows.map(([n, a, u, img]) => `<li><a class="alb" href="${esc(u)}" target="_blank" rel="noopener noreferrer" data-tip="${esc(n)}${a ? `, ${esc(a)}` : ''}">${img ? `<img src="${esc(img)}" alt="${esc(n)}, ${esc(a || '')}" loading="lazy">` : `<span class="alb-blank">${esc(n)}</span>`}</a></li>`).join('')
-        : '<li class="muted">nothing lately</li>';
-    } catch (e) {
-      ul.innerHTML = '<li class="muted">last.fm is quiet</li>';
-    }
+  // Top albums: a hand-kept list in cv-data.js (Last.fm's API is Pro-only since 12/1/2026).
+  function loadListening(ul) {
+    const rows = CV.listening || [];
+    if (!ul) return;
+    ul.innerHTML = rows.length
+      ? rows.map(([n, a, u, img]) => `<li><a class="alb" href="${esc(u)}" target="_blank" rel="noopener noreferrer" data-tip="${esc(n)}${a ? `, ${esc(a)}` : ''}">${img ? `<img src="${esc(img)}" alt="${esc(n)}, ${esc(a || '')}" loading="lazy">` : `<span class="alb-blank">${esc(n)}</span>`}</a></li>`).join('')
+      : '<li class="muted">nothing lately</li>';
   }
 
   // Album names on hover, with no delay (a native title tooltip waits ~1s).
