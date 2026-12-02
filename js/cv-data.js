@@ -39,12 +39,12 @@ window.CV = {
   // Pro-only on 12/1/2026) + links elsewhere.
   bookCall: '', // check: Griffin's cal.com (or similar) booking link; empty = email fallback
   reading: [['2666', 'roberto bolaño', '/assets/cv/book-2666.webp']], // cover: Open Library (Griffin's Anagrama edition)
-  // [album, artist, link, cover]. Covers: 500px from Deezer, saved in assets/cv/albums/.
+  // [album, artist, cover]. Name shows on hover (no link). Covers: 500px from Deezer, saved in assets/cv/albums/.
   listening: [
-    ['stereo', 'paul westerberg', 'https://www.last.fm/music/Paul+Westerberg/Stereo', '/assets/cv/albums/westerberg-stereo.jpg'],
-    ['split second', 'renny conti', 'https://www.last.fm/music/Renny+Conti/Split+Second', '/assets/cv/albums/conti-split-second.jpg'],
-    ['rocket', 'alex g', 'https://www.last.fm/music/Alex+G/Rocket', '/assets/cv/albums/alex-g-rocket.jpg'],
-    ['all set the bone', 'greg freeman', 'https://www.last.fm/music/Greg+Freeman/All+Set+The+Bone', '/assets/cv/albums/freeman-all-set-the-bone.jpg'],
+    ['stereo', 'paul westerberg', '/assets/cv/albums/westerberg-stereo.jpg'],
+    ['split second', 'renny conti', '/assets/cv/albums/conti-split-second.jpg'],
+    ['rocket', 'alex g', '/assets/cv/albums/alex-g-rocket.jpg'],
+    ['all set the bone', 'greg freeman', '/assets/cv/albums/freeman-all-set-the-bone.jpg'],
   ],
   elsewhere: [
     ['email', '@nav'], // reuses the email link from nav above

@@ -263,7 +263,8 @@
     const rows = CV.listening || [];
     if (!ul) return;
     ul.innerHTML = rows.length
-      ? rows.map(([n, a, u, img]) => `<li><a class="alb" href="${esc(u)}" target="_blank" rel="noopener noreferrer" data-tip="${esc(n)}${a ? `, ${esc(a)}` : ''}">${img ? `<img src="${esc(img)}" alt="${esc(n)}, ${esc(a || '')}" loading="lazy">` : `<span class="alb-blank">${esc(n)}</span>`}</a></li>`).join('')
+      // Not links: tabindex lets a tap or Tab focus one, which shows its name.
+      ? rows.map(([n, a, img]) => `<li><span class="alb" tabindex="0" data-tip="${esc(n)}${a ? `, ${esc(a)}` : ''}">${img ? `<img src="${esc(img)}" alt="${esc(n)}, ${esc(a || '')}" loading="lazy">` : `<span class="alb-blank">${esc(n)}</span>`}</span></li>`).join('')
       : '<li class="muted">nothing lately</li>';
   }
 
