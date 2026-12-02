@@ -217,6 +217,11 @@
 .v-g360 .narrow .g-hero .g-cta { margin-top: 16px; }
 .v-g360 .narrow .g-chips { min-height: 96px; }
 .v-g360 .narrow .g-hero { min-height: calc(var(--vh) - 46px); }
+/* short canvas (wide but not tall enough for the hero): compact it like phones */
+.v-g360 .short .g-chip:nth-child(4), .v-g360 .short .g-hero p { display: none; }
+.v-g360 .short .g-hero .g-cta { margin-top: 16px; }
+.v-g360 .short .g-chips { min-height: 96px; margin: 12px 0 6px; }
+.v-g360 .short .g-hero { min-height: calc(var(--vh) - 46px); }
 .v-g360 .narrow .g-prod { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 20px 16px; }
 .v-g360 .narrow .g-prod .g-p, .v-g360 .narrow .g-row { display: none; }
 .v-g360 .narrow .g-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
