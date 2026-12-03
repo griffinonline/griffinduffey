@@ -142,7 +142,7 @@ window.CV = {
   // Month zoom shows months back to here; older time folds into "earlier".
   monthsFrom: '2024-01',
   nav: [
-    ['email', 'mailto:griffinbennettduffey@gmail.com?subject=work'],
+    ['email', 'mailto:hey@griffinduffey.com?subject=work'],
     ['print', '#print'],
   ],
 
