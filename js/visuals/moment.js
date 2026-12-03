@@ -113,7 +113,11 @@ window.CVVisuals = window.CVVisuals || {};
       ctx.canvas.style.height = ctx.vh + 'px';
       ctx.canvas.style.transform = `scale(${ctx.scale})`;
       ctx.canvas.style.setProperty('--vh', ctx.vh + 'px');
+      // A spec can ask for a compact layout when its first screen doesn't fit
+      // (g360: a wide but short stage pushed the hero tags under the nav).
+      on(ctx.canvas, 'short', false);
       measure();
+      if (spec.compact && spec.compact(ctx)) { on(ctx.canvas, 'short', true); measure(); }
       spec.measure && spec.measure(ctx);
       ctx.scrollKeys = spec.scroll(ctx);
       render(ctx.t);
@@ -235,6 +239,8 @@ window.CVVisuals = window.CVVisuals || {};
 
   window.CVVisuals.g360 = (stage) => mount(stage, {
     name: 'g360', url: 'g360technologies.com', loop: G.loop, still: 9.2,
+    // Compact only when scrolling the button into view would hide the top tag under the nav.
+    compact: (c) => { const k = c.pos.chip1; return !!k && k.y - c.reveal('cta') < 46 + 6; },
     label: 'Animated recreation of the G360 Technologies website: the hero, PromptVault masking sensitive data in a prompt, and RepoAudit findings.',
     nav: `<header class="g-nav">${G_LOGO}<nav><span>Products${CHEV}</span><span>Services${CHEV}</span><span class="g-hide-n">Company${CHEV}</span></nav><span class="g-btn g-btn-o" data-k="navcta">Book a demo${ARROW}</span></header>`,
     page: `
@@ -243,7 +249,7 @@ window.CVVisuals = window.CVVisuals || {};
           <path d="M-40 120 Q300 -40 640 120" /><path d="M-40 250 Q300 90 640 250" /><path d="M-40 380 Q300 220 640 380"/><path d="M300 0V330" />
         </svg>
         <div class="g-chips">
-        <span class="g-chip" style="left:44%;top:14%">${G_ICONS.alert}Sensitive data at risk</span>
+        <span class="g-chip" data-k="chip1" style="left:44%;top:14%">${G_ICONS.alert}Sensitive data at risk</span>
         <span class="g-chip" style="left:5%;top:35%">${G_ICONS.eyeoff}Untracked AI interaction</span>
         <span class="g-chip" style="left:52%;top:57%">${G_ICONS.branch}Code path never tested</span>
         <span class="g-chip" style="left:17%;top:80%">${G_ICONS.bug}Hidden code vulnerability</span>
