@@ -125,7 +125,7 @@ window.CV = {
   facts: [
     ['currently based in', 'greenville, sc'],
     ['previously at', '[MOMENT] @otw'], // @otw = the open-to-work note (cv.js)
-    ['skills:', 'figma · web dev (next.js, astro, sanity) · ai-native building · client success · project leadership · brand + identity · integrations + automations'],
+    ['skills:', 'figma · web dev (next.js, astro, sanity, webflow, framer) · ai-native building · client success · project leadership · brand + identity · integrations + automations'],
     ['good fit for:', '@hats'],
   ],
   // The 'good fit for' titles. Hovering one shows the work that fits it.
