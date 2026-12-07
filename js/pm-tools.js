@@ -249,7 +249,8 @@ window.CVVisuals = window.CVVisuals || {};
       const w = el.clientWidth, h = el.clientHeight;
       if (!w || !h) return;
       const k = Math.min(w / W, h / H);
-      canvas.style.transform = `translate(${((w - W * k) / 2).toFixed(1)}px, 0) scale(${k.toFixed(4)})`;
+      // right-aligned so the window's edge lines up with the stage tabs above it
+      canvas.style.transform = `translate(${(w - W * k).toFixed(1)}px, 0) scale(${k.toFixed(4)})`;
     };
     if (window.ResizeObserver) new ResizeObserver(fit).observe(el);
     fit();
