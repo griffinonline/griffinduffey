@@ -291,8 +291,8 @@ h1 { font-size: inherit; font-weight: normal; }
 }
 
 /* ======================================================================
-   Intro (moment + oratory tab): one paragraph in a merged cell, set larger
-   than the sheet so it reads first.
+   Intro (moment + oratory tab): one paragraph in a merged cell, at the
+   sheet's own text size.
    ====================================================================== */
 .intro .trow.para { height: auto; }
 .intro .para > .cell { height: auto; }
@@ -300,17 +300,17 @@ h1 { font-size: inherit; font-weight: normal; }
   flex: 1 1 auto;
   display: block;
   white-space: normal;
-  font-size: 1.375rem;
-  line-height: 1.5;
-  /* ~70ch measure, the rest of the merged cell stays empty */
-  padding: 1.75rem max(2rem, calc(100% - 70ch - 2rem)) 2rem 2rem;
+  font-size: inherit;
+  line-height: 1.45;
+  /* body size like the rest of the sheet; ~75ch measure, the rest of the merged cell stays empty */
+  padding: 0.9rem max(0.8rem, calc(100% - 75ch - 0.8rem)) 1rem 0.8rem;
 }
 .intro .para .gutter { align-self: stretch; width: var(--gutter); flex: none; }
 @media (max-width: 900px) {
-  .intro .para p.cell { font-size: 1.1875rem; padding: 1.25rem 1.25rem 1.5rem; }
+  .intro .para p.cell { padding: 0.8rem 0.8rem 0.9rem; }
 }
 @media (max-width: 720px) {
-  .intro .para p.cell { font-size: 1.0625rem; line-height: 1.45; padding: 1rem 0.9rem 1.15rem; }
+  .intro .para p.cell { padding: 0.7rem 0.8rem 0.8rem; }
 }
 
 /* ======================================================================

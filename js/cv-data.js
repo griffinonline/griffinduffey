@@ -167,7 +167,7 @@ window.CV = {
       // One paragraph, [oratory] / [moment] become links (see cv.js `rich`).
       // check: "in the fall of 2026" (the rebrand) and "march to november
       // 2026" (my dates there) aren't confirmed yet.
-      intro: '[oratory] was a design studio making brands and websites for ai and software companies. in the fall of 2026 it became [MOMENT], a rebrand, not a second studio, selling short brand + site sprints. i was project lead and the client contact on most of these projects, the main builder on six (marked below) and a contributor to the build on others. under the projects: how i ran them, and the studio dashboards i built. i was there from march to november 2026, when the team reset. projects still starting then say how far i got.',
+      intro: '[oratory] was a design studio making brands and websites for ai and software companies. in the fall of 2026 it rebranded to [MOMENT], offering the same service: brand + site sprints. i was technical project manager and main point of contact on all of these projects, and routinely worked inside them too, doing design and development.',
       groups: [
         { section: 'moment + oratory', label: 'client projects', kind: 'client' },
         { section: 'moment + oratory', label: 'how i ran projects', kind: 'internal' },
