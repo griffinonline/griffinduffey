@@ -201,7 +201,7 @@ window.CVVisuals = window.CVVisuals || {};
   const handoff = () => `
     <div class="ho">
       <div class="ho-call">
-        <div class="ho-tiles"><span class="ho-t"><img src="/assets/pm/griffin-avatar.png" alt=""></span>${[['D', '#7a5af8'], ['M', '#0e7490']].map(([t, c], i) => `<span class="ho-t${i === 0 ? ' talk' : ''}"><b style="--c:${c}">${t}</b></span>`).join('')}</div>
+        <div class="ho-tiles"><span class="ho-t"><img src="/assets/pm/griffin-avatar.png" alt=""><em>Griffin</em></span>${[['D', '#7a5af8', 'Dana · Acme'], ['M', '#0e7490', 'Marcus · Acme']].map(([t, c, n], i) => `<span class="ho-t${i === 0 ? ' talk' : ''}"><b style="--c:${c}">${t}</b><em>${n}</em></span>`).join('')}</div>
         <div class="ho-chat"><p class="ho-ch">In-call messages</p>
           <div class="ho-m" style="--d:0"><b>Griffin</b><span>Here’s your repo. It’s yours now:</span>
             <a class="ho-gh">${I.gh}<span><b>acme/acme-site</b><em>Next.js + Sanity · main</em></span></a></div>
