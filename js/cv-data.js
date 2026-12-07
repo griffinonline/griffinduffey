@@ -574,9 +574,9 @@ window.CV = {
         // Facts match the resume (career/resume-pm.md); add nothing it doesn't say.
         {
           id: 'pm-practice', title: 'Project management', sub: 'Project lead', year: 2026, start: '2026-03', end: '2026-11', kind: 'internal',
-          what: 'fixed sprints, usually 6–8 projects at once', studio: 'moment', type: 'how i ran projects', status: 'every project', see: 'examples on request',
+          what: 'fixed sprints, up to 12 projects at a time', studio: 'moment', type: 'how i ran projects', status: 'every project', see: 'examples on request',
           body: [
-            'Each project ran as a fixed sprint: scoping, kickoff, weekly check-ins, approval gates, launch and handoff. Usually 6–8 were active at once, up to 15 at peak.',
+            'Each project ran as a fixed sprint: scoping, kickoff, weekly check-ins, approval gates, launch and handoff. I ran up to 12 at a time.',
             'The team was a 5-person core plus a rotating bench of contract designers and developers, fully async across time zones. I turned each day\'s decisions into briefs anyone could pick up cold.',
           ],
           links: [],
