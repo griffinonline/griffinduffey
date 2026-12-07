@@ -2,7 +2,7 @@
 //
 //   next:  → ↓ PageDown Space Enter, wheel/trackpad flick, swipe left, bar arrow
 //   back:  ← ↑ PageUp Shift+Space, swipe right
-//   jump:  1–9, Home / End, a sheet tab, or #3 in the URL (deep links)
+//   jump:  1–9 (0 = 10), Home / End, a sheet tab, or #3 in the URL (deep links)
 //   all slides:  O (or the grid button) shrinks the deck into a 3 x 3 grid on
 //          the same stage; arrows move the pick, Enter / click opens, Esc closes.
 //
@@ -20,6 +20,7 @@
   const N = slides.length;
   const phone = window.matchMedia('(max-width: 720px) and (orientation: portrait)');
 
+  const COLS = N > 9 ? 4 : 3;
   let cur = -1;
   let grid = false;
   let pick = 0;
@@ -28,8 +29,12 @@
   const tabs = slides.map((s, i) => {
     s.id = 's' + (i + 1);
     s.setAttribute('aria-roledescription', 'slide');
-    s.style.setProperty('--c', i % 3);
-    s.style.setProperty('--r', Math.floor(i / 3));
+    // all-slides grid: COLS across, rows centered on the stage
+    const rows = Math.ceil(N / COLS), g = 0.03, sc = Math.min((1 - (COLS - 1) * g) / COLS, (1 - (rows - 1) * g) / rows);
+    const top = (1 - (rows * sc + (rows - 1) * g)) / 2;
+    s.style.setProperty('--gx', ((i % COLS) * (sc + g) * 100).toFixed(3) + '%');
+    s.style.setProperty('--gy', ((top + Math.floor(i / COLS) * (sc + g)) * 100).toFixed(3) + '%');
+    s.style.setProperty('--gs', sc.toFixed(4));
     s.querySelectorAll('[data-in]').forEach((el, j) => el.style.setProperty('--i', j));
     const a = document.createElement('a');
     a.className = 'b-tab';
@@ -190,11 +195,11 @@
     if (k === '?') { e.preventDefault(); help.classList.contains('on') ? hideHelp(false) : showHelp(); return; }
     if (k === 'Escape' && help.classList.contains('on') && !grid) { hideHelp(false); return; }
     if (grid) {
-      const moves = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 3, ArrowUp: -3 };
+      const moves = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: COLS, ArrowUp: -COLS };
       if (k in moves) { e.preventDefault(); pick = Math.max(0, Math.min(N - 1, pick + moves[k])); markPick(); return; }
       if (k === 'Enter' || k === ' ') { e.preventDefault(); closeGrid(pick); return; }
       if (k === 'Escape' || k === 'o' || k === 'O') { e.preventDefault(); closeGrid(cur); return; }
-      if (/^[1-9]$/.test(k) && +k <= N) { closeGrid(+k - 1); return; }
+      if (/^[0-9]$/.test(k) && (+k || 10) <= N) { closeGrid((+k || 10) - 1); return; }
       return;
     }
     // Let links and buttons keep Enter / Space
@@ -208,7 +213,7 @@
     } else if (k === 'Home') { e.preventDefault(); go(0); }
     else if (k === 'End') { e.preventDefault(); go(N - 1); }
     else if (k === 'o' || k === 'O' || k === 'Escape') { if (k !== 'Escape' || grid) { e.preventDefault(); toggleGrid(); } }
-    else if (/^[1-9]$/.test(k) && +k <= N) go(+k - 1);
+    else if (/^[0-9]$/.test(k) && (+k || 10) <= N) go((+k || 10) - 1);
   });
 
   function canScroll(el, dir) {

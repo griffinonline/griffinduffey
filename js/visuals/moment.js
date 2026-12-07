@@ -736,4 +736,173 @@ window.CVVisuals = window.CVVisuals || {};
       c.badges.forEach((b, i) => on(b, 'show', t >= M.ent + 0.4 + i * 0.25 || t < 0));
     },
   });
+  // ======================================================================
+  // Peec: the sales deck system, shown as a design-file canvas (the decks
+  // are internal, so the slides are abstract: no client copy). Slide types
+  // land, review comments pile up, a font check catches Inter vs Geist,
+  // then the sprint's review timeline runs.
+  // ======================================================================
+  const P = { loop: 15.6, slides: 0.4, pins: 4.4, qa: 8.6, swap: 10.0, tl: 11.8 };
+  const P_SLIDES = [
+    ['title', '01 · title'], ['feature', '02 · feature'], ['chart', '03 · product chart'], ['quote', '04 · customer quote'], ['close', '05 · closing'],
+  ];
+  // comment pins: [slide index, x %, y %]
+  const P_PINS = [[0, 70, 30], [0, 22, 74], [1, 60, 20], [1, 82, 66], [1, 30, 52], [2, 46, 30], [2, 76, 72], [2, 18, 60], [3, 64, 40], [3, 30, 78], [4, 50, 30], [4, 78, 70]];
+  const P_TL = [['day 1', 'kickoff'], ['day 2', 'timeline'], ['day 4', 'first review'], ['day 8', 'sync'], ['day 12', 'check-in']];
+  const slideBody = (kind) => ({
+    title: '<i class="p-k">sales deck</i><i class="p-h p-h1"></i><i class="p-h p-h2"></i><i class="p-mark"></i>',
+    feature: '<i class="p-h p-h3"></i><i class="p-ln"></i><i class="p-ln p-s"></i><i class="p-img"></i>',
+    chart: '<i class="p-h p-h3"></i><span class="p-bars">' + [38, 52, 46, 70, 64, 88].map((h) => `<b style="--h:${h}%"></b>`).join('') + '</span>',
+    quote: '<i class="p-q">“</i><i class="p-ln p-l2"></i><i class="p-ln p-l2 p-s"></i><i class="p-who"></i>',
+    close: '<i class="p-h p-h1 p-c"></i><i class="p-btn"></i>',
+  }[kind]);
+
+  window.CVVisuals.peec = (stage) => mount(stage, {
+    name: 'peec', url: 'figma.com · peec sales deck', loop: P.loop, still: 9.4,
+    label: 'Animated sketch of the Peec sales deck system in a design file: five core slide types land, review comments pile up to 111 open threads, a font check swaps Inter for Geist, and the two-week review timeline runs.',
+    nav: `<header class="p-bar"><span class="p-tools"><i></i><i></i><i></i></span><span class="p-file">Peec sales deck · core slide types</span><span class="p-threads" data-k="threads"><i></i><b class="p-tc">0</b> open threads</span></header>`,
+    page: `
+      <div class="p-canvas">
+        <div class="p-grid">
+          ${P_SLIDES.map(([k, lab], i) => `<figure class="p-slide p-${k}" data-k="ps${i}"><figcaption>${lab}</figcaption><div class="p-frame">${slideBody(k)}</div></figure>`).join('')}
+          <aside class="p-insp" data-k="insp">
+            <p class="p-ih">text · slide title</p>
+            <div class="p-font"><span>font</span><b class="p-fname">Inter</b><i class="p-flag">product uses geist</i></div>
+            <div class="p-font"><span>weight</span><b>Medium</b></div>
+            <div class="p-font"><span>size</span><b>64</b></div>
+          </aside>
+        </div>
+        <div class="p-pins">${P_PINS.map(([s, x, y]) => `<i class="p-pin" data-s="${s}" style="--x:${x};--y:${y}"></i>`).join('')}</div>
+        <div class="p-tl" data-k="tl">${P_TL.map(([d, l]) => `<span><b>${d}</b>${l}</span>`).join('')}<i class="p-tlbar"><i></i></i></div>
+      </div>`,
+    scroll: () => [[0, 0]],
+    cursor: [
+      { t: 0.6, at: [520, 330] }, { t: 4.6, at: 'ps1', ax: 0.6, ay: 0.4 }, { t: 6.0, at: 'ps2', ax: 0.75, ay: 0.7 }, { t: 7.4, at: 'threads', ax: 0.5 },
+      { t: 8.8, at: 'ps0', ax: 0.35, ay: 0.45 }, { t: 9.7, at: 'insp', ax: 0.55, ay: 0.3 }, { t: 11.0, at: 'insp', ax: 0.6, ay: 0.33 },
+      { t: 12.6, at: 'tl', ax: 0.2, ay: 0.5 }, { t: 14.4, at: 'tl', ax: 0.9, ay: 0.5 },
+    ],
+    cursorIn: [0.7, 14.8],
+    clicks: [P.swap],
+    init(c) {
+      c.slides = c.qa('.p-slide');
+      c.pins = c.qa('.p-pin');
+      c.tc = c.q('.p-tc');
+      c.insp = c.q('.p-insp');
+      c.fname = c.q('.p-fname');
+      c.flag = c.q('.p-flag');
+      c.title = c.q('.p-title');
+      c.tls = c.qa('.p-tl span');
+      c.tlbar = c.q('.p-tlbar i');
+    },
+    measure(c) {
+      // pins sit on their slide: convert slide-relative % to canvas px
+      const base = c.canvas.getBoundingClientRect();
+      c.pins.forEach((p) => {
+        const f = c.slides[+p.dataset.s].querySelector('.p-frame').getBoundingClientRect();
+        p.style.left = ((f.left - base.left) / c.scale + (f.width / c.scale) * (+p.style.getPropertyValue('--x')) / 100) + 'px';
+        p.style.top = ((f.top - base.top) / c.scale + (f.height / c.scale) * (+p.style.getPropertyValue('--y')) / 100) + 'px';
+      });
+    },
+    frame(c, t) {
+      const end = t > P.loop - 0.7;
+      c.slides.forEach((s, i) => on(s, 'show', t >= P.slides + i * 0.45 && !end));
+      on(c.slides[2], 'grow', t >= P.slides + 1.4 && !end);
+      // review comments pile up; the counter runs to 111
+      const pinP = seg(t, P.pins, P.pins + 2.6);
+      c.pins.forEach((p, i) => on(p, 'show', pinP * c.pins.length > i && !end));
+      txt(c.tc, String(end ? 0 : Math.round(111 * ease(pinP))));
+      // font QA: the title is selected, the inspector flags Inter, then it becomes Geist
+      const qa = t >= P.qa && !end;
+      on(c.slides[0], 'sel', qa && t < P.tl);
+      on(c.insp, 'show', qa && t < P.tl + 0.4);
+      const swapped = t >= P.swap && !end;
+      txt(c.fname, swapped ? 'Geist' : 'Inter');
+      on(c.flag, 'show', qa && !swapped);
+      on(c.insp, 'ok', swapped);
+      c.slides.forEach((s) => on(s, 'geist', swapped));
+      // the two-week review timeline
+      const tp = seg(t, P.tl, P.tl + 2.6);
+      c.tlbar.style.transform = `scaleX(${(end ? 0 : ease(tp)).toFixed(3)})`;
+      c.tls.forEach((el, i) => on(el, 'on', !end && tp * (c.tls.length - 1) >= i - 0.01 && t >= P.tl));
+    },
+  });
+
+  // ======================================================================
+  // Default (default.com): a solution page. The workflow illustration
+  // follows the steps down the page, then the MCP terminal runs a cleanup.
+  // ======================================================================
+  const D = { loop: 16.4, steps: 3.8, step: 1.25, cmdA: 11.0, cmdB: 12.3 };
+  const D_STEPS = [
+    ['Trigger', 'New record created', 'The workflow starts when a new record is created in Salesforce.'],
+    ['Match', 'Lead-to-account matching', 'Match each new lead to its Salesforce account.'],
+    ['Enrich', 'Data enrichment', 'Fill missing fields from a waterfall of data providers.'],
+    ['Update', 'Safe field updates', 'Only empty or stale fields get written, never good data.'],
+    ['MCP', 'Duplicate scans over MCP', 'Find and merge duplicates from your terminal or AI tools.'],
+  ];
+  const D_NODES = [['bolt', 'CRM Record Created'], ['link', 'Match to account'], ['plus', 'Enrich · 12 fields'], ['pen', 'Update safe fields'], ['term', 'Scan duplicates']];
+  const di = (d) => `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const D_IC = {
+    bolt: di('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'), link: di('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+    plus: di('<path d="M12 5v14M5 12h14"/>'), pen: di('<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>'), term: di('<path d="m5 8 4 4-4 4M12 16h7"/>'),
+  };
+  const D_CMD = 'default mcp query --object=contacts --filter="duplicates"';
+
+  window.CVVisuals.default = (stage) => mount(stage, {
+    name: 'default', url: 'default.com/solutions/crm-hygiene-software', loop: D.loop, still: 7.6,
+    label: 'Animated recreation of a Default solution page: the workflow illustration lights each step as the page walks through it, then the MCP terminal finds and merges duplicate contacts.',
+    nav: `<header class="d-nav"><span class="d-logo"><i></i>Default</span><nav><span>Product${CHEV}</span><span>Solutions${CHEV}</span><span class="d-hide-n">Resources${CHEV}</span><span class="d-hide-n">Docs</span></nav><span class="d-login">Login</span></header>`,
+    page: `
+      <section class="d-hero" data-k="hero">
+        <p class="d-kick">More than a CRM hygiene software</p>
+        <div class="d-hero-row"><h1>CRM hygiene for scaling teams</h1><p>Keep your CRM clean with a data layer that merges your go-to-market systems into trusted records.</p></div>
+      </section>
+      <section class="d-flow" data-k="flow">
+        <ol class="d-steps">${D_STEPS.map(([k, h, b]) => `<li><span>${k}</span><b>${h}</b><p>${b}</p></li>`).join('')}</ol>
+        <div class="d-ill" data-k="ill">
+          <div class="d-tabs"><span class="on">CRM hygiene</span></div>
+          ${D_NODES.map(([ic, l], i) => `${i ? '<i class="d-wire"><i></i></i>' : ''}<div class="d-node"><span class="d-ic">${D_IC[ic]}</span><span>${l}</span><em>${i === 0 ? 'Trigger' : 'Step ' + i}</em></div>`).join('')}
+        </div>
+      </section>
+      <section class="d-term-sec" data-k="termsec">
+        <h2>Manage cleanup<br>from your terminal</h2>
+        <p>Build scheduled workflows from your terminal to fuzzy match accounts, merge duplicates, and enrich records with first- and third-party data.</p>
+        <div class="d-term" data-k="term"><div class="d-tbar"><i></i><i></i><i></i></div>
+          <div class="d-tbody"><div><span class="d-pr">$</span> <span class="d-cmd"></span><span class="d-car"></span></div>
+            <div class="d-out d-o1">Scanning 18,204 contacts…</div>
+            <div class="d-out d-o2">Found <b>14 duplicate</b> contacts across 6 accounts</div>
+            <div class="d-out d-o3">Merged 12 · 2 sent for review</div>
+          </div></div>
+      </section>`,
+    scroll: (c) => {
+      const flow = c.fit('flow', 'flow', 46);
+      const term = c.fit('termsec', 'term', 46);
+      return [[0, 0], [2.6, 0], [3.4, flow], [10.0, flow], [10.8, term], [15.2, term], [16.1, 0]];
+    },
+    cursor: [
+      { t: 0.8, at: [560, 340] }, { t: 2.4, at: 'hero', ax: 0.3, ay: 0.8 }, { t: 4.6, at: 'ill', ax: 0.7, ay: 0.2 }, { t: 9.4, at: 'ill', ax: 0.75, ay: 0.85 },
+      { t: 11.4, at: 'term', ax: 0.82, ay: 0.3 }, { t: 14.6, at: 'term', ax: 0.86, ay: 0.36 },
+    ],
+    cursorIn: [0.9, 14.9],
+    clicks: [],
+    init(c) {
+      c.steps = c.qa('.d-steps li');
+      c.nodes = c.qa('.d-node');
+      c.wires = c.qa('.d-wire i');
+      c.cmd = c.q('.d-cmd');
+      c.outs = c.qa('.d-out');
+    },
+    frame(c, t) {
+      // one step every 1.25s; the matching node lights and the wire into it fills
+      const k = t < D.steps ? -1 : Math.min(D_STEPS.length - 1, Math.floor((t - D.steps) / D.step));
+      const live = t < 15.6;
+      c.steps.forEach((s, i) => on(s, 'on', live && i === k));
+      c.nodes.forEach((n, i) => { on(n, 'on', live && i === k); on(n, 'done', live && i < k); });
+      c.wires.forEach((w, i) => {
+        const a = D.steps + (i + 1) * D.step - 0.35;
+        w.style.transform = `scaleY(${(live ? ease(seg(t, a, a + 0.35)) : 0).toFixed(3)})`;
+      });
+      txt(c.cmd, D_CMD.slice(0, Math.round(D_CMD.length * seg(t, D.cmdA, D.cmdB))));
+      c.outs.forEach((o, i) => on(o, 'show', live && t >= D.cmdB + 0.35 + i * 0.6));
+    },
+  });
 })();
