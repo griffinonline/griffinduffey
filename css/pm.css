@@ -779,3 +779,7 @@ body.is-touch .help .k-keys { display: none; }
   .sb { grid-template-columns: 1fr 1fr; } .sb > div { border-bottom: 1px solid #d9d4c9; }
 }
 @media (prefers-reduced-motion: reduce) { .slide.is-in .sb-tile path, .slide.is-in .sb-pal span { animation: none; } }
+
+/* impact first: one line on what changed for the client and the team, then the list */
+.case-impact { font-size: 2.3em; line-height: 1.32; margin-top: 0.8em; padding-left: 0.7em; border-left: 0.14em solid var(--link); text-wrap: pretty; }
+@media (max-width: 720px) and (orientation: portrait) { .case-impact { font-size: 3em; } }
