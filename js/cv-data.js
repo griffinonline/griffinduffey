@@ -594,8 +594,8 @@ window.CV = {
         },
         {
           id: 'pm-app', title: 'Studio PM app', sub: 'Designer & main developer', year: 2026, start: '2026-04', end: '2026-08', kind: 'internal',
-          what: 'project dashboard that replaced coda', studio: 'oratory', type: 'internal tool', status: 'internal (retired)',
-          body: ['A project dashboard for the studio to replace Coda: projects, timelines and client intake, wired into Slack with AI status rollups. Started with a teammate, then mostly mine.'],
+          what: 'project dashboard that replaced notion', studio: 'oratory', type: 'internal tool', status: 'internal (retired)',
+          body: ['A project dashboard for the studio to replace Notion: projects, timelines and client intake, wired into Slack with AI status rollups. Started with a teammate, then mostly mine.'],
           links: [],
           stack: 'Laravel, Inertia, React, Tailwind, Neon',
         },
