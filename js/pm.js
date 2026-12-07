@@ -311,3 +311,10 @@
   if (wantGrid) openGrid();
   else setTimeout(showHelp, 900);
 })();
+
+// Availability month on the contact slide. For now it's always the current
+// month; later this can read a real "booking from" date.
+(() => {
+  const el = document.querySelector('[data-avail-month]');
+  if (el) el.textContent = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+})();

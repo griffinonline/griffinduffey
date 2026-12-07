@@ -595,7 +595,7 @@ body.is-touch .help .k-keys { display: none; }
 /* --- handoff: call + repo, then Sheaf --- */
 .ho { position: absolute; inset: 0; display: grid; grid-template-columns: 0.95fr 1.25fr; background: #202124; }
 .ho-call { display: flex; flex-direction: column; padding: 0.9em; gap: 0.7em; min-width: 0; }
-.ho-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; } .ho-t { display: grid; place-items: center; aspect-ratio: 4 / 3; background: #3c4043; border-radius: 0.5em; color: #fff; font-weight: 600; } .ho-t::before { content: ''; } .ho-t b { display: grid; place-items: center; width: 2.4em; height: 2.4em; border-radius: 50%; background: var(--c); }
+.ho-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; } .ho-t { display: grid; place-items: center; aspect-ratio: 4 / 3; background: #3c4043; border-radius: 0.5em; color: #fff; font-weight: 600; } .ho-t b { display: grid; place-items: center; width: 2.4em; height: 2.4em; border-radius: 50%; background: var(--c); }
 .ops-s5.on .ho-t.talk { animation: mt-talk 1200ms ease-in-out infinite alternate; }
 .ho-chat { flex: 1; background: #fff; border-radius: 0.5em; padding: 0.7em 0.8em; color: #202124; display: flex; flex-direction: column; gap: 0.6em; font-size: 0.92em; } .ho-ch { font-weight: 600; color: #5f6368; font-size: 0.85em; }
 .ho-m b { display: block; font-size: 0.85em; } .ho-m > span { display: block; }
@@ -825,3 +825,10 @@ body.is-touch .help .k-keys { display: none; }
 /* no orphans: body text avoids a lone last word, headings break into even lines */
 .slide p, .slide li, .slide dd, .slide figcaption, .oc-d, .oc-proof, .help-keys li { text-wrap: pretty; }
 .slide h1, .slide h2, .slide h3, .s-title, .case-what, .cover-line { text-wrap: balance; }
+
+/* handoff call tiles: avatar + name centered as a group */
+.ho-t { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45em; }
+.ho-t em { font-style: normal; font-weight: 400; font-size: 0.72em; color: #6f6f6f; }
+
+/* contact: availability line under "Let's talk." */
+.avail { font-size: 2.6em; line-height: 1.3; color: var(--muted, #6f6f6f); margin-top: 0.4em; max-width: 30em; text-wrap: balance; }
