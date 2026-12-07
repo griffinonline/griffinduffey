@@ -781,7 +781,7 @@ body.is-touch .help .k-keys { display: none; }
 @media (prefers-reduced-motion: reduce) { .slide.is-in .sb-tile path, .slide.is-in .sb-pal span { animation: none; } }
 
 /* impact first: one line on what changed for the client and the team, then the list */
-.case-impact { font-size: 2.3em; line-height: 1.32; margin-top: 0.8em; padding-left: 0.7em; border-left: 0.14em solid var(--link); text-wrap: pretty; }
+.case-impact { font-size: 2.2em; line-height: 1.35; margin-top: 0.8em; color: var(--ink); text-wrap: pretty; }
 @media (max-width: 720px) and (orientation: portrait) { .case-impact { font-size: 3em; } }
 
 /* fixed-size scene canvas (see pm-tools.js): real app proportions, scaled to fit */
