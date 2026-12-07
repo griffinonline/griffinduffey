@@ -215,8 +215,8 @@ window.CV = {
           stack: 'Next.js, Astro, Sanity, Vercel, Cloudflare, Figma, Claude Code',
         },
         {
-          // check: the Work tab says 2025, the abridged tab says 2024–2025.
-          id: 'meridian', title: 'Meridian Design', sub: 'Design engineer', year: 2024, years: '2024–2025',
+          // Dates from LinkedIn (Nov 2024 – Feb 2026, contract), confirmed by Griffin 12/7.
+          id: 'meridian', title: 'Meridian Design', sub: 'Design engineer', year: 2024, years: '2024–2026',
           body: [
             'Designed and built websites for clients and agencies, mostly in Webflow, usually from Figma designs.',
             'Led Throw from concept to launch, and co-developed sites for Tabbi, AAA Storage, Sam Acho, Berry and Pitchsafe.',
@@ -226,8 +226,8 @@ window.CV = {
           stack: 'Webflow, Figma',
         },
         {
-          // check: the Work tab says Votive started 2025; the abridged tab and the description say 2024.
-          id: 'votive-job', title: 'Votive', sub: 'Founder', year: 2024, years: '2024–now',
+          // Started Oct 2023 per LinkedIn, confirmed by Griffin 12/7.
+          id: 'votive-job', title: 'Votive', sub: 'Founder', year: 2023, years: '2023–now',
           img: '/assets/cv/votive-chai.jpg',
           body: [
             'A non-alcoholic beverage company in Greenville: chai concentrate and single-origin tea kombucha. 15+ wholesale accounts across the southeast in the first year.',
