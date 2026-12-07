@@ -99,7 +99,7 @@ window.CVVisuals = window.CVVisuals || {};
     canvas: ic('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h3M8 12h8M8 16h8"/>'), comment: ic('<path d="M4 5h16v11H9l-5 4z"/>'),
   };
   const av = (t, c) => `<span class="sk-av" style="--c:${c}">${t}</span>`;
-  const ME = '<span class="sk-av sk-photo"><img src="/assets/cv/griffin-id.jpg" alt=""></span>';
+  const ME = '<span class="sk-av sk-photo"><img src="/assets/pm/griffin-avatar.png" alt=""></span>';
   // a made-up workspace mark for "studio"
   const LOGO = '<svg class="sk-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#f2c94c"/><path d="M7 15.5c1.2 1.3 2.9 2 4.9 2 2.6 0 4.2-1.2 4.2-3 0-4-8.8-2.2-8.8-6.3 0-1.7 1.6-2.9 4-2.9 1.7 0 3.1.6 4.1 1.6" fill="none" stroke="#1d1c1d" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const G = ME, C = av('D', '#7a5af8'), DS = av('S', '#1a0dff'), DV = av('J', '#e0702e'), BOT = av('◆', '#1f8a4c');
@@ -142,7 +142,7 @@ window.CVVisuals = window.CVVisuals || {};
             <div class="fg-plan"><b>Timeline confirmed</b><span>wk 1 concepts · wk 2 homepage · wk 3–4 build · wk 5 extra pages · wk 6 qa + launch</span><span>Review dates sent to everyone’s calendar</span></div>
           </div></div>
       </div>
-      <div class="mt-tiles">${[['G', '#111', 'Griffin'], ['D', '#7a5af8', 'Dana · Acme'], ['S', '#1a0dff', 'Designer'], ['M', '#0e7490', 'Marcus · Acme']].map(([t, c, n], i) => `<div class="mt-tile${i === 1 ? ' talk' : ''}">${i === 0 ? '<img src="/assets/cv/griffin-id.jpg" alt="">' : `<span style="--c:${c}">${t}</span>`}<em>${n}</em></div>`).join('')}</div>
+      <div class="mt-tiles">${[['G', '#111', 'Griffin'], ['D', '#7a5af8', 'Dana · Acme'], ['S', '#1a0dff', 'Designer'], ['M', '#0e7490', 'Marcus · Acme']].map(([t, c, n], i) => `<div class="mt-tile${i === 1 ? ' talk' : ''}">${i === 0 ? '<img src="/assets/pm/griffin-avatar.png" alt="">' : `<span style="--c:${c}">${t}</span>`}<em>${n}</em></div>`).join('')}</div>
       <div class="mt-bar"><span>Kickoff · Acme × MOMENT · 32:14</span><i>${I.mic}</i><i>${I.cam}</i><i class="on">${I.share}</i><i class="mt-end">${I.end}</i></div>
     </div>`;
 
@@ -201,7 +201,7 @@ window.CVVisuals = window.CVVisuals || {};
   const handoff = () => `
     <div class="ho">
       <div class="ho-call">
-        <div class="ho-tiles"><span class="ho-t"><img src="/assets/cv/griffin-id.jpg" alt=""></span>${[['D', '#7a5af8'], ['M', '#0e7490']].map(([t, c], i) => `<span class="ho-t${i === 0 ? ' talk' : ''}"><b style="--c:${c}">${t}</b></span>`).join('')}</div>
+        <div class="ho-tiles"><span class="ho-t"><img src="/assets/pm/griffin-avatar.png" alt=""></span>${[['D', '#7a5af8'], ['M', '#0e7490']].map(([t, c], i) => `<span class="ho-t${i === 0 ? ' talk' : ''}"><b style="--c:${c}">${t}</b></span>`).join('')}</div>
         <div class="ho-chat"><p class="ho-ch">In-call messages</p>
           <div class="ho-m" style="--d:0"><b>Griffin</b><span>Here’s your repo. It’s yours now:</span>
             <a class="ho-gh">${I.gh}<span><b>acme/acme-site</b><em>Next.js + Sanity · main</em></span></a></div>
