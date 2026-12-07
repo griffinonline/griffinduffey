@@ -32,7 +32,8 @@ window.CV = {
   subtitle: 'cv: designer, builder, project lead',
   // Bio: one merged cell to the right of the name block. Draft, Griffin to edit.
   bio: [
-    "i design and build websites, tools and the systems behind them, and i'm usually the person on the call with you too. most recently i led projects at [oratory], which became [MOMENT], making sites for ai and software companies: 32 brand and website projects in nine months, from scoping and client calls to launch and handoff, and i often built the sites myself. before that i started votive, a chai company, and built its whole back office. i studied religion and philosophy at clemson and still read philosophy with friends. i genuinely like working with people.",
+    "i design and build websites, tools and the systems behind them, and i'm usually the person on the call with you too. most recently i led projects at [oratory], which became [MOMENT], making sites for ai and software companies: 32 brand and website projects in nine months, from scoping and client calls to launch and handoff, and i often built the sites myself. before that i started votive, a chai company, and built its whole back office. i studied religion and philosophy at clemson and still read philosophy with friends.",
+    "i genuinely like working with people. [let's talk](mailto:hey@griffinduffey.com?subject=hi).",
   ],
   // Right-hand header column: what i'm reading (static, update by hand; the
   // Goodreads feed is dead) + top albums (static too: Last.fm's API went

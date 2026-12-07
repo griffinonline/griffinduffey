@@ -116,7 +116,7 @@
   const brandLink = (w) => `<a class="ext brand" href="${BRANDS[w.toLowerCase()]}" target="_blank" rel="noopener noreferrer">${esc(w)}</a>`;
   // [name](#tab/item) links to an entry on this page (12/7: point at the projects i built).
   const rich = (s) => esc(s).replace(TOKEN, (_, w) => brandLink(w))
-    .replace(/\[([^\]]+)\]\((#[\w\/-]+)\)/g, (_, t, h) => `<a href="${h}">${t}</a>`);
+    .replace(/\[([^\]]+)\]\((#[\w\/-]+|mailto:[^)\s]+)\)/g, (_, t, h) => `<a href="${h}">${t}</a>`);
   // Featured points: [name](https://…) becomes an outside link (11/25).
   const pointHtml = (s) => rich(s).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, (_, t, h) => `<a href="${h}" target="_blank" rel="noopener noreferrer">${t}</a>`);
   const plain = (s) => String(s == null ? '' : s).replace(TOKEN, '$1');
