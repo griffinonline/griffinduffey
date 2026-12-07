@@ -32,7 +32,7 @@ window.CV = {
   subtitle: 'cv: designer, builder, project lead',
   // Bio: one merged cell to the right of the name block. Draft, Griffin to edit.
   bio: [
-    "i design and build websites, tools and the systems behind them, and i'm usually the person on the call with you too. most recently i ran projects and did most of the building at [oratory], which became [MOMENT], making sites for ai and software companies. before that i started votive, a chai company, and built its whole back office. i studied religion and philosophy at clemson and still read philosophy with friends. i genuinely like working with people.",
+    "i design and build websites, tools and the systems behind them, and i'm usually the person on the call with you too. most recently i led projects at [oratory], which became [MOMENT], making sites for ai and software companies. on six of them i was also the main builder, and on others i contributed to the build. before that i started votive, a chai company, and built its whole back office. i studied religion and philosophy at clemson and still read philosophy with friends. i genuinely like working with people.",
   ],
   // Right-hand header column: what i'm reading (static, update by hand; the
   // Goodreads feed is dead) + top albums (static too: Last.fm's API went
@@ -77,7 +77,7 @@ window.CV = {
       title: 'brand + site sprints for software companies',
       role: 'project lead, design + site development support',
       body: [
-        "[oratory], which became [MOMENT], sold short brand + site sprints: a few weeks from kickoff to a live site. i ran the projects and did most of the building: scoping, client calls, figma to production in next.js or astro with a real cms, then a handoff the client could run without us. over about nine months that added up to nearly 30 launched sites.",
+        "[oratory], which became [MOMENT], sold short brand + site sprints: a few weeks from kickoff to a live site. i ran the projects: scoping, client calls, reviews, then a handoff the client could run without us. on six i was also the main builder, figma to production in next.js or astro with a real cms ([g360](#moment/g360), [allobrain](#moment/allobrain), [nps prism](#moment/nps-prism), [handled](#moment/handled), [suppli](#moment/suppli) and [scite](#moment/scite)), and on others i contributed to the build. over about nine months that added up to nearly 30 launched sites.",
       ],
       points: [
         // [name](url) links the project's name to its live site.
@@ -123,9 +123,9 @@ window.CV = {
   ],
   // Info rows under the subtitle, next to the photo. [moment] becomes a link.
   facts: [
-    ['currently based in', 'greenville, sc'],
+    ['currently', 'remote, based in greenville, sc'],
     ['previously at', '[MOMENT] @otw'], // @otw = the open-to-work note (cv.js)
-    ['skills:', 'figma · web dev (next.js, astro, sanity, webflow, framer) · ai-native building · client success · project leadership · brand + identity · integrations + automations'],
+    ['skills:', 'figma · web dev (next.js, astro, sanity, webflow, framer) · ai-native building with claude code · client communication + success · project leadership · brand + identity · integrations + automations'],
     ['good fit for:', '@hats'],
   ],
   // The 'good fit for' titles. Hovering one shows the work that fits it.
@@ -164,7 +164,7 @@ window.CV = {
       // One paragraph, [oratory] / [moment] become links (see cv.js `rich`).
       // check: "in the fall of 2026" (the rebrand) and "march to november
       // 2026" (my dates there) aren't confirmed yet.
-      intro: '[oratory] was a design studio making brands and websites for ai and software companies. in the fall of 2026 it became [MOMENT], a rebrand, not a second studio, selling short brand + site sprints. i was project lead, the main ai-assisted builder and the client contact on most of these projects, and i built the studio\'s internal tools. i was there from march to november 2026, when the team reset. projects still starting then say how far i got.',
+      intro: '[oratory] was a design studio making brands and websites for ai and software companies. in the fall of 2026 it became [MOMENT], a rebrand, not a second studio, selling short brand + site sprints. i was project lead and the client contact on most of these projects, the main builder on six (marked below), a contributor to the build on others, and i built the studio\'s internal tools. i was there from march to november 2026, when the team reset. projects still starting then say how far i got.',
       groups: [
         { section: 'moment + oratory', label: 'client projects', kind: 'client' },
         { section: 'moment + oratory', label: 'studio tools + sales', kind: 'internal' },
@@ -208,7 +208,7 @@ window.CV = {
           start: '2026-03', end: '2026-11',
           body: [
             'A design studio making brands and websites for AI and software companies. [Oratory] became [MOMENT] in the fall of 2026.',
-            'As project lead, I ran 32 client projects: scoping, timelines, client calls, reviews. 29 made it to launch or handoff, and the last three were still in their first weeks when I left. On most of them I also built pages and QA\'d before launch, and I was the main AI-assisted builder on AlloBrain, G360, Suppli, Handled, Scite and NPS Prism.',
+            'As project lead, I ran 32 client projects: scoping, timelines, client calls, reviews. 29 made it to launch or handoff, and the last three were still in their first weeks when I left. On six I was also the main AI-assisted builder: [AlloBrain](#moment/allobrain), [G360](#moment/g360), [Suppli](#moment/suppli), [Handled](#moment/handled), [Scite](#moment/scite) and [NPS Prism](#moment/nps-prism). On others I contributed to the build.',
             'Between client work I built the tools the studio ran on: a project dashboard, an ops system that reads scope and timelines from Slack and the repos, the intake and launch docs, and sales decks.',
           ],
           links: [['every project, with my role', '#moment'], ['moment.so', 'https://moment.so']],
