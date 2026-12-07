@@ -80,7 +80,7 @@ window.CV = {
       title: 'brand + site sprints for software companies',
       role: 'technical project manager, design + site development support',
       body: [
-        "[oratory], which became [MOMENT], sold short brand + site sprints: a few weeks from kickoff to a live site. i ran the projects: scoping, client calls, reviews, then a handoff the client could run without us. i often owned site development too, figma to production in next.js or astro with a real cms. over about nine months that added up to nearly 30 launched sites.",
+        "[oratory], which became [MOMENT], sold short brand + site sprints: a few weeks from kickoff to a live site. i ran the projects: scoping, client calls, reviews, then a handoff the client could run without us. i often owned site development too, figma to production in next.js or astro with a real cms, and built the custom project management tools the studio ran on. over about nine months that added up to nearly 30 launched sites.",
       ],
       points: [
         // [name](url) links the project's name to its live site.
