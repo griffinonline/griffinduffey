@@ -332,8 +332,9 @@
     // Upper header = three side-by-side columns so the bio can be one merged
     // cell spanning every row: [photo + name/subtitle/facts] [bio] [nav/zoom].
     const row = (cls, ...cells) => { const r = el('div', 'trow ' + cls); r.append(...cells); return r; };
+    // Photo: no hover zoom (12/7); clicking it reloads the page from the top.
     const corner = el('div', 'cell gutter corner',
-      CV.portrait ? `<span class="portrait"><img src="${esc(CV.portrait)}" alt="griffin duffey, scanned photo and signature"></span>` : '');
+      CV.portrait ? `<a class="portrait" href="/" aria-label="griffin duffey, reload the page"><img src="${esc(CV.portrait)}" alt="griffin duffey, scanned photo and signature"></a>` : '');
     const facts = CV.facts || [];
 
     const colA = el('div', 'top-col a');
