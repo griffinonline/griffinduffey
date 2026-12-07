@@ -55,6 +55,21 @@
     }
   }
 
+  // Demos start from the top each time their slide comes up. Slides that
+  // aren't showing are parked (display: none), so their demos pause.
+  function restart(s) {
+    s.querySelectorAll('[data-visual]').forEach((st) => {
+      if (st.__vmSeek) st.__vmSeek(0);
+      if (st.__vsheaf) { st.__vsheaf.seek(0); st.__vsheaf.play(); }
+    });
+  }
+  function parkOthers(delay) {
+    setTimeout(() => {
+      if (grid) return;
+      slides.forEach((s, k) => { if (k !== cur) s.classList.add('is-parked'); });
+    }, delay);
+  }
+
   // ---------- moving between slides ----------
   function go(i, opts = {}) {
     i = Math.max(0, Math.min(N - 1, i));
@@ -71,10 +86,11 @@
       old.setAttribute('aria-hidden', 'true');
       old.inert = true;
       setTimeout(() => { if (cur !== prev) old.classList.remove('to-l', 'to-r'); }, 600);
+      parkOthers(620);
     }
 
     // Arrive: start offset, then let go on the next frame so it transitions in.
-    next.classList.remove('to-l', 'to-r', 'is-in');
+    next.classList.remove('to-l', 'to-r', 'is-in', 'is-parked');
     next.removeAttribute('aria-hidden');
     next.inert = false;
     if (prev >= 0 && !opts.instant) {
@@ -89,6 +105,8 @@
     if (phone.matches) next.scrollTop = 0;
 
     ui(i);
+    restart(next);
+    hideHelp(prev >= 0);
   }
   function ui(i) {
     tabs.forEach((t, k) => {
@@ -108,9 +126,11 @@
   function openGrid() {
     grid = true;
     pick = cur;
+    slides.forEach((s) => { s.classList.remove('is-parked', 'to-l', 'to-r', 'from-l', 'from-r'); s.removeAttribute('aria-hidden'); s.inert = false; });
+    void deck.offsetWidth;
     deck.classList.add('is-grid');
     gridBtn.setAttribute('aria-pressed', 'true');
-    slides.forEach((s) => { s.removeAttribute('aria-hidden'); s.inert = false; s.classList.remove('to-l', 'to-r', 'from-l', 'from-r'); });
+    hideHelp(true);
     for (let k = 0; k < N; k++) mountNear(k);
     markPick();
   }
@@ -129,9 +149,35 @@
     });
     cur = i;
     ui(i);
+    parkOthers(600);
   }
   function markPick() { slides.forEach((s, k) => s.classList.toggle('is-pick', k === pick)); }
   const toggleGrid = () => (grid ? closeGrid(cur) : openGrid());
+
+  // ---------- help: how to get around, shown on load ----------
+  const help = document.getElementById('help');
+  const helpBtn = document.getElementById('b-help');
+  const touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  document.body.classList.toggle('is-touch', touch);
+  let helpTimer = 0;
+  function showHelp() {
+    help.hidden = false;
+    void help.offsetWidth;
+    help.classList.add('on');
+    helpBtn.setAttribute('aria-expanded', 'true');
+  }
+  // After a first move the tip has done its job: let it go.
+  function hideHelp(moved) {
+    if (!help.classList.contains('on')) return;
+    clearTimeout(helpTimer);
+    helpTimer = setTimeout(() => {
+      help.classList.remove('on');
+      helpBtn.setAttribute('aria-expanded', 'false');
+      setTimeout(() => { if (!help.classList.contains('on')) help.hidden = true; }, 300);
+    }, moved ? 700 : 0);
+  }
+  document.getElementById('help-close').addEventListener('click', () => hideHelp(false));
+  helpBtn.addEventListener('click', () => (help.classList.contains('on') ? hideHelp(false) : showHelp()));
 
   // ---------- input ----------
   prevBtn.addEventListener('click', () => step(-1));
@@ -141,6 +187,8 @@
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key;
+    if (k === '?') { e.preventDefault(); help.classList.contains('on') ? hideHelp(false) : showHelp(); return; }
+    if (k === 'Escape' && help.classList.contains('on') && !grid) { hideHelp(false); return; }
     if (grid) {
       const moves = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 3, ArrowUp: -3 };
       if (k in moves) { e.preventDefault(); pick = Math.max(0, Math.min(N - 1, pick + moves[k])); markPick(); return; }
@@ -202,7 +250,8 @@
   // ---------- start ----------
   const start = parseInt(location.hash.slice(1), 10);
   const wantGrid = location.hash === '#all';
-  slides.forEach((s) => { s.setAttribute('aria-hidden', 'true'); s.inert = true; });
+  slides.forEach((s) => { s.setAttribute('aria-hidden', 'true'); s.inert = true; s.classList.add('is-parked'); });
   go(start >= 1 && start <= N ? start - 1 : 0);
   if (wantGrid) openGrid();
+  else setTimeout(showHelp, 900);
 })();

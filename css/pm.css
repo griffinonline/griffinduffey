@@ -85,6 +85,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     transform 560ms var(--ease),
     visibility 0s linear 560ms;
 }
+.slide.is-parked { display: none; }
 .slide.is-on {
   opacity: 1; visibility: visible;
   transition: opacity 420ms var(--ease) 60ms, transform 560ms var(--ease), visibility 0s;
@@ -165,14 +166,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .case-quote { margin-top: 1.4em; padding-left: 1em; border-left: 0.12em solid var(--ink); font-size: 2.2em; line-height: 1.35; }
 .case-quote cite { display: block; font-style: normal; color: var(--muted); font-size: 0.8em; margin-top: 0.4em; }
 .case-link { font-size: 2.4em; margin-top: 1.4em; }
-.case-visual { margin: 0; align-self: stretch; display: flex; min-height: 0; }
+.case-visual { margin: 0; display: flex; min-height: 0; aspect-ratio: 1000 / 660; max-height: 100%; }
 .v-stage {
   position: relative; flex: 1; overflow: hidden;
   background: #e8e8e8; border: 1px solid var(--line);
   font-size: 1rem; /* the CV visuals size themselves in rem / px */
 }
-/* The CV demos bring their own frame */
-.v-stage[data-visual] { border: 0; }
+/* The CV demos bring their own grey mat and inset frame; on a slide the
+   stage itself is the frame, so the browser window fills it edge to edge. */
+.v-stage[data-visual] { border: 0; background: none; }
+.case-visual .v-moment { background: none; }
+.case-visual .v-moment .vm-win { inset: 0; }
+.case-visual .v-sheaf { border: 1px solid var(--line); }
 /* Still screenshot in a thin browser frame (for sites without a code demo) */
 .v-shot { display: flex; flex-direction: column; background: #fff; }
 .shot-bar {
@@ -190,10 +195,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* 6 · studio tools */
 .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 3.2em; margin-top: 4em; }
-.tool-vis {
-  aspect-ratio: 16 / 9; border: 1px solid var(--line); background: #e8e8e8;
-  display: grid; place-items: center; color: #999; font-size: 1.6em;
-}
+.tool-vis { position: relative; aspect-ratio: 16 / 10; }
 .tools h3 { font-size: 3em; font-weight: normal; margin-top: 0.7em; }
 .tools p { font-size: 2em; line-height: 1.35; color: #444; margin-top: 0.5em; }
 
@@ -292,6 +294,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .case-visual { order: 3; margin-top: 4em; }
   .v-stage { min-height: 22rem; }
   .tools { grid-template-columns: 1fr; gap: 4em; }
+  .tool-vis { font-size: 1.25em; }
   .tools p { font-size: 2.6em; }
   .names { grid-template-columns: 1fr; }
   .names b { font-size: 6em; }
@@ -314,3 +317,113 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .slide.is-in [data-in] { transition-delay: 0ms; }
   .deck.is-grid .slide { transition: opacity 200ms linear; }
 }
+
+/* ======================================================================
+   Studio-tool mock-ups (js/pm-tools.js). Sized in em of the slide.
+   Each plays once when the slide comes in (.is-in) and holds its end state.
+   ====================================================================== */
+.tv-win { position: absolute; inset: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); overflow: hidden; }
+.tv-bar { flex: none; display: flex; align-items: center; gap: 0.5em; height: 2.6em; padding: 0 1em; border-bottom: 1px solid var(--line); background: #f4f4f4; }
+.tv-bar i { width: 0.75em; height: 0.75em; border-radius: 50%; border: 1px solid var(--line); background: #fff; }
+.tv-bar span { margin: 0 auto; padding-right: 3em; font-size: 1.25em; color: #777; }
+.tv-body { position: relative; flex: 1; min-height: 0; padding: 1.4em 1.6em; font-size: 1.3em; line-height: 1.25; }
+
+/* dashboard */
+.tv-head, .tv-row { display: grid; grid-template-columns: 1.5fr 0.8fr 1fr 0.95fr; align-items: center; gap: 0 1em; }
+.tv-head { color: var(--muted); font-size: 0.85em; padding-bottom: 0.5em; border-bottom: 1px solid var(--line); }
+.tv-head span:last-child { grid-column: 3 / 5; }
+.tv-row { padding: 0.55em 0; border-bottom: 1px solid #e6e6e6; }
+.tv-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv-phase { color: var(--muted); }
+.tv-prog { height: 0.45em; background: #eee; position: relative; overflow: hidden; }
+.tv-prog b { position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--p)); }
+.tv-st { font-size: 0.85em; color: var(--select); white-space: nowrap; }
+.tv-st.wait { color: #b06a00; }
+.tv-slack {
+  position: absolute; left: 1.2em; right: 1.2em; bottom: 1.1em;
+  display: flex; gap: 0.7em; align-items: flex-start;
+  padding: 0.8em 0.9em; background: #fff; border: 1px solid var(--line); box-shadow: 0 0.4em 1.4em rgba(0, 0, 0, 0.1);
+}
+.tv-av { flex: none; width: 1.9em; height: 1.9em; display: grid; place-items: center; background: var(--link); color: #fff; font-size: 0.8em; }
+.tv-slack p { font-size: 0.95em; }
+.tv-slack b { font-weight: normal; color: var(--link); }
+
+/* intake */
+.tv-qhead { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.9em; }
+.tv-count i { font-style: normal; color: var(--ink); counter-reset: n var(--n); }
+.tv-count i::before { content: counter(n); }
+.tv-meter { height: 0.35em; background: #eee; margin: 0.5em 0 0.6em; position: relative; overflow: hidden; }
+.tv-meter b { position: absolute; inset: 0; background: var(--link); transform-origin: 0 50%; transform: scaleX(calc(var(--n) / 17)); }
+.tv-q { display: grid; grid-template-columns: 1.4em 1fr; gap: 0.15em 0.4em; padding: 0.45em 0; border-bottom: 1px solid #e6e6e6; }
+.tv-qn { color: var(--muted); font-variant-numeric: tabular-nums; }
+.tv-qa { grid-column: 2; color: var(--link); white-space: nowrap; overflow: hidden; }
+.tv-qa span { display: inline-block; }
+
+/* handoff */
+.tv-item { display: flex; align-items: center; gap: 0.7em; padding: 0.6em 0; border-bottom: 1px solid #e6e6e6; }
+.tv-box { flex: none; width: 1.15em; height: 1.15em; border: 1px solid var(--line); display: grid; place-items: center; color: #fff; background: #fff; }
+.tv-box svg { width: 0.85em; height: 0.85em; }
+.tv-sign { display: flex; justify-content: space-between; margin-top: 0.9em; color: var(--muted); }
+.tv-sign b { font-weight: normal; color: var(--select); }
+
+/* --- the plays (end state is the default; animations run from the start state) --- */
+@property --n { syntax: '<integer>'; inherits: true; initial-value: 4; }
+.slide.is-in .tv-row { animation: tv-up 420ms var(--ease) both; animation-delay: calc(500ms + var(--d) * 110ms); }
+.slide.is-in .tv-prog b { animation: tv-fill 1100ms var(--ease) both; animation-delay: calc(700ms + var(--d) * 110ms); }
+.slide.is-in .tv-slack { animation: tv-pop 520ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both; animation-delay: 2000ms; }
+.slide.is-in .tv-intake .tv-body { animation: tv-count 2400ms steps(4, end) both; animation-delay: 700ms; }
+.slide.is-in .tv-q { animation: tv-up 380ms var(--ease) both; animation-delay: calc(500ms + var(--d) * 600ms); }
+.slide.is-in .tv-qa span { animation: tv-type 520ms steps(18, end) both; animation-delay: calc(800ms + var(--d) * 600ms); }
+.slide.is-in .tv-item { animation: tv-up 380ms var(--ease) both; animation-delay: calc(500ms + var(--d) * 90ms); }
+.slide.is-in .tv-box { animation: tv-check 260ms var(--ease) both; animation-delay: calc(1100ms + var(--d) * 340ms); }
+.slide.is-in .tv-sign { animation: tv-up 380ms var(--ease) both; animation-delay: 2900ms; }
+@keyframes tv-up { from { opacity: 0; transform: translateY(0.6em); } }
+@keyframes tv-fill { from { transform: scaleX(0); } }
+@keyframes tv-pop { from { opacity: 0; transform: translateY(1.2em) scale(0.96); } }
+@keyframes tv-count { from { --n: 0; } to { --n: 4; } }
+@keyframes tv-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes tv-check { from { background: #fff; color: #fff; border-color: var(--line); } to { background: var(--select); color: #fff; border-color: var(--select); } }
+.tv-box { background: var(--select); border-color: var(--select); }
+.deck.is-grid .tv * { animation: none !important; }
+
+/* ======================================================================
+   Help card: how to get around. Sits above the bar, centered.
+   ====================================================================== */
+.help {
+  position: fixed; right: 1rem; bottom: calc(var(--bar) + env(safe-area-inset-bottom) + 1rem); z-index: 20;
+  width: min(21rem, calc(100vw - 2rem));
+  padding: 0.9rem 1rem 0.8rem; background: #fff; border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+  font-size: 0.9375rem; line-height: 1.3;
+  opacity: 0; transform: translateY(0.6rem);
+  transition: opacity 240ms var(--ease), transform 320ms var(--ease);
+}
+.help.on { opacity: 1; transform: none; }
+.help-title { color: var(--muted); margin-bottom: 0.55rem; }
+.help-keys { display: grid; gap: 0.45rem; }
+.help-keys li { display: grid; grid-template-columns: 4.2rem 1fr; align-items: center; }
+.keys { display: flex; gap: 0.25rem; }
+kbd {
+  display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; padding: 0 0.35rem;
+  font: inherit; font-size: 0.875rem; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+}
+kbd svg { width: 0.8rem; height: 0.8rem; }
+.help-close {
+  margin-top: 0.8rem; width: 100%; height: 2rem;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+}
+.help-close:hover { color: var(--link); }
+.help-close:focus-visible { outline: 2px solid var(--select); outline-offset: -2px; }
+.help .k-touch { display: none; }
+body.is-touch .help .k-touch { display: grid; }
+body.is-touch .help .k-keys { display: none; }
+.b-help { border-left: 1px solid var(--line); font-size: 0.9375rem; }
+.b-help[aria-expanded="true"] { background: var(--bg); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide.is-in .tv-row, .slide.is-in .tv-slack, .slide.is-in .tv-q, .slide.is-in .tv-item, .slide.is-in .tv-sign { animation-name: tv-fade; }
+  .slide.is-in .tv-prog b, .slide.is-in .tv-qa span { animation: none; }
+  .help { transform: none; }
+}
+@keyframes tv-fade { from { opacity: 0; } }

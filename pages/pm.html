@@ -123,9 +123,9 @@
         <div class="s-body">
           <h2 class="s-title" data-in>when off-the-shelf pm tools didn’t fit, i built the ones the studio ran on.</h2>
           <div class="tools">
-            <article data-in><div class="tool-vis"><span>dashboard mock-up</span></div><h3>project dashboard</h3><p>replaced notion: projects, timelines and client intake in one place, with ai status rollups posted to slack.</p></article>
-            <article data-in><div class="tool-vis"><span>intake mock-up</span></div><h3>client intake + launch terms</h3><p>a long contract-driven intake and a short 17-question version, plus the launch doc that set delivery terms.</p></article>
-            <article data-in><div class="tool-vis"><span>checklist mock-up</span></div><h3>handoff checklist</h3><p>accounts, domains, secrets and what still runs on our side, checked before a client takes over.</p></article>
+            <article data-in><div class="tool-vis" data-visual="pm-dashboard"></div><h3>project dashboard</h3><p>replaced notion: projects, timelines and client intake in one place, with ai status rollups posted to slack.</p></article>
+            <article data-in><div class="tool-vis" data-visual="pm-intake"></div><h3>client intake + launch terms</h3><p>a long contract-driven intake and a short 17-question version, plus the launch doc that set delivery terms.</p></article>
+            <article data-in><div class="tool-vis" data-visual="pm-handoff"></div><h3>handoff checklist</h3><p>accounts, domains, secrets and what still runs on our side, checked before a client takes over.</p></article>
           </div>
         </div>
       </section>
@@ -185,6 +185,7 @@
     <div class="b-tabs" id="b-tabs" role="tablist"></div>
     <span class="b-fill"></span>
     <span class="b-count" id="b-count" aria-live="polite">1 / 9</span>
+    <button class="b-btn b-help" id="b-help" type="button" aria-label="How to get around (?)" aria-controls="help" aria-expanded="false" title="How to get around (?)">?</button>
     <button class="b-btn" id="b-prev" type="button" aria-label="Previous slide">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
     </button>
@@ -193,8 +194,23 @@
     </button>
   </nav>
 
+  <!-- How to get around: shown on load, gone after the first move. ? brings it back. -->
+  <div class="help" id="help" role="dialog" aria-label="How to get around" hidden>
+    <p class="help-title">how to get around</p>
+    <ul class="help-keys">
+      <li class="k-keys"><span class="keys"><kbd aria-label="left arrow">←</kbd><kbd aria-label="right arrow">→</kbd></span>previous and next slide</li>
+      <li class="k-touch"><span class="keys"><kbd aria-hidden="true">↔</kbd></span>swipe left or right</li>
+      <li class="k-keys"><span class="keys"><kbd>o</kbd></span>see all slides</li>
+      <li class="k-touch"><span class="keys"><kbd aria-hidden="true">
+        <svg viewBox="0 0 16 16"><path d="M2 2h3v3H2zM6.5 2h3v3h-3zM11 2h3v3h-3zM2 6.5h3v3H2zM6.5 6.5h3v3h-3zM11 6.5h3v3h-3zM2 11h3v3H2zM6.5 11h3v3h-3zM11 11h3v3h-3z" fill="currentColor"/></svg></kbd></span>see all slides</li>
+      <li class="k-keys"><span class="keys"><kbd>1</kbd><kbd>9</kbd></span>jump to a slide</li>
+    </ul>
+    <button class="help-close" id="help-close" type="button">got it</button>
+  </div>
+
   <script src="/js/visuals/moment.js"></script>
   <script src="/js/visuals/sheaf.js"></script>
+  <script src="/js/pm-tools.js"></script>
   <script src="/js/pm.js"></script>
 </body>
 </html>
