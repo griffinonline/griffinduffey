@@ -99,11 +99,22 @@ window.CVVisuals = window.CVVisuals || {};
     canvas: ic('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h3M8 12h8M8 16h8"/>'), comment: ic('<path d="M4 5h16v11H9l-5 4z"/>'),
   };
   const av = (t, c) => `<span class="sk-av" style="--c:${c}">${t}</span>`;
-  const G = av('G', '#111'), C = av('D', '#7a5af8'), DS = av('S', '#1a0dff'), DV = av('J', '#e0702e'), BOT = av('◆', '#1f8a4c');
+  const ME = '<span class="sk-av sk-photo"><img src="/assets/cv/griffin-id.jpg" alt=""></span>';
+  // a made-up workspace mark for "studio"
+  const LOGO = '<svg class="sk-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#f2c94c"/><path d="M7 15.5c1.2 1.3 2.9 2 4.9 2 2.6 0 4.2-1.2 4.2-3 0-4-8.8-2.2-8.8-6.3 0-1.7 1.6-2.9 4-2.9 1.7 0 3.1.6 4.1 1.6" fill="none" stroke="#1d1c1d" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  const G = ME, C = av('D', '#7a5af8'), DS = av('S', '#1a0dff'), DV = av('J', '#e0702e'), BOT = av('◆', '#1f8a4c');
+  const RAIL = ['<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>', '<path d="M4 5h16v11H9l-5 4z"/>', '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/>', '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'];
   const slack = (title, side, body, cls = '') => `
     <div class="sk ${cls}">
-      <aside class="sk-side"><p class="sk-ws">studio</p>${side.map(([n, on, b]) => `<p class="sk-ch${on ? ' on' : ''}">${I.hash}<span>${n}</span>${b ? `<b>${b}</b>` : ''}</p>`).join('')}</aside>
-      <main class="sk-main"><header class="sk-head">${I.hash}<b>${title}</b></header><div class="sk-feed">${body}</div><div class="sk-input">Message #${title}</div></main>
+      <div class="sk-top"><span class="sk-nav">‹ ›</span><span class="sk-search">${ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}Search studio</span><span class="sk-me">${ME}</span></div>
+      <nav class="sk-rail">${LOGO}${RAIL.map((d, i) => `<i class="${i === 0 ? 'on' : ''}">${ic(d)}</i>`).join('')}</nav>
+      <aside class="sk-side"><p class="sk-ws">studio <span>▾</span></p>
+        <p class="sk-sec">▾ Channels</p>${side.map(([n, on, b]) => `<p class="sk-ch${on ? ' on' : ''}">${I.hash}<span>${n}</span>${b ? `<b>${b}</b>` : ''}</p>`).join('')}
+        <p class="sk-sec">▾ Direct messages</p><p class="sk-ch sk-dm">${av('D', '#7a5af8')}<span>Dana (Acme)</span></p><p class="sk-ch sk-dm">${av('S', '#1a0dff')}<span>Sam</span></p></aside>
+      <main class="sk-main"><header class="sk-head"><b>${I.hash} ${title}</b><span class="sk-mem">${av('D', '#7a5af8')}${av('S', '#1a0dff')}${ME}<em>6</em></span></header>
+        <p class="sk-tabs"><span class="on">Messages</span><span>Canvas</span><span>Files</span></p>
+        <div class="sk-feed">${body}</div>
+        <div class="sk-input"><span>Message #${title}</span><p><i>B</i><i><em>I</em></i><i>⌁</i><i>@</i><b>➤</b></p></div></main>
     </div>`;
   const msg = (a, name, time, html, cls = '', d = 0) => `<div class="sk-msg ${cls}" style="--d:${d}">${a}<div><p class="sk-who"><b>${name}</b><span>${time}</span></p>${html}</div></div>`;
   const CH = (on) => [['acme-moment', on === 0], ['acme-internal', on === 1], ['team-roundup', false], ['brand-reviews', false], ['qa-canvas', on === 2]];
@@ -131,7 +142,7 @@ window.CVVisuals = window.CVVisuals || {};
             <div class="fg-plan"><b>Timeline confirmed</b><span>wk 1 concepts · wk 2 homepage · wk 3–4 build · wk 5 extra pages · wk 6 qa + launch</span><span>Review dates sent to everyone’s calendar</span></div>
           </div></div>
       </div>
-      <div class="mt-tiles">${[['G', '#111', 'Griffin'], ['D', '#7a5af8', 'Dana · Acme'], ['S', '#1a0dff', 'Designer'], ['M', '#0e7490', 'Marcus · Acme']].map(([t, c, n], i) => `<div class="mt-tile${i === 1 ? ' talk' : ''}"><span style="--c:${c}">${t}</span><em>${n}</em></div>`).join('')}</div>
+      <div class="mt-tiles">${[['G', '#111', 'Griffin'], ['D', '#7a5af8', 'Dana · Acme'], ['S', '#1a0dff', 'Designer'], ['M', '#0e7490', 'Marcus · Acme']].map(([t, c, n], i) => `<div class="mt-tile${i === 1 ? ' talk' : ''}">${i === 0 ? '<img src="/assets/cv/griffin-id.jpg" alt="">' : `<span style="--c:${c}">${t}</span>`}<em>${n}</em></div>`).join('')}</div>
       <div class="mt-bar"><span>Kickoff · Acme × MOMENT · 32:14</span><i>${I.mic}</i><i>${I.cam}</i><i class="on">${I.share}</i><i class="mt-end">${I.end}</i></div>
     </div>`;
 
@@ -185,27 +196,38 @@ window.CVVisuals = window.CVVisuals || {};
         <p class="cv-foot">Everything closed before launch day.</p></div>
     </div>`;
 
-  // 6 · handoff: call + repo link, then the client sets up in Sheaf
+  // 6 · handoff: call + repo link, then the client edits in Sheaf by
+  // prompt (the headline) and visually (clicks the button, retypes it)
   const handoff = () => `
     <div class="ho">
       <div class="ho-call">
-        <div class="ho-tiles">${[['G', '#111'], ['D', '#7a5af8'], ['M', '#0e7490']].map(([t, c], i) => `<span class="ho-t${i === 1 ? ' talk' : ''}"><b style="--c:${c}">${t}</b></span>`).join('')}</div>
+        <div class="ho-tiles"><span class="ho-t"><img src="/assets/cv/griffin-id.jpg" alt=""></span>${[['D', '#7a5af8'], ['M', '#0e7490']].map(([t, c], i) => `<span class="ho-t${i === 0 ? ' talk' : ''}"><b style="--c:${c}">${t}</b></span>`).join('')}</div>
         <div class="ho-chat"><p class="ho-ch">In-call messages</p>
           <div class="ho-m" style="--d:0"><b>Griffin</b><span>Here’s your repo. It’s yours now:</span>
-            <a class="ho-gh">${I.gh}<span><b>acme/acme-site</b><em>Next.js + Sanity · 214 commits · main</em></span></a></div>
-          <div class="ho-m" style="--d:1"><b>Griffin</b><span>Plus HANDOVER.md, UPDATING.md and a starter prompt for your AI tool.</span></div>
-          <div class="ho-m" style="--d:2"><b>Dana</b><span>Connected!</span></div>
+            <a class="ho-gh">${I.gh}<span><b>acme/acme-site</b><em>Next.js + Sanity · main</em></span></a></div>
+          <div class="ho-m" style="--d:1"><b>Griffin</b><span>Plus HANDOVER.md, UPDATING.md and a starter prompt for your editor.</span></div>
+          <div class="ho-m" style="--d:2"><b>Dana</b><span>Connected, trying an edit now.</span></div>
         </div>
       </div>
       <div class="sf">
-        <div class="sf-bar"><i></i><i></i><i></i><span>Sheaf</span></div>
+        <div class="sf-bar"><i></i><i></i><i></i><span>Sheaf · acme/acme-site</span></div>
         <div class="sf-app">
-          <aside class="sf-side"><p class="sf-logo">Sheaf</p><p class="sf-area on">Acme site<em>main</em></p><p class="sf-area">Blog drafts</p></aside>
-          <main class="sf-main">
-            <div class="sf-conn">${I.gh}<span>acme/acme-site</span><em>${I.check} connected</em></div>
+          <main class="sf-chat">
             <div class="sf-you">Change the hero headline to “Payments, without the paperwork.”</div>
-            <div class="sf-ai"><span class="sf-step">Edited <b>app/page.tsx</b> · ran the build</span><span class="sf-step">Preview ready · <u>acme-site-git-hero.vercel.app</u></span><p>Done. The new headline is live on the preview; merge when you’re happy.</p></div>
+            <div class="sf-ai"><span class="sf-step">Edited <b>app/page.tsx</b> · preview rebuilt</span><p>Done. Updated on the preview.</p></div>
+            <div class="sf-vis"><span class="sf-step">Visual edit · <b>Hero button</b> text</span><p>Saved to your branch.</p></div>
+            <div class="sf-in">Ask for a change, or click anything in the preview</div>
           </main>
+          <div class="sf-prev">
+            <p class="sf-pbar"><span>Preview</span><em>acme-site-git-edits.vercel.app</em></p>
+            <div class="sf-site"><p class="sf-snav"><b>acme</b><i></i><i></i><i></i></p>
+              <h4 class="sf-h"><span class="a">Invoicing for modern teams.</span><span class="b">Payments, without the paperwork.</span></h4>
+              <p class="sf-sub">Send, track and reconcile in one place.</p>
+              <span class="sf-btn"><span class="a">Book a demo</span><span class="b">Start free trial</span><i class="sf-sel"><em>Edit text</em></i></span>
+              <div class="sf-cards"><i></i><i></i><i></i></div>
+              <span class="sf-cur"><svg viewBox="0 0 12 16"><path d="M1 1v12l3-3 2 5 2-1-2-5h4z"/></svg></span>
+            </div>
+          </div>
         </div>
       </div>
     </div>`;
