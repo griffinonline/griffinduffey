@@ -62,7 +62,24 @@
 
   // Demos start from the top each time their slide comes up. Slides that
   // aren't showing are parked (display: none), so their demos pause.
+  // Numbers marked data-count count up once each time their slide lands.
+  const RMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function countUp(s) {
+    s.querySelectorAll('[data-count]').forEach((el) => {
+      const to = +el.dataset.count;
+      if (RMQ.matches) { el.textContent = to; return; }
+      const t0 = performance.now() + 450, dur = 1100;
+      el.textContent = '0';
+      const tick = (now) => {
+        const p = Math.min(1, Math.max(0, (now - t0) / dur));
+        el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
+        if (p < 1 && s.classList.contains('is-on')) requestAnimationFrame(tick); else el.textContent = to;
+      };
+      requestAnimationFrame(tick);
+    });
+  }
   function restart(s) {
+    countUp(s);
     s.querySelectorAll('[data-visual]').forEach((st) => {
       if (st.__vmSeek) st.__vmSeek(0);
       if (st.__vsheaf) { st.__vsheaf.seek(0); st.__vsheaf.play(); }
