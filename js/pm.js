@@ -83,6 +83,7 @@
     s.querySelectorAll('[data-visual]').forEach((st) => {
       if (st.__vmSeek) st.__vmSeek(0);
       if (st.__vsheaf) { st.__vsheaf.seek(0); st.__vsheaf.play(); }
+      if (st.__restart) st.__restart();
     });
   }
   function parkOthers(delay) {

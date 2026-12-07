@@ -77,3 +77,75 @@ window.CVVisuals = window.CVVisuals || {};
       <div class="tv-sign"><span>ready for handoff</span><b>5 / 5</b></div>`);
   };
 })();
+
+// ---------------------------------------------------------------------------
+// "How I run it" slide: one frame, six scenes that play in turn (intake,
+// kickoff, assigning work, client updates, QA, handoff). The rail beside it
+// (in pm.html) shows which stage is playing and can be clicked. Scenes are
+// display:none until active, so their CSS animations restart every time.
+// pm.js calls el.__restart() when the slide comes up.
+// ---------------------------------------------------------------------------
+(function () {
+  const frame = (title, body, cls = '') =>
+    `<div class="tv-win ${cls}"><div class="tv-bar"><i></i><i></i><i></i><span>${title}</span></div><div class="tv-body">${body}</div></div>`;
+  const SCENE_MS = 4200;
+
+  const kickoff = () => {
+    const rows = [['concept boards', 0, 1], ['homepage design', 1, 2], ['build + more pages', 2, 3.5], ['qa + launch', 3.4, 4]];
+    return frame('kickoff · week-by-week plan', `
+      <div class="ok-weeks"><span></span>${['wk 1', 'wk 2', 'wk 3', 'wk 4'].map((w) => `<span>${w}</span>`).join('')}</div>
+      ${rows.map(([n, a, b], i) => `<div class="ok-row" style="--d:${i}"><span>${n}</span><span class="ok-track"><b style="left:${(a / 4) * 100}%;width:${((b - a) / 4) * 100}%"></b><i class="ok-rev" style="left:${(b / 4) * 100}%"></i></span></div>`).join('')}
+      <div class="ok-foot"><span class="ok-dot"></span>review dates on the client’s calendar · posted in the shared channel</div>`);
+  };
+  const assign = () => {
+    const cols = [
+      ['to do', [['more pages: about, careers', 'D']]],
+      ['in progress', [['homepage v2 from feedback', 'D'], ['build homepage', 'Dev']]],
+      ['review', [['feature imagery', 'C']]],
+    ];
+    return frame('studio dashboard · this sprint', `
+      <div class="as-cols">${cols.map(([h, cards], ci) => `<div class="as-col"><p>${h}</p>${cards.map(([t, who], k) => `<div class="as-card" style="--d:${ci * 2 + k}"><span>${t}</span><i class="as-who as-${who.toLowerCase()}">${who}</i></div>`).join('')}</div>`).join('')}</div>
+      <div class="as-brief"><b>brief · homepage v2</b><p>what changed from review, what’s final, where the files are. due thu.</p><span>picked up by <i class="as-who as-d">D</i></span></div>`);
+  };
+  const updates = () => frame('#client-shared · slack', `
+      <div class="up-msg"><span class="up-av">g</span><div><p class="up-h"><b>griffin</b> 10:12</p>
+        <p class="up-l" style="--d:0"><b>what we did</b> homepage v2 is up in figma with your notes folded in.</p>
+        <p class="up-l" style="--d:1"><b>what we need</b> final logo files and sign-off on v2 by wednesday.</p>
+        <p class="up-l" style="--d:2"><b>what’s next</b> build starts thursday; staging link early next week.</p>
+        <span class="up-react">✓ seen · 2</span></div></div>
+      <div class="up-msg up-reply"><span class="up-av up-c">c</span><div><p class="up-h"><b>client</b> 10:31</p><p>super clear, thanks! files coming this afternoon.</p></div></div>`);
+  const qa = () => frame('qa · build vs approved figma', `
+      <div class="qa-panes">
+        <div class="qa-pane"><p>figma</p><div class="qa-page"><i class="qa-h"></i><i class="qa-l"></i><i class="qa-l s"></i><i class="qa-btn"></i><i class="qa-img"></i></div></div>
+        <div class="qa-pane qa-build"><p>staging</p><div class="qa-page"><i class="qa-h"></i><i class="qa-l"></i><i class="qa-l s"></i><i class="qa-btn"></i><i class="qa-img"></i>
+          <span class="qa-pin" style="--d:0;left:62%;top:14%">spacing 24 → 32</span><span class="qa-pin" style="--d:1;left:8%;top:52%">button radius</span><span class="qa-pin" style="--d:2;left:40%;top:80%">image crop</span><i class="qa-scan"></i></div></div>
+      </div>
+      <div class="qa-foot"><span>issues logged and closed before launch</span><b class="qa-count"><i></i> / 12 closed</b></div>`);
+
+  window.CVVisuals['pm-ops'] = (el) => {
+    const rail = el.closest('.slide').querySelectorAll('.ops-rail li');
+    el.classList.add('ops-frame');
+    el.innerHTML = ['intake', 'kickoff', 'assign', 'updates', 'qa', 'handoff'].map((k) => `<div class="ops-scene ops-${k}" data-scene="${k}"></div>`).join('');
+    const scenes = Array.from(el.children);
+    window.CVVisuals['pm-intake'](scenes[0]);
+    scenes[1].innerHTML = kickoff();
+    scenes[2].innerHTML = assign();
+    scenes[3].innerHTML = updates();
+    scenes[4].innerHTML = qa();
+    window.CVVisuals['pm-handoff'](scenes[5]);
+    scenes.forEach((s) => s.classList.add('tv'));
+    let cur = 0, timer = 0;
+    const show = (i) => {
+      cur = (i + scenes.length) % scenes.length;
+      scenes.forEach((s, k) => s.classList.toggle('on', k === cur));
+      rail.forEach((r, k) => { r.classList.toggle('on', k === cur); r.classList.remove('run'); });
+      void el.offsetWidth;
+      if (rail[cur]) rail[cur].classList.add('run');
+      clearTimeout(timer);
+      timer = setTimeout(() => { if (el.isConnected && el.closest('.slide.is-on')) show(cur + 1); }, SCENE_MS);
+    };
+    rail.forEach((r, k) => r.addEventListener('click', () => show(k)));
+    el.__restart = () => show(0);
+    show(0);
+  };
+})();
