@@ -238,13 +238,39 @@ window.CVVisuals = window.CVVisuals || {};
     const caps = Array.from(slide.querySelectorAll('.ops-cap'));
     el.classList.add('ops-frame');
     const build = [intake, kickoff, assign, updates, qa, handoff];
-    el.innerHTML = build.map((f, i) => `<div class="ops-scene ops-s${i}">${f()}</div>`).join('');
-    const scenes = Array.from(el.children);
+    // Scenes are drawn on a fixed 1280x840 canvas (real desktop-app
+    // proportions) and scaled as a whole to fit the frame, so they never
+    // stretch or squash with the window.
+    el.innerHTML = `<div class="ops-canvas">${build.map((f, i) => `<div class="ops-scene ops-s${i}">${f()}</div>`).join('')}</div>`;
+    const canvas = el.firstElementChild;
+    const scenes = Array.from(canvas.children);
+    const W = 1180, H = 780;
+    const fit = () => {
+      const w = el.clientWidth, h = el.clientHeight;
+      if (!w || !h) return;
+      const k = Math.min(w / W, h / H);
+      canvas.style.transform = `translate(${((w - W * k) / 2).toFixed(1)}px, 0) scale(${k.toFixed(4)})`;
+    };
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(el);
+    fit();
     let cur = 0, timer = 0, startedAt = 0, left = SCENE_MS, paused = false;
     const arm = (ms) => { clearTimeout(timer); startedAt = performance.now(); left = ms; timer = setTimeout(() => { if (el.isConnected && slide.classList.contains('is-on')) show(cur + 1); }, ms); };
-    const show = (i) => {
+    // Switching scenes scrolls: the old one drifts up and fades while the
+    // new one rises in (reversed when jumping back). The old scene keeps
+    // .on while it leaves, so its contents hold their end state.
+    let outTimer = 0;
+    const show = (i, opts = {}) => {
+      const prev = cur;
       cur = (i + scenes.length) % scenes.length;
-      scenes.forEach((s, k) => s.classList.toggle('on', k === cur));
+      const back = !opts.first && (cur < prev && !(prev === scenes.length - 1 && cur === 0));
+      canvas.style.setProperty('--dy', back ? '-70px' : '70px');
+      clearTimeout(outTimer);
+      scenes.forEach((s) => s.classList.remove('out'));
+      scenes.forEach((s, k) => {
+        if (k === prev && k !== cur && !opts.first) { s.classList.add('out'); return; }
+        s.classList.toggle('on', k === cur);
+      });
+      outTimer = setTimeout(() => scenes.forEach((s, k) => { if (k !== cur) s.classList.remove('on', 'out'); }), 560);
       caps.forEach((c, k) => c.classList.toggle('on', k === cur));
       tabs.forEach((t, k) => { t.classList.toggle('on', k === cur); t.classList.toggle('done', k < cur); t.classList.remove('run'); });
       void el.offsetWidth;
@@ -254,7 +280,7 @@ window.CVVisuals = window.CVVisuals || {};
     tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
     el.addEventListener('mouseenter', () => { paused = true; slide.classList.add('ops-paused'); clearTimeout(timer); left = Math.max(800, left - (performance.now() - startedAt)); });
     el.addEventListener('mouseleave', () => { paused = false; slide.classList.remove('ops-paused'); arm(left); });
-    el.__restart = () => { paused = false; slide.classList.remove('ops-paused'); show(0); };
-    show(0);
+    el.__restart = () => { paused = false; slide.classList.remove('ops-paused'); cur = 0; show(0, { first: true }); };
+    show(0, { first: true });
   };
 })();

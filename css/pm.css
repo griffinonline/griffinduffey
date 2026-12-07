@@ -783,3 +783,31 @@ body.is-touch .help .k-keys { display: none; }
 /* impact first: one line on what changed for the client and the team, then the list */
 .case-impact { font-size: 2.3em; line-height: 1.32; margin-top: 0.8em; padding-left: 0.7em; border-left: 0.14em solid var(--link); text-wrap: pretty; }
 @media (max-width: 720px) and (orientation: portrait) { .case-impact { font-size: 3em; } }
+
+/* fixed-size scene canvas (see pm-tools.js): real app proportions, scaled to fit */
+.ops-stage { border: 0; background: none; overflow: visible; }
+.ops-canvas { position: absolute; left: 0; top: 0; width: 1180px; height: 780px; transform-origin: 0 0; border: 1px solid #c8c8c8; background: #fafafa; overflow: hidden; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06); }
+.ops-scene { font-size: 15px; line-height: 1.46; }
+.sk { grid-template-columns: 68px 250px 1fr; grid-template-rows: 40px 1fr; }
+.sk.sk-narrow { grid-template-columns: 56px 190px 1fr; }
+.sk-feed { padding: 8px 20px 4px; }
+.sk-msg { padding: 7px 4px; }
+.sk-av { width: 36px; height: 36px; border-radius: 7px; font-size: 14px; }
+.sk-dm .sk-av, .sk-mem .sk-av { width: 20px; height: 20px; font-size: 9px; border-radius: 5px; }
+.sk-me .sk-av { width: 26px; height: 26px; }
+.sk-ch { font-size: 15px; padding: 3px 10px; }
+.sk-sec { font-size: 14px; }
+.sk-head { font-size: 17px; padding: 10px 20px 6px; }
+.sk-tabs { font-size: 13.5px; padding: 0 20px; }
+.sk-input { margin: 0 20px 16px; font-size: 15px; }
+@media (max-width: 720px) and (orientation: portrait) { .ops-vis { aspect-ratio: 1180 / 780; } }
+
+/* scene changes scroll: in from below (or above going back), out the other way */
+.ops-scene.on { animation: ops-scroll-in 680ms cubic-bezier(0.2, 0.8, 0.2, 1) both; z-index: 1; }
+.ops-scene.on.out { animation: ops-scroll-out 520ms cubic-bezier(0.4, 0, 0.6, 1) both; z-index: 0; pointer-events: none; }
+@keyframes ops-scroll-in { from { opacity: 0; transform: translateY(var(--dy, 70px)); } }
+@keyframes ops-scroll-out { to { opacity: 0; transform: translateY(calc(var(--dy, 70px) * -0.7)); } }
+@media (prefers-reduced-motion: reduce) {
+  .ops-scene.on { animation: ops-fade 240ms linear both !important; } .ops-scene.on.out { animation: ops-fade-out 200ms linear both !important; }
+}
+@keyframes ops-fade { from { opacity: 0; } } @keyframes ops-fade-out { to { opacity: 0; } }
