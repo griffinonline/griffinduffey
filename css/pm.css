@@ -815,3 +815,6 @@ body.is-touch .help .k-keys { display: none; }
 /* case slides sit centred on the slide so the space is shared top and bottom */
 .s-case .s-body { align-items: center; padding-top: 4em; padding-bottom: 4em; }
 .s-case .case-what { font-size: 2.6em; }
+
+/* stats removed from the how-i-ran-projects head: title and line take the full width */
+.ops-head { grid-template-columns: 1fr; }
