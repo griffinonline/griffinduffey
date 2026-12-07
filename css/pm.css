@@ -818,3 +818,11 @@ body.is-touch .help .k-keys { display: none; }
 
 /* stats removed from the how-i-ran-projects head: title and line take the full width */
 .ops-head { grid-template-columns: 1fr; }
+
+/* bullets: the dash hangs outside the text so wrapped lines align under the first word */
+.case-facts li { position: relative; padding-left: 0.95em; text-indent: 0; }
+.case-facts li::before { content: '–'; position: absolute; left: 0; top: 0; }
+
+/* no orphans: body text avoids a lone last word, headings break into even lines */
+.slide p, .slide li, .slide dd, .slide figcaption, .oc-d, .oc-proof, .help-keys li { text-wrap: pretty; }
+.slide h1, .slide h2, .slide h3, .s-title, .case-what, .cover-line { text-wrap: balance; }
