@@ -805,8 +805,8 @@ body.is-touch .help .k-keys { display: none; }
 /* scene changes scroll: in from below (or above going back), out the other way */
 .ops-scene.on { animation: ops-scroll-in 680ms cubic-bezier(0.2, 0.8, 0.2, 1) both; z-index: 1; }
 .ops-scene.on.out { animation: ops-scroll-out 520ms cubic-bezier(0.4, 0, 0.6, 1) both; z-index: 0; pointer-events: none; }
-@keyframes ops-scroll-in { from { opacity: 0; transform: translateY(var(--dy, 70px)); } }
-@keyframes ops-scroll-out { to { opacity: 0; transform: translateY(calc(var(--dy, 70px) * -0.7)); } }
+@keyframes ops-scroll-in { from { opacity: 0; transform: translateX(var(--dy, 140px)); } }
+@keyframes ops-scroll-out { to { opacity: 0; transform: translateX(calc(var(--dy, 140px) * -1)); } }
 @media (prefers-reduced-motion: reduce) {
   .ops-scene.on { animation: ops-fade 240ms linear both !important; } .ops-scene.on.out { animation: ops-fade-out 200ms linear both !important; }
 }
