@@ -75,14 +75,14 @@ window.CV = {
       id: 'ft-moment',
       kicker: '[oratory] → [MOMENT] · mar → nov 2026',
       title: 'brand + site sprints for software companies',
-      role: 'project lead, design + site development support',
+      role: 'technical project manager, design + site development support',
       body: [
         "[oratory], which became [MOMENT], sold short brand + site sprints: a few weeks from kickoff to a live site. i ran the projects: scoping, client calls, reviews, then a handoff the client could run without us. on six i was also the main builder, figma to production in next.js or astro with a real cms ([g360](#moment/g360), [allobrain](#moment/allobrain), [nps prism](#moment/nps-prism), [handled](#moment/handled), [suppli](#moment/suppli) and [scite](#moment/scite)), and on others i contributed to the build. over about nine months that added up to nearly 30 launched sites.",
       ],
       points: [
         // [name](url) links the project's name to its live site.
         '[g360 technologies](https://www.g360technologies.com): an ai security company. project lead and main builder, figma to a live next.js site.',
-        '[less](https://www.less.tech): a data workflow tool, and one of the sprints i’m proudest of. ran it end to end.',
+        '[less](https://www.less.tech): a data workflow tool, and one of the sprints i’m proudest of.',
         '[tahoe](https://www.tahoelabs.ai/tara): designed and built the launch page for tara, their data tool for ai agents: the visuals, the layout, the story.',
       ],
       links: [['all 37 projects →', '#moment']],
@@ -106,9 +106,9 @@ window.CV = {
     },
     {
       id: 'ft-votive',
-      kicker: 'founder · 2024 → now',
+      kicker: 'owner · 2023 → now',
       title: 'votive: the brand, the store and the back office',
-      role: 'founder, designer + builder',
+      role: 'owner, designer + builder',
       body: [
         "votive is a non-alcoholic beverage company i started and run: chai concentrate and tea kombuchas, sold to 15+ cafes and shops across the southeast. i made the brand and labels, then built the system behind it so one person can run it: a storefront on cloudflare with stripe as the source of truth, a wholesale portal with net-terms invoices, ups labels that buy themselves through shippo, and an order sheet that keeps itself up to date.",
       ],
@@ -131,11 +131,11 @@ window.CV = {
   // The 'good fit for' titles. Hovering one shows the work that fits it.
   hats: [
     { label: 'design engineer', blurb: 'figma to production: real sites with a cms, forms and deploys.',
-      ids: ['allobrain', 'g360', 'handled', 'suppli', 'less', 'musubi', 'devinci', 'throw', 'votive-site', 'wescarroll'] },
+      ids: ['allobrain', 'g360', 'handled', 'suppli', 'musubi', 'devinci', 'throw', 'votive-site', 'wescarroll'] },
     { label: 'forward-deployed engineer', blurb: 'sitting with a client, finding the real problem, shipping the fix.',
       ids: ['tahoe', 'allobrain', 'g360', 'nps-prism', 'votive-back-office', 'handoff-checklist'] },
     { label: 'technical project lead', blurb: 'scope, timelines, client calls and the handoff.',
-      ids: ['moment-job', 'tahoe', 'nps-prism', 'scite', 'qase', 'netbird', 'emdash'] },
+      ids: ['moment-job', 'tahoe', 'nps-prism', 'scite', 'less', 'qase', 'netbird', 'emdash'] },
   ],
   note: 'draft',
   now: '2026-11',
@@ -204,7 +204,7 @@ window.CV = {
       items: [
         {
           // check: "fall of 2026" for the rebrand is from memory ("announced ~sept").
-          id: 'moment-job', title: '[MOMENT] (formerly [Oratory])', sub: 'Project lead, design + site development', year: 2026,
+          id: 'moment-job', title: '[MOMENT] (formerly [Oratory])', sub: 'Technical project manager, design + site development support', year: 2026,
           start: '2026-03', end: '2026-11',
           body: [
             'A design studio making brands and websites for AI and software companies. [Oratory] became [MOMENT] in the fall of 2026.',
@@ -227,7 +227,7 @@ window.CV = {
         },
         {
           // Started Oct 2023 per LinkedIn, confirmed by Griffin 12/7.
-          id: 'votive-job', title: 'Votive', sub: 'Founder', year: 2023, years: '2023–now',
+          id: 'votive-job', title: 'Votive', sub: 'Owner', year: 2023, years: '2023–now',
           img: '/assets/cv/votive-chai.jpg',
           body: [
             'A non-alcoholic beverage company in Greenville: chai concentrate and single-origin tea kombucha. 15+ wholesale accounts across the southeast in the first year.',
@@ -290,7 +290,7 @@ window.CV = {
         {
           // check: stack unknown; I left before the build.
           // check: confirm how much of NetBird's kickoff Griffin ran.
-          id: 'netbird', title: 'NetBird', sub: 'Project lead, research', year: 2026, start: '2026-10', end: '2026-11',
+          id: 'netbird', title: 'NetBird', sub: 'Project lead', year: 2026, start: '2026-10', end: '2026-11',
           what: 'brand + site for an open-source networking company', studio: 'moment', type: 'brand + site sprint',
           status: 'still ongoing when i left',
           body: ['Brand and website sprint, the first run on the 4-week model. I set up the project hub, booked the reviews and gathered inspiration and product UI for the team. I left before the build.'],
