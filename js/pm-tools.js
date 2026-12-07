@@ -255,15 +255,15 @@ window.CVVisuals = window.CVVisuals || {};
     fit();
     let cur = 0, timer = 0, startedAt = 0, left = SCENE_MS, paused = false;
     const arm = (ms) => { clearTimeout(timer); startedAt = performance.now(); left = ms; timer = setTimeout(() => { if (el.isConnected && slide.classList.contains('is-on')) show(cur + 1); }, ms); };
-    // Switching scenes scrolls: the old one drifts up and fades while the
-    // new one rises in (reversed when jumping back). The old scene keeps
+    // Switching scenes scrolls sideways: the new one slides in from the right
+    // while the old one slides out left (reversed when jumping back). The old scene keeps
     // .on while it leaves, so its contents hold their end state.
     let outTimer = 0;
     const show = (i, opts = {}) => {
       const prev = cur;
       cur = (i + scenes.length) % scenes.length;
       const back = !opts.first && (cur < prev && !(prev === scenes.length - 1 && cur === 0));
-      canvas.style.setProperty('--dy', back ? '-70px' : '70px');
+      canvas.style.setProperty('--dy', back ? '-140px' : '140px');
       clearTimeout(outTimer);
       scenes.forEach((s) => s.classList.remove('out'));
       scenes.forEach((s, k) => {
