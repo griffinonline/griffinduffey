@@ -130,12 +130,12 @@ window.CV = {
   ],
   // The 'good fit for' titles. Hovering one shows the work that fits it.
   hats: [
+    { label: 'technical project manager', blurb: 'scope, timelines, client calls and the handoff.',
+      ids: ['moment-job', 'tahoe', 'nps-prism', 'scite', 'less', 'qase', 'netbird', 'emdash'] },
     { label: 'design engineer', blurb: 'figma to production: real sites with a cms, forms and deploys.',
       ids: ['allobrain', 'g360', 'handled', 'suppli', 'musubi', 'devinci', 'throw', 'votive-site', 'wescarroll'] },
     { label: 'forward-deployed engineer', blurb: 'sitting with a client, finding the real problem, shipping the fix.',
       ids: ['tahoe', 'allobrain', 'g360', 'nps-prism', 'votive-back-office', 'handoff-checklist'] },
-    { label: 'technical project lead', blurb: 'scope, timelines, client calls and the handoff.',
-      ids: ['moment-job', 'tahoe', 'nps-prism', 'scite', 'less', 'qase', 'netbird', 'emdash'] },
   ],
   note: 'draft',
   now: '2026-11',
