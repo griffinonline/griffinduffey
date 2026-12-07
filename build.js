@@ -106,6 +106,13 @@ function copyRecursive(src, dst) {
   }
 }
 
+// Each build stamps our own script and style URLs with a fresh ?v=, so
+// browsers fetch new files right away. (_headers asks for no caching, but
+// Cloudflare's zone-level browser cache TTL overrides it with 4 hours.)
+const BUILD_ID = Date.now().toString(36);
+const stampAssets = (html) =>
+  html.replace(/(src|href)="(\/(?:js|css)\/[^"?]+\.(?:js|css))"/g, `$1="$2?v=${BUILD_ID}"`);
+
 async function main() {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
@@ -114,7 +121,7 @@ async function main() {
   for (const entry of fs.readdirSync(PAGES)) {
     if (!entry.endsWith('.html')) continue;
     let html = fs.readFileSync(path.join(PAGES, entry), 'utf-8');
-    html = inlinePartials(html);
+    html = stampAssets(inlinePartials(html));
     fs.writeFileSync(path.join(OUT, entry), html);
     htmlCount++;
   }
