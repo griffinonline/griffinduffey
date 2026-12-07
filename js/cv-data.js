@@ -32,12 +32,12 @@ window.CV = {
   subtitle: 'cv: designer, builder, project lead',
   // Bio: one merged cell to the right of the name block. Draft, Griffin to edit.
   bio: [
-    "i design and build websites, tools and the systems behind them, and i'm usually the person on the call with you too. most recently i ran projects and did most of the building at [oratory], which became [MOMENT], making sites for ai and software companies. before that i started votive, a chai company, and built its whole back office. i studied religion and philosophy at clemson and still read philosophy with friends. i genuinely like working with people.",
+    "i design and build websites, tools and the systems behind them, and i'm usually the person on the call with you too. most recently i led projects at [oratory], which became [MOMENT], making sites for ai and software companies. on six of them i was also the main builder, and on others i contributed to the build. before that i started votive, a chai company, and built its whole back office. i studied religion and philosophy at clemson and still read philosophy with friends. i genuinely like working with people.",
   ],
   // Right-hand header column: what i'm reading (static, update by hand; the
   // Goodreads feed is dead) + top albums (static too: Last.fm's API went
   // Pro-only on 12/1/2026) + links elsewhere.
-  bookCall: '', // check: Griffin's cal.com (or similar) booking link; empty = email fallback
+  bookCall: 'https://cal.com/griffinduffey', // set 12/7; empty = email fallback
   reading: [['2666', 'roberto bolaño', '/assets/cv/book-2666.webp']], // cover: Open Library (Griffin's Anagrama edition)
   // [album, artist, cover]. Name shows on hover (no link). Covers: 500px from Deezer, saved in assets/cv/albums/.
   listening: [
@@ -75,17 +75,17 @@ window.CV = {
       id: 'ft-moment',
       kicker: '[oratory] → [MOMENT] · mar → nov 2026',
       title: 'brand + site sprints for software companies',
-      role: 'project lead, design + site development support',
+      role: 'technical project manager, design + site development support',
       body: [
-        "[oratory], which became [MOMENT], sold short brand + site sprints: a few weeks from kickoff to a live site. i ran the projects and did most of the building: scoping, client calls, figma to production in next.js or astro with a real cms, then a handoff the client could run without us. over about nine months that added up to nearly 30 launched sites.",
+        "[oratory], which became [MOMENT], sold short brand + site sprints: a few weeks from kickoff to a live site. i ran the projects: scoping, client calls, reviews, then a handoff the client could run without us. on six i was also the main builder, figma to production in next.js or astro with a real cms ([g360](#moment/g360), [allobrain](#moment/allobrain), [nps prism](#moment/nps-prism), [handled](#moment/handled), [suppli](#moment/suppli) and [scite](#moment/scite)), and on others i contributed to the build. over about nine months that added up to nearly 30 launched sites.",
       ],
       points: [
         // [name](url) links the project's name to its live site.
         '[g360 technologies](https://www.g360technologies.com): an ai security company. project lead and main builder, figma to a live next.js site.',
-        '[less](https://www.less.tech): a data workflow tool, and one of the sprints i’m proudest of. ran it end to end.',
+        '[less](https://www.less.tech): a data workflow tool, and one of the sprints i’m proudest of.',
         '[tahoe](https://www.tahoelabs.ai/tara): designed and built the launch page for tara, their data tool for ai agents: the visuals, the layout, the story.',
       ],
-      links: [['all 37 projects →', '#moment']],
+      links: [['all projects →', '#moment']],
       visuals: [{ name: 'g360', caption: 'g360 technologies' }, { name: 'less', caption: 'less' }],
     },
     {
@@ -106,9 +106,9 @@ window.CV = {
     },
     {
       id: 'ft-votive',
-      kicker: 'founder · 2024 → now',
+      kicker: 'owner · 2023 → now',
       title: 'votive: the brand, the store and the back office',
-      role: 'founder, designer + builder',
+      role: 'owner, designer + builder',
       body: [
         "votive is a non-alcoholic beverage company i started and run: chai concentrate and tea kombuchas, sold to 15+ cafes and shops across the southeast. i made the brand and labels, then built the system behind it so one person can run it: a storefront on cloudflare with stripe as the source of truth, a wholesale portal with net-terms invoices, ups labels that buy themselves through shippo, and an order sheet that keeps itself up to date.",
       ],
@@ -123,19 +123,19 @@ window.CV = {
   ],
   // Info rows under the subtitle, next to the photo. [moment] becomes a link.
   facts: [
-    ['currently based in', 'greenville, sc'],
+    ['currently', 'remote, based in greenville, sc'],
     ['previously at', '[MOMENT] @otw'], // @otw = the open-to-work note (cv.js)
-    ['skills:', 'figma · web dev (next.js, astro, sanity) · ai-native building · client success · project leadership · brand + identity · integrations + automations'],
+    ['skills:', 'figma · web dev (next.js, astro, sanity, webflow, framer) · ai-native building with claude code · client communication + success · project leadership · brand + identity · integrations + automations'],
     ['good fit for:', '@hats'],
   ],
   // The 'good fit for' titles. Hovering one shows the work that fits it.
   hats: [
     { label: 'design engineer', blurb: 'figma to production: real sites with a cms, forms and deploys.',
-      ids: ['allobrain', 'g360', 'handled', 'suppli', 'less', 'musubi', 'devinci', 'throw', 'votive-site', 'wescarroll'] },
+      ids: ['allobrain', 'g360', 'handled', 'suppli', 'musubi', 'devinci', 'throw', 'votive-site', 'wescarroll'] },
     { label: 'forward-deployed engineer', blurb: 'sitting with a client, finding the real problem, shipping the fix.',
       ids: ['tahoe', 'allobrain', 'g360', 'nps-prism', 'votive-back-office', 'handoff-checklist'] },
     { label: 'technical project lead', blurb: 'scope, timelines, client calls and the handoff.',
-      ids: ['moment-job', 'tahoe', 'nps-prism', 'scite', 'qase', 'netbird', 'emdash'] },
+      ids: ['moment-job', 'tahoe', 'nps-prism', 'scite', 'less', 'qase', 'netbird', 'emdash'] },
   ],
   note: 'draft',
   now: '2026-11',
@@ -164,10 +164,10 @@ window.CV = {
       // One paragraph, [oratory] / [moment] become links (see cv.js `rich`).
       // check: "in the fall of 2026" (the rebrand) and "march to november
       // 2026" (my dates there) aren't confirmed yet.
-      intro: '[oratory] was a design studio making brands and websites for ai and software companies. in the fall of 2026 it became [MOMENT], a rebrand, not a second studio, selling short brand + site sprints. i was project lead, the main ai-assisted builder and the client contact on most of these projects, and i built the studio\'s internal tools. i was there from march to november 2026, when the team reset. projects still starting then say how far i got.',
+      intro: '[oratory] was a design studio making brands and websites for ai and software companies. in the fall of 2026 it became [MOMENT], a rebrand, not a second studio, selling short brand + site sprints. i was project lead and the client contact on most of these projects, the main builder on six (marked below) and a contributor to the build on others. under the projects: how i ran them, and the studio dashboards i built. i was there from march to november 2026, when the team reset. projects still starting then say how far i got.',
       groups: [
         { section: 'moment + oratory', label: 'client projects', kind: 'client' },
-        { section: 'moment + oratory', label: 'studio tools + sales', kind: 'internal' },
+        { section: 'moment + oratory', label: 'how i ran projects', kind: 'internal' },
       ],
     },
     {
@@ -204,19 +204,19 @@ window.CV = {
       items: [
         {
           // check: "fall of 2026" for the rebrand is from memory ("announced ~sept").
-          id: 'moment-job', title: '[MOMENT] (formerly [Oratory])', sub: 'Project lead, design + site development', year: 2026,
+          id: 'moment-job', title: '[MOMENT] (formerly [Oratory])', sub: 'Technical project manager, design + site development support', year: 2026,
           start: '2026-03', end: '2026-11',
           body: [
             'A design studio making brands and websites for AI and software companies. [Oratory] became [MOMENT] in the fall of 2026.',
-            'As project lead, I ran 32 client projects: scoping, timelines, client calls, reviews. 29 made it to launch or handoff, and the last three were still in their first weeks when I left. On most of them I also built pages and QA\'d before launch, and I was the main AI-assisted builder on AlloBrain, G360, Suppli, Handled, Scite and NPS Prism.',
+            'As project lead, I ran 32 client projects: scoping, timelines, client calls, reviews. 29 made it to launch or handoff, and the last three were still in their first weeks when I left. On six I was also the main AI-assisted builder: [AlloBrain](#moment/allobrain), [G360](#moment/g360), [Suppli](#moment/suppli), [Handled](#moment/handled), [Scite](#moment/scite) and [NPS Prism](#moment/nps-prism). On others I contributed to the build.',
             'Between client work I built the tools the studio ran on: a project dashboard, an ops system that reads scope and timelines from Slack and the repos, the intake and launch docs, and sales decks.',
           ],
           links: [['every project, with my role', '#moment'], ['moment.so', 'https://moment.so']],
           stack: 'Next.js, Astro, Sanity, Vercel, Cloudflare, Figma, Claude Code',
         },
         {
-          // check: the Work tab says 2025, the abridged tab says 2024–2025.
-          id: 'meridian', title: 'Meridian Design', sub: 'Design engineer', year: 2024, years: '2024–2025',
+          // Dates from LinkedIn (Nov 2024 – Feb 2026, contract), confirmed by Griffin 12/7.
+          id: 'meridian', title: 'Meridian Design', sub: 'Design engineer', year: 2024, years: '2024–2026',
           body: [
             'Designed and built websites for clients and agencies, mostly in Webflow, usually from Figma designs.',
             'Led Throw from concept to launch, and co-developed sites for Tabbi, AAA Storage, Sam Acho, Berry and Pitchsafe.',
@@ -226,8 +226,8 @@ window.CV = {
           stack: 'Webflow, Figma',
         },
         {
-          // check: the Work tab says Votive started 2025; the abridged tab and the description say 2024.
-          id: 'votive-job', title: 'Votive', sub: 'Founder', year: 2024, years: '2024–now',
+          // Started Oct 2023 per LinkedIn, confirmed by Griffin 12/7.
+          id: 'votive-job', title: 'Votive', sub: 'Owner', year: 2023, years: '2023–now',
           img: '/assets/cv/votive-chai.jpg',
           body: [
             'A non-alcoholic beverage company in Greenville: chai concentrate and single-origin tea kombucha. 15+ wholesale accounts across the southeast in the first year.',
@@ -283,16 +283,16 @@ window.CV = {
           // check: contract paper was Oratory's; branded MOMENT from 11/2.
           id: 'vitally', title: 'Vitally', sub: 'Project lead', year: 2026, start: '2026-11',
           what: 'site for a new vitally product, brand by studio freight', studio: 'moment', type: 'brand + site sprint',
-          status: 'started: i ran kickoff and the first week before i left', see: 'not public yet',
+          status: 'still ongoing when i left', see: 'not public yet',
           body: ['Website for a new Vitally product, with the brand by Studio Freight. I ran the kickoff, gathered the client\'s positioning and product UI into one place, and set up the stack conversation. I left a week in.'],
           links: [],
         },
         {
           // check: stack unknown; I left before the build.
           // check: confirm how much of NetBird's kickoff Griffin ran.
-          id: 'netbird', title: 'NetBird', sub: 'Project lead, research', year: 2026, start: '2026-10', end: '2026-11',
+          id: 'netbird', title: 'NetBird', sub: 'Project lead', year: 2026, start: '2026-10', end: '2026-11',
           what: 'brand + site for an open-source networking company', studio: 'moment', type: 'brand + site sprint',
-          status: 'early phase: i set up kickoff and ran the first weeks',
+          status: 'still ongoing when i left',
           body: ['Brand and website sprint, the first run on the 4-week model. I set up the project hub, booked the reviews and gathered inspiration and product UI for the team. I left before the build.'],
           links: [],
         },
@@ -300,14 +300,14 @@ window.CV = {
           // check: stack unknown; I left before the build.
           id: 'emdash', title: 'Emdash', sub: 'Project lead', year: 2026, start: '2026-10', end: '2026-11',
           what: 'the first [MOMENT] brand + site sprint', studio: 'moment', type: 'brand + site sprint',
-          status: 'early phase: i wrote the intake and ran the first weeks',
+          status: 'still ongoing when i left',
           body: ['The first [MOMENT] brand and site sprint. I wrote the client intake it ran on (a long and a short version) and was on it until I left.'],
           links: [],
         },
         {
           // check: default.com (11/23) is Next.js + Sanity, but the only repo is a static preview; can't tell if the MOMENT homepage shipped. Stack left blank.
           // check: status after Sept; oratory-ops still had it active.
-          id: 'default', title: 'Default', sub: 'Project lead', year: 2026, start: '2026-08',
+          id: 'default', title: 'Default', sub: 'Shared project support', year: 2026, start: '2026-08',
           what: 'brand + homepage', studio: 'moment', type: 'brand + site sprint', status: 'handed off',
           body: ['Brand and homepage.'],
           links: [],
@@ -565,25 +565,45 @@ window.CV = {
           body: ['Marketing site.'],
           links: [],
         },
-        // ---- studio tools + sales (kind: internal) ----
+        // ---- how i ran projects (kind: internal) ----
+        // 12/7 (Griffin): this group shows how the pm, client success, docs,
+        // qa and handoff work went, with the studio dashboards kept below.
+        // Facts match the resume (career/resume-pm.md); add nothing it doesn't say.
         {
-          id: 'handoff-checklist', title: 'Handoff checklist', sub: 'Writer', year: 2026, start: '2026-10', kind: 'internal',
-          what: 'the steps before a client takes over a site', studio: 'moment', type: 'internal tool', status: 'internal',
-          body: ['The steps before a site goes to the client: accounts, domains, secrets, what still runs on our side, and a check for what a repo transfer leaves connected.'],
+          id: 'pm-practice', title: 'Project management', sub: 'Project lead', year: 2026, start: '2026-03', end: '2026-11', kind: 'internal',
+          what: 'fixed sprints, usually 6–8 projects at once', studio: 'moment', type: 'how i ran projects', status: 'every project', see: 'examples on request',
+          body: [
+            'Each project ran as a fixed sprint: scoping, kickoff, weekly check-ins, approval gates, launch and handoff. Usually 6–8 were active at once, up to 15 at peak.',
+            'The team was a 5-person core plus a rotating bench of contract designers and developers, fully async across time zones. I turned each day\'s decisions into briefs anyone could pick up cold.',
+          ],
           links: [],
         },
         {
-          id: 'intake', title: 'Client intake + launch doc', sub: 'Writer & developer', year: 2026, start: '2026-10', kind: 'internal',
-          what: 'intake forms (long + short) and the delivery terms for sprints', studio: 'moment', type: 'internal tool', status: 'internal',
-          body: ['The client intake for [MOMENT] sprints, in a long contract-driven version and a short 17-question one, plus the launch doc that set out delivery terms.'],
+          id: 'client-success', title: 'Client success', sub: 'Client contact', year: 2026, start: '2026-03', end: '2026-11', kind: 'internal',
+          what: 'the client relationship, kickoff to handoff', studio: 'moment', type: 'how i ran projects', status: 'every project', see: 'examples on request',
+          body: ['I owned the client relationship on my projects, working directly with founders, CEOs and marketing teams. When a project outgrew its scope, I worked out a new arrangement with the client.'],
           links: [],
         },
         {
-          id: 'sales-decks', title: 'Sales decks', sub: 'Designer', year: 2026, start: '2026-09', end: '2026-10', kind: 'internal',
-          what: 'sales-call decks, one per brand direction, from a past project', studio: 'moment', type: 'sales', status: 'internal',
-          body: ['Sales-call decks in Figma, one per brand direction, built from a past project as the worked example. Plus a positioning and homepage-wireframe example.'],
+          id: 'intake', title: 'Project docs', sub: 'Writer', year: 2026, start: '2026-03', end: '2026-11', kind: 'internal',
+          what: 'intake, launch terms and daily briefs', studio: 'moment', type: 'how i ran projects', status: 'internal', see: 'examples on request',
+          body: ['The client intake for [MOMENT] sprints, in a long contract-driven version and a short 17-question one, plus the launch doc that set out delivery terms, and the daily briefs that kept the team in step.'],
           links: [],
-          stack: 'Figma',
+        },
+        {
+          id: 'qa', title: 'QA', sub: 'Reviewer', year: 2026, start: '2026-03', end: '2026-11', kind: 'internal',
+          what: 'every build checked against the approved design', studio: 'moment', type: 'how i ran projects', status: 'every project', see: 'examples on request',
+          body: ['Before launch, I checked every build against the approved Figma and the design-system rules.'],
+          links: [],
+        },
+        {
+          id: 'handoff-checklist', title: 'Handoff', sub: 'Project lead + writer', year: 2026, start: '2026-03', end: '2026-11', kind: 'internal',
+          what: 'handoff calls, a checklist, clients set up to run their own site', studio: 'moment', type: 'how i ran projects', status: 'every project', see: 'examples on request',
+          body: [
+            'Every client was set up to own and run their site after handoff, including non-technical teams who edit with AI tools. Handoff calls walked them through it.',
+            'The handoff checklist covered the steps before a site goes to the client: accounts, domains, secrets, what still runs on our side, and a check for what a repo transfer leaves connected.',
+          ],
+          links: [],
         },
         {
           id: 'oratory-ops', title: 'Studio ops system', sub: 'Developer', year: 2026, start: '2026-09', end: '2026-10', kind: 'internal',
@@ -594,8 +614,8 @@ window.CV = {
         },
         {
           id: 'pm-app', title: 'Studio PM app', sub: 'Designer & main developer', year: 2026, start: '2026-04', end: '2026-08', kind: 'internal',
-          what: 'project dashboard that replaced coda', studio: 'oratory', type: 'internal tool', status: 'internal (retired)',
-          body: ['A project dashboard for the studio to replace Coda: projects, timelines and client intake, wired into Slack with AI status rollups. Started with a teammate, then mostly mine.'],
+          what: 'project dashboard that replaced notion', studio: 'oratory', type: 'internal tool', status: 'internal (retired)',
+          body: ['A project dashboard for the studio to replace Notion: projects, timelines and client intake, wired into Slack with AI status rollups. Started with a teammate, then mostly mine.'],
           links: [],
           stack: 'Laravel, Inertia, React, Tailwind, Neon',
         },
