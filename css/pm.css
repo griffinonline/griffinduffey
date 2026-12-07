@@ -811,3 +811,6 @@ body.is-touch .help .k-keys { display: none; }
   .ops-scene.on { animation: ops-fade 240ms linear both !important; } .ops-scene.on.out { animation: ops-fade-out 200ms linear both !important; }
 }
 @keyframes ops-fade { from { opacity: 0; } } @keyframes ops-fade-out { to { opacity: 0; } }
+
+/* case slides read as one block: no section labels, a little air before the list */
+.s-case .case-sec { margin-top: 1.5em; }
