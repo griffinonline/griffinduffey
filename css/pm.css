@@ -698,7 +698,7 @@ body.is-touch .help .k-keys { display: none; }
 .sk-feed { padding: 0.4em 1.2em 0.2em; gap: 0.15em; }
 .sk-msg { grid-template-columns: 2.25em 1fr; gap: 0 0.7em; padding: 0.4em 0.3em; margin: 0 -0.3em; border-radius: 0.3em; }
 .sk-av { width: 2.25em; height: 2.25em; border-radius: 0.4em; overflow: hidden; }
-.sk-photo { background: #ddd; } .sk-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; display: block; }
+.sk-photo { background: #ddd; } .sk-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
 .sk-who { line-height: 1.2; margin-bottom: 0.1em; }
 .sk-ol { margin: 0.25em 0 0.35em 1.3em; }
 .sk-cards { margin-top: 0.45em; gap: 0.5em; }
@@ -708,7 +708,7 @@ body.is-touch .help .k-keys { display: none; }
 .sk-input > span { display: block; padding: 0.55em 0.75em 0.3em; }
 .sk-input p { display: flex; gap: 0.7em; align-items: center; padding: 0.25em 0.6em 0.35em; color: #868686; font-size: 0.85em; }
 .sk-input p i { font-style: normal; font-weight: 700; } .sk-input p b { margin-left: auto; color: #fff; background: #007a5a; border-radius: 0.3em; padding: 0.1em 0.5em; font-weight: normal; }
-.mt-tile img, .ho-t img { width: 2.6em; height: 2.6em; border-radius: 50%; object-fit: cover; object-position: 50% 28%; }
+.mt-tile img, .ho-t img { width: 2.6em; height: 2.6em; border-radius: 50%; object-fit: cover; object-position: 50% 50%; }
 
 /* handoff: sheaf with chat on the left and a live preview on the right */
 .ho { grid-template-columns: 0.8fr 1.4fr; }
