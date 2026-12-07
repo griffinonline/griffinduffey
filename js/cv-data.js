@@ -32,7 +32,7 @@ window.CV = {
   subtitle: 'cv: designer, builder, project lead',
   // Bio: one merged cell to the right of the name block. Draft, Griffin to edit.
   bio: [
-    "i design and build websites, tools and the systems behind them, and i'm usually the person on the call with you too. most recently i led projects at [oratory], which became [MOMENT], making sites for ai and software companies. on six of them i was also the main builder, and on others i contributed to the build. before that i started votive, a chai company, and built its whole back office. i studied religion and philosophy at clemson and still read philosophy with friends. i genuinely like working with people.",
+    "i design and build websites, tools and the systems behind them, and i'm usually the person on the call with you too. most recently i led projects at [oratory], which became [MOMENT], making sites for ai and software companies. before that i started votive, a chai company, and built its whole back office. i studied religion and philosophy at clemson and still read philosophy with friends. i genuinely like working with people.",
   ],
   // Right-hand header column: what i'm reading (static, update by hand; the
   // Goodreads feed is dead) + top albums (static too: Last.fm's API went
@@ -77,7 +77,7 @@ window.CV = {
       title: 'brand + site sprints for software companies',
       role: 'technical project manager, design + site development support',
       body: [
-        "[oratory], which became [MOMENT], sold short brand + site sprints: a few weeks from kickoff to a live site. i ran the projects: scoping, client calls, reviews, then a handoff the client could run without us. on six i was also the main builder, figma to production in next.js or astro with a real cms ([g360](#moment/g360), [allobrain](#moment/allobrain), [nps prism](#moment/nps-prism), [handled](#moment/handled), [suppli](#moment/suppli) and [scite](#moment/scite)), and on others i contributed to the build. over about nine months that added up to nearly 30 launched sites.",
+        "[oratory], which became [MOMENT], sold short brand + site sprints: a few weeks from kickoff to a live site. i ran the projects: scoping, client calls, reviews, then a handoff the client could run without us. i often owned site development too, figma to production in next.js or astro with a real cms. over about nine months that added up to nearly 30 launched sites.",
       ],
       points: [
         // [name](url) links the project's name to its live site.
