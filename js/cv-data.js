@@ -32,7 +32,7 @@ window.CV = {
   subtitle: 'cv: designer, builder, project lead',
   // Bio: one merged cell to the right of the name block. Draft, Griffin to edit.
   bio: [
-    "i design and build websites, tools and the systems behind them, and i'm usually the person on the call with you too. most recently i led projects at [oratory], which became [MOMENT], making sites for ai and software companies. before that i started votive, a chai company, and built its whole back office. i studied religion and philosophy at clemson and still read philosophy with friends. i genuinely like working with people.",
+    "i design and build websites, tools and the systems behind them, and i'm usually the person on the call with you too. most recently i led projects at [oratory], which became [MOMENT], making sites for ai and software companies: 32 brand and website projects in nine months, from scoping and client calls to launch and handoff, and i often built the sites myself. before that i started votive, a chai company, and built its whole back office. i studied religion and philosophy at clemson and still read philosophy with friends. i genuinely like working with people.",
   ],
   // Right-hand header column: what i'm reading (static, update by hand; the
   // Goodreads feed is dead) + top albums (static too: Last.fm's API went
@@ -53,6 +53,8 @@ window.CV = {
     ['are.na', 'https://www.are.na/griffin-duffey'],
   ],
   // Bio cell carousel: random work artifacts (slow strip, pauses on hover).
+  // Off 12/7 (Griffin: too much in the header). Set true to bring it back.
+  showArtifacts: false,
   artifacts: [
     ['/assets/visuals/votive/label-chai.webp', 'votive chai label'],
     ['/assets/visuals/votive/wordmark-star.webp', 'votive wordmark'],

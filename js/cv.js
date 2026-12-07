@@ -381,7 +381,7 @@
       const bioIn = el('div', 'bio-inner', `<div class="bio-text">${CV.bio.map((p) => `<p>${rich(p)}</p>`).join('')}</div>`);
       bio.append(bioIn);
       // Carousel of work artifacts fills the space under the bio text.
-      if (CV.artifacts && CV.artifacts.length) {
+      if (CV.showArtifacts !== false && CV.artifacts && CV.artifacts.length) {
         const items = CV.artifacts.map(([src, alt]) => `<figure><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" title="${esc(alt)}"></figure>`).join('');
         bioIn.append(el('div', 'artifacts', `<div class="art-track">${items}${items.replace(/<figure>/g, '<figure aria-hidden="true">')}</div>`));
       }
