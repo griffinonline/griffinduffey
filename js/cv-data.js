@@ -85,7 +85,7 @@ window.CV = {
         '[less](https://www.less.tech): a data workflow tool, and one of the sprints i’m proudest of.',
         '[tahoe](https://www.tahoelabs.ai/tara): designed and built the launch page for tara, their data tool for ai agents: the visuals, the layout, the story.',
       ],
-      links: [['all 37 projects →', '#moment']],
+      links: [['all projects →', '#moment']],
       visuals: [{ name: 'g360', caption: 'g360 technologies' }, { name: 'less', caption: 'less' }],
     },
     {
@@ -164,10 +164,10 @@ window.CV = {
       // One paragraph, [oratory] / [moment] become links (see cv.js `rich`).
       // check: "in the fall of 2026" (the rebrand) and "march to november
       // 2026" (my dates there) aren't confirmed yet.
-      intro: '[oratory] was a design studio making brands and websites for ai and software companies. in the fall of 2026 it became [MOMENT], a rebrand, not a second studio, selling short brand + site sprints. i was project lead and the client contact on most of these projects, the main builder on six (marked below), a contributor to the build on others, and i built the studio\'s internal tools. i was there from march to november 2026, when the team reset. projects still starting then say how far i got.',
+      intro: '[oratory] was a design studio making brands and websites for ai and software companies. in the fall of 2026 it became [MOMENT], a rebrand, not a second studio, selling short brand + site sprints. i was project lead and the client contact on most of these projects, the main builder on six (marked below) and a contributor to the build on others. under the projects: how i ran them, and the studio dashboards i built. i was there from march to november 2026, when the team reset. projects still starting then say how far i got.',
       groups: [
         { section: 'moment + oratory', label: 'client projects', kind: 'client' },
-        { section: 'moment + oratory', label: 'studio tools + sales', kind: 'internal' },
+        { section: 'moment + oratory', label: 'how i ran projects', kind: 'internal' },
       ],
     },
     {
@@ -565,25 +565,45 @@ window.CV = {
           body: ['Marketing site.'],
           links: [],
         },
-        // ---- studio tools + sales (kind: internal) ----
+        // ---- how i ran projects (kind: internal) ----
+        // 12/7 (Griffin): this group shows how the pm, client success, docs,
+        // qa and handoff work went, with the studio dashboards kept below.
+        // Facts match the resume (career/resume-pm.md); add nothing it doesn't say.
         {
-          id: 'handoff-checklist', title: 'Handoff checklist', sub: 'Writer', year: 2026, start: '2026-10', kind: 'internal',
-          what: 'the steps before a client takes over a site', studio: 'moment', type: 'internal tool', status: 'internal',
-          body: ['The steps before a site goes to the client: accounts, domains, secrets, what still runs on our side, and a check for what a repo transfer leaves connected.'],
+          id: 'pm-practice', title: 'Project management', sub: 'Project lead', year: 2026, start: '2026-03', end: '2026-11', kind: 'internal',
+          what: 'fixed sprints, usually 6–8 projects at once', studio: 'moment', type: 'how i ran projects', status: 'every project', see: 'examples on request',
+          body: [
+            'Each project ran as a fixed sprint: scoping, kickoff, weekly check-ins, approval gates, launch and handoff. Usually 6–8 were active at once, up to 15 at peak.',
+            'The team was a 5-person core plus a rotating bench of contract designers and developers, fully async across time zones. I turned each day\'s decisions into briefs anyone could pick up cold.',
+          ],
           links: [],
         },
         {
-          id: 'intake', title: 'Client intake + launch doc', sub: 'Writer & developer', year: 2026, start: '2026-10', kind: 'internal',
-          what: 'intake forms (long + short) and the delivery terms for sprints', studio: 'moment', type: 'internal tool', status: 'internal',
-          body: ['The client intake for [MOMENT] sprints, in a long contract-driven version and a short 17-question one, plus the launch doc that set out delivery terms.'],
+          id: 'client-success', title: 'Client success', sub: 'Client contact', year: 2026, start: '2026-03', end: '2026-11', kind: 'internal',
+          what: 'the client relationship, kickoff to handoff', studio: 'moment', type: 'how i ran projects', status: 'every project', see: 'examples on request',
+          body: ['I owned the client relationship on my projects, working directly with founders, CEOs and marketing teams. When a project outgrew its scope, I worked out a new arrangement with the client.'],
           links: [],
         },
         {
-          id: 'sales-decks', title: 'Sales decks', sub: 'Designer', year: 2026, start: '2026-09', end: '2026-10', kind: 'internal',
-          what: 'sales-call decks, one per brand direction, from a past project', studio: 'moment', type: 'sales', status: 'internal',
-          body: ['Sales-call decks in Figma, one per brand direction, built from a past project as the worked example. Plus a positioning and homepage-wireframe example.'],
+          id: 'intake', title: 'Project docs', sub: 'Writer', year: 2026, start: '2026-03', end: '2026-11', kind: 'internal',
+          what: 'intake, launch terms and daily briefs', studio: 'moment', type: 'how i ran projects', status: 'internal', see: 'examples on request',
+          body: ['The client intake for [MOMENT] sprints, in a long contract-driven version and a short 17-question one, plus the launch doc that set out delivery terms, and the daily briefs that kept the team in step.'],
           links: [],
-          stack: 'Figma',
+        },
+        {
+          id: 'qa', title: 'QA', sub: 'Reviewer', year: 2026, start: '2026-03', end: '2026-11', kind: 'internal',
+          what: 'every build checked against the approved design', studio: 'moment', type: 'how i ran projects', status: 'every project', see: 'examples on request',
+          body: ['Before launch, I checked every build against the approved Figma and the design-system rules.'],
+          links: [],
+        },
+        {
+          id: 'handoff-checklist', title: 'Handoff', sub: 'Project lead + writer', year: 2026, start: '2026-03', end: '2026-11', kind: 'internal',
+          what: 'handoff calls, a checklist, clients set up to run their own site', studio: 'moment', type: 'how i ran projects', status: 'every project', see: 'examples on request',
+          body: [
+            'Every client was set up to own and run their site after handoff, including non-technical teams who edit with AI tools. Handoff calls walked them through it.',
+            'The handoff checklist covered the steps before a site goes to the client: accounts, domains, secrets, what still runs on our side, and a check for what a repo transfer leaves connected.',
+          ],
+          links: [],
         },
         {
           id: 'oratory-ops', title: 'Studio ops system', sub: 'Developer', year: 2026, start: '2026-09', end: '2026-10', kind: 'internal',
