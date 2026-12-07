@@ -37,7 +37,7 @@ window.CV = {
   // Right-hand header column: what i'm reading (static, update by hand; the
   // Goodreads feed is dead) + top albums (static too: Last.fm's API went
   // Pro-only on 12/1/2026) + links elsewhere.
-  bookCall: '', // check: Griffin's cal.com (or similar) booking link; empty = email fallback
+  bookCall: 'https://cal.com/griffinduffey', // set 12/7; empty = email fallback
   reading: [['2666', 'roberto bolaño', '/assets/cv/book-2666.webp']], // cover: Open Library (Griffin's Anagrama edition)
   // [album, artist, cover]. Name shows on hover (no link). Covers: 500px from Deezer, saved in assets/cv/albums/.
   listening: [
