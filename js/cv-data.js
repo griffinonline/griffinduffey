@@ -174,15 +174,10 @@ window.CV = {
       ],
     },
     {
-      id: 'built', label: 'built',
-      groups: [{ section: 'design & build' }, { section: 'tools' }],
-    },
-    {
       id: 'votive', label: 'votive',
       groups: [
         { section: 'work', ids: ['votive-job'] },
         { section: 'votive' },
-        { section: 'art & music', ids: ['votive-motion'] },
       ],
     },
     {
@@ -219,7 +214,7 @@ window.CV = {
         },
         {
           // Dates from LinkedIn (Nov 2024 – Feb 2026, contract), confirmed by Griffin 12/7.
-          id: 'meridian', title: 'Meridian Design', sub: 'Design engineer', year: 2024, years: '2024–2026',
+          id: 'meridian', title: 'Meridian Design', sub: 'Design engineer', year: 2024, start: '2024-11', end: '2026-02',
           body: [
             'Designed and built websites for clients and agencies, mostly in Webflow, usually from Figma designs.',
             'Led Throw from concept to launch, and co-developed sites for Tabbi, AAA Storage, Sam Acho, Berry and Pitchsafe.',
@@ -230,7 +225,7 @@ window.CV = {
         },
         {
           // Started Oct 2023 per LinkedIn, confirmed by Griffin 12/7.
-          id: 'votive-job', title: 'Votive', sub: 'Owner', year: 2023, years: '2023–now',
+          id: 'votive-job', title: 'Votive', sub: 'Owner', year: 2023, start: '2023-10', end: 'now',
           img: '/assets/cv/votive-chai.jpg',
           body: [
             'A non-alcoholic beverage company in Greenville: chai concentrate and single-origin tea kombucha. 15+ wholesale accounts across the southeast in the first year.',
@@ -244,10 +239,10 @@ window.CV = {
           body: [
             'Brands and websites for galleries, musicians, tutors and small businesses. Sites designed in Figma, then built in Webflow, Astro or plain HTML.',
           ],
-          links: [['what i built', '#built']],
+          links: [['everything i built', '#everything']],
         },
         {
-          id: 'fbg', title: 'First Baptist Greenville', sub: 'Ministry assistant, spiritual formation & outreach', year: 2024, years: '2024–2026',
+          id: 'fbg', title: 'First Baptist Greenville', sub: 'Ministry assistant, spiritual formation & outreach', year: 2024, start: '2024-05', end: '2026-01',
           body: [
             'Worked with Rev. Camille Loomis Rehnborg to resource the congregation with educational content and organize churchwide events.',
             'FBG champions interfaith community building and a safe place for the marginalized, in the Cooperative Baptist Fellowship.',
@@ -255,7 +250,7 @@ window.CV = {
           links: [],
         },
         {
-          id: 'methodical', title: 'Methodical Coffee', sub: 'Director of beverage', year: 2021, years: '2021–2023',
+          id: 'methodical', title: 'Methodical Coffee', sub: 'Director of beverage', year: 2021, start: '2021-05', end: '2023-06',
           body: [
             'Hired to start the ready-to-drink program: develop new products, perfect old ones, and scale production. Retrofitted medium-batch beer equipment for coffee and tea.',
             'Products: cold brew, chai concentrate, vegan cold brew horchata, slushies, wholesale 12oz cold brew. Beverage revenue more than doubled while I ran it.',
@@ -264,7 +259,7 @@ window.CV = {
           links: [],
         },
         {
-          id: 'ecb', title: 'Electric City Brewing', sub: 'Brewer', year: 2020, years: '2020–2021',
+          id: 'ecb', title: 'Electric City Brewing', sub: 'Brewer', year: 2020, start: '2020-09', end: '2021-04',
           body: [
             'After Clemson I wanted something trade-ish and tactile. Did most of the brewing on a 1BBL system under the owner-brewer, plus coffee roasting and a morning coffee bar. Hands-on and gritty, and where I found out how fun it is to develop drinks.',
           ],
@@ -631,8 +626,8 @@ window.CV = {
       items: [
         {
           // check: wescarroll.com isn't a signed engagement yet; this links the preview build.
-          id: 'wescarroll', title: 'wescarroll.com', sub: 'Designer & developer', year: 2026, start: '2026-10', end: 'now',
-          body: ['Moving a tutoring and coaching site off WordPress to a custom build, keeping every URL working. In progress.'],
+          id: 'wescarroll', title: 'wescarroll.com', sub: 'WordPress to Astro migration', year: 2026, start: '2026-10', end: 'now',
+          body: ['Migrating a tutoring and coaching site from WordPress to Astro, with Sanity for content. Every old page moves over and every URL keeps working. In progress.'],
           site: ['preview', 'https://wescarroll.vercel.app'],
           links: [['preview', 'https://wescarroll.vercel.app']],
           stack: 'Astro, Sanity, Vercel',
@@ -684,6 +679,12 @@ window.CV = {
           site: ['sheaf.to', 'https://sheaf.to'],
           links: [['sheaf.to', 'https://sheaf.to']],
           stack: 'Bun, TypeScript, SQLite, vanilla JS PWA',
+        },
+        {
+          id: 'booth', title: 'Booth', sub: 'Personal tool', year: 2026, start: '2026-12', end: 'now',
+          body: ['A phone remote for Ableton Live, so I can run a recording session from the other room: a mini arrangement view, punch-in over a section with pre-roll, arm and meter tracks, and a take log to rate each take.'],
+          links: [],
+          stack: 'Bun, TypeScript, OSC, vanilla JS',
         },
         {
           id: 'money-mode', title: 'Money Mode', sub: 'Personal tool', year: 2026, start: '2026-09', end: 'now',
@@ -813,13 +814,6 @@ window.CV = {
       color: '#ffe94a',
       items: [
         {
-          id: 'votive-motion', title: 'Votive motion lab', sub: 'Animated brand studies', year: 2026, start: '2026-10',
-          img: '/assets/cv/votive-motion.jpg',
-          body: ['Motion that feels analog (riso, screenprint, photocopy) built natively in code. Started with the Votive mark, then a print wall for a made-up brand.'],
-          links: [],
-          stack: 'Canvas, vanilla JS',
-        },
-        {
           // check: years for music.
           id: 'music', title: 'Music', sub: 'Songs and live sets', year: 2026, years: 'ongoing',
           body: ['I write, play and record music, including long live sets.'],
@@ -893,7 +887,7 @@ window.CV = {
           ],
         },
         {
-          id: 'logic-ta', title: 'Intro to Logic', sub: 'Teaching assistant, Philosophy 1030, Clemson', year: 2020, years: '2020',
+          id: 'logic-ta', title: 'Intro to Logic', sub: 'Teaching assistant, Philosophy 1030, Clemson', year: 2020, start: '2020-01', end: '2020-05',
           body: ['Assisted Dr. Kelly Smith: office hours, content prep and private tutoring, with an emphasis on symbolic logic, analytical writing and critical thinking.'],
           links: [],
         },

@@ -330,8 +330,8 @@ h1 { font-size: inherit; font-weight: normal; }
 /* Text columns per timeline style. a: name | role | when.
    b: name | role | when | length (no chart). c: name | role. */
 .sheet {
-  --textcols: minmax(14rem, 1.4fr) minmax(15rem, 1.5fr) 9.5rem;
-  --textmin: 38.5rem;
+  --textcols: minmax(14rem, 1.4fr) minmax(15rem, 1.5fr) 11.5rem; /* when fits "nov 2024 → feb 2026" (12/7) */
+  --textmin: 40.5rem;
   min-height: 60vh;
   min-width: calc(var(--gutter) + var(--textmin) + var(--tlmin, 0rem) + 1rem);
 }
@@ -340,7 +340,7 @@ h1 { font-size: inherit; font-weight: normal; }
 
 /* Tablets: tighter text columns so more of the timeline shows before it scrolls */
 @media (max-width: 1100px) {
-  .sheet.tl-a { --textcols: minmax(11rem, 1.2fr) minmax(11.5rem, 1.3fr) 7.75rem; --textmin: 30.25rem; }
+  .sheet.tl-a { --textcols: minmax(11rem, 1.2fr) minmax(11.5rem, 1.3fr) 10.5rem; --textmin: 33rem; }
 }
 
 /* moment + oratory table: client (+ what) | studio · type | my role |
@@ -551,7 +551,7 @@ h1 { font-size: inherit; font-weight: normal; }
   .sheet:not(.is-table) .t-when,
   .sheet:not(.is-table) .t-len { display: none; }
   /* one fixed date column so the line between name and date runs straight */
-  .sheet:not(.is-table) .row { grid-template-columns: var(--gutter) minmax(0, 1fr) 6.6rem; }
+  .sheet:not(.is-table) .row { grid-template-columns: var(--gutter) minmax(0, 1fr) 8.6rem; } /* fits "nov 2024 → feb 2026" */
   .sheet:not(.is-table) .row:not(.entry) .t-name { grid-column: 2 / -1; }
   .sheet:not(.is-table) .row.entry .m-when {
     display: flex;
