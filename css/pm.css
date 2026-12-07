@@ -781,7 +781,7 @@ body.is-touch .help .k-keys { display: none; }
 @media (prefers-reduced-motion: reduce) { .slide.is-in .sb-tile path, .slide.is-in .sb-pal span { animation: none; } }
 
 /* impact first: one line on what changed for the client and the team, then the list */
-.case-impact { font-size: 2.2em; line-height: 1.35; margin-top: 0.8em; color: var(--ink); text-wrap: pretty; }
+.case-impact { font-size: 2.05em; line-height: 1.38; color: var(--ink); text-wrap: pretty; }
 @media (max-width: 720px) and (orientation: portrait) { .case-impact { font-size: 3em; } }
 
 /* fixed-size scene canvas (see pm-tools.js): real app proportions, scaled to fit */
@@ -811,3 +811,7 @@ body.is-touch .help .k-keys { display: none; }
   .ops-scene.on { animation: ops-fade 240ms linear both !important; } .ops-scene.on.out { animation: ops-fade-out 200ms linear both !important; }
 }
 @keyframes ops-fade { from { opacity: 0; } } @keyframes ops-fade-out { to { opacity: 0; } }
+
+/* case slides sit centred on the slide so the space is shared top and bottom */
+.s-case .s-body { align-items: center; padding-top: 4em; padding-bottom: 4em; }
+.s-case .case-what { font-size: 2.6em; }
