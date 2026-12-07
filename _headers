@@ -1,0 +1,7 @@
+# Scripts and styles have no version in their URLs, so browsers must check for
+# a new copy on every visit (cheap: an unchanged file answers 304). Without
+# this, Cloudflare's default 4-hour cache showed people old copy after edits.
+/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+/css/*
+  Cache-Control: public, max-age=0, must-revalidate
