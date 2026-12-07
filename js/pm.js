@@ -47,6 +47,37 @@
     return a;
   });
 
+  // ---------- chapters: a label pops up above the active group of tabs ----------
+  const chapters = [];
+  slides.forEach((s, i) => {
+    const name = s.dataset.chapter || '';
+    const g = chapters[chapters.length - 1];
+    if (g && g.name === name) g.last = i; else chapters.push({ name, first: i, last: i });
+  });
+  const chapEl = document.createElement('div');
+  chapEl.className = 'b-chaps';
+  chapEl.setAttribute('aria-hidden', 'true');
+  chapters.forEach((g) => {
+    g.el = document.createElement('span');
+    g.el.className = 'b-chap' + (g.first === g.last ? ' one' : '');
+    g.el.innerHTML = `<b>${g.name}</b>`;
+    chapEl.append(g.el);
+  });
+  document.getElementById('bar').after(chapEl);
+  function placeChapters() {
+    const box = tabsEl.getBoundingClientRect();
+    chapters.forEach((g) => {
+      const a = tabs[g.first].getBoundingClientRect(), b = tabs[g.last].getBoundingClientRect();
+      const l = Math.max(a.left, box.left), r = Math.min(b.right, box.right);
+      g.el.style.left = l + 'px';
+      g.el.style.width = Math.max(0, r - l) + 'px';
+      g.el.style.visibility = r - l > 8 ? '' : 'hidden';
+    });
+  }
+  window.addEventListener('resize', placeChapters);
+  tabsEl.addEventListener('scroll', placeChapters, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeChapters);
+
   const mounted = new Set();
   function mountNear(i) {
     for (const k of [i, i - 1, i + 1]) {
@@ -138,6 +169,8 @@
     });
     tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
     countEl.textContent = `${i + 1} / ${N}`;
+    chapters.forEach((g) => g.el.classList.toggle('on', i >= g.first && i <= g.last));
+    placeChapters();
     prevBtn.disabled = i === 0;
     nextBtn.disabled = i === N - 1;
     if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));

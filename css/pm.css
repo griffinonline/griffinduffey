@@ -443,9 +443,9 @@ body.is-touch .help .k-keys { display: none; }
    to .ops-scene.on, so each restarts when it shows. 8.5s per scene.
    ====================================================================== */
 .s-ops .s-body { padding-top: 4.4em; padding-bottom: 3.6em; display: flex; flex-direction: column; }
-.ops-head { display: grid; grid-template-columns: auto 1fr; gap: 0 4em; align-items: end; }
-.s-ops .s-title { font-size: 4.4em; max-width: 14em; }
-.s-ops .s-sub { font-size: 1.9em; margin: 0; max-width: 34em; }
+.ops-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 5em; align-items: end; }
+.s-ops .s-title { font-size: 4.2em; max-width: 19em; }
+.s-ops .s-sub { font-size: 1.85em; margin: 0.6em 0 0; max-width: 46em; }
 .ops-tabs { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 2.6em; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .ops-tabs li { position: relative; display: flex; align-items: baseline; gap: 0.6em; padding: 0.7em 0.9em 0.8em; font-size: 2em; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #f4f4f4; color: var(--muted); cursor: pointer; transition: background 0.3s, color 0.3s; }
 .ops-tabs li span { font-size: 0.7em; font-variant-numeric: tabular-nums; }
@@ -526,7 +526,7 @@ body.is-touch .help .k-keys { display: none; }
 .fg-bar { display: flex; align-items: center; gap: 0.7em; padding: 0.45em 0.8em; font-size: 0.85em; color: #ddd; }
 .fg-logo { width: 0.9em; height: 1.3em; background: conic-gradient(#f24e1e 0 25%, #a259ff 0 50%, #1abcfe 0 75%, #0acf83 0); border-radius: 0.3em; }
 .fg-share { margin-left: auto; padding: 0.1em 0.6em; border-radius: 99px; background: #0d99ff; color: #fff; }
-.fg-canvas { position: relative; flex: 1; background: #e5e5e5; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2em; padding: 1.6em 1.4em 6.5em; align-content: start; }
+.fg-canvas { position: relative; flex: 1; background: #e5e5e5; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2em; padding: 1.4em 1.4em 7.8em; align-content: start; }
 .fg-frame { margin: 0; color: #555; font-size: 0.8em; }
 .fg-frame div { aspect-ratio: 4 / 5; background: #fff; margin-top: 0.3em; padding: 12%; display: flex; flex-direction: column; gap: 7%; box-shadow: 0 0 0 1px #d4d4d4; transition: box-shadow 0.3s; }
 .fg-frame i { display: block; height: 7%; background: #ddd; } .fg-frame i:first-child { height: 14%; width: 80%; background: #222; } .fg-frame b { flex: 1; border-radius: 0.2em; }
@@ -624,3 +624,47 @@ body.is-touch .help .k-keys { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .ops-scene.on, .ops-scene.on * { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* merged slide: stats beside the title, a proof line under each caption */
+.ops-stats { display: grid; grid-template-columns: repeat(2, auto); gap: 1.2em 3em; }
+.ops-stats dt { font-size: 4.4em; line-height: 1; font-variant-numeric: tabular-nums; }
+.ops-stats dd { font-size: 1.5em; color: var(--muted); margin-top: 0.3em; }
+.oc-proof { margin-top: 1.2em; padding-top: 0.8em; border-top: 1px dashed var(--line); font-size: 1.7em; line-height: 1.35; color: var(--muted); font-style: italic; }
+
+/* abstract pass: the scenes keep their shape but drop the brand chrome,
+   so they read as sketches in the deck's own look rather than screenshots */
+.ops-scene { font-family: var(--font); color: #111; }
+.ops-stage { background: #fafafa; }
+.sk-side { background: #f1f1f1; color: #6f6f6f; border-right: 1px solid #e3e3e3; }
+.sk-ws { color: #111; font-weight: normal; border-bottom-color: #e3e3e3; }
+.sk-ch.on { background: #111; color: #fff; }
+.sk-head { font-weight: normal; } .sk-head b { font-weight: normal; }
+.sk-who b { font-weight: normal; } .sk-who span { color: #8a8a8a; }
+.sk-av { border-radius: 50%; font-weight: normal; }
+.sk-unfurl { border-left-color: var(--link); } .sk-unfurl svg { color: var(--link); } .sk-unfurl b, .sk-done b { color: var(--link); font-weight: normal; }
+.sk-done { background: #f3f9f5; border-color: #cfe6d7; } .sk-done b { color: var(--select); }
+.sk-l b:first-child, .sk-ol b { font-weight: normal; color: var(--link); }
+.sk-at { background: none; color: var(--link); } .sk-thread { font-weight: normal; color: var(--link); }
+.sk-input, .sk-day span { border-color: #e3e3e3; }
+.mt { background: #ececec; color: #111; }
+.fg { background: #fff; border: 1px solid #ddd; } .fg-bar { color: #6f6f6f; border-bottom: 1px solid #eee; } .fg-share { background: var(--link); }
+.fg-canvas { background: #f4f4f4; }
+.mt-tile { background: #fff; border: 1px solid #e0e0e0; } .mt-tile em { color: #6f6f6f; }
+.mt-bar span { color: #6f6f6f; } .mt-bar i { background: #fff; border: 1px solid #ddd; } .mt-bar i.on { background: var(--link); color: #fff; border-color: var(--link); } .mt-bar i.mt-end { background: #111; color: #fff; border-color: #111; }
+@keyframes mt-talk { to { box-shadow: inset 0 0 0 2px var(--link); } }
+.ho { background: #ececec; } .ho-t { background: #fff; border: 1px solid #e0e0e0; } .ho-chat { border: 1px solid #e0e0e0; } .ho-gh b { color: var(--link); }
+.vq { background: #f1f1f1; } .vq-pin { background: var(--link); } .vq-tool i:first-child { background: var(--link); }
+.cv-head svg { color: #111; } .cv-head b { font-weight: normal; }
+.db { font-family: var(--font); }
+
+/* chapters: a bracket over the active chapter's tabs with its name on a
+   small flag. Hovering the bar shows every chapter. */
+.b-chaps { position: fixed; left: 0; right: 0; bottom: calc(var(--bar) + env(safe-area-inset-bottom) + 1px); height: 0; z-index: 9; pointer-events: none; }
+.b-chap { position: absolute; bottom: 0; height: 0.5rem; border: 1px solid var(--link); border-bottom: 0; opacity: 0; transform: translateY(0.4rem); transition: opacity 0.25s ease, transform 0.4s var(--ease), left 0.3s var(--ease), width 0.3s var(--ease); }
+.b-chap b { position: absolute; left: -1px; bottom: 100%; padding: 0.12rem 0.5rem 0.16rem; background: var(--link); color: #fff; font-weight: normal; font-size: 0.8125rem; white-space: nowrap; }
+.b-chap.on { opacity: 1; transform: none; }
+.bar:hover ~ .b-chaps .b-chap { opacity: 1; transform: none; }
+.bar:hover ~ .b-chaps .b-chap:not(.on) { border-color: var(--line); }
+.bar:hover ~ .b-chaps .b-chap:not(.on) b { background: #fff; color: #555; border: 1px solid var(--line); border-bottom: 0; }
+.deck.is-grid ~ .bar ~ .b-chaps .b-chap { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .b-chap { transition: opacity 0.2s linear; transform: none; } }

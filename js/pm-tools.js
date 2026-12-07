@@ -102,7 +102,7 @@ window.CVVisuals = window.CVVisuals || {};
   const G = av('G', '#111'), C = av('D', '#7a5af8'), DS = av('S', '#1a0dff'), DV = av('J', '#e0702e'), BOT = av('◆', '#1f8a4c');
   const slack = (title, side, body, cls = '') => `
     <div class="sk ${cls}">
-      <aside class="sk-side"><p class="sk-ws">MOMENT</p>${side.map(([n, on, b]) => `<p class="sk-ch${on ? ' on' : ''}">${I.hash}<span>${n}</span>${b ? `<b>${b}</b>` : ''}</p>`).join('')}</aside>
+      <aside class="sk-side"><p class="sk-ws">studio</p>${side.map(([n, on, b]) => `<p class="sk-ch${on ? ' on' : ''}">${I.hash}<span>${n}</span>${b ? `<b>${b}</b>` : ''}</p>`).join('')}</aside>
       <main class="sk-main"><header class="sk-head">${I.hash}<b>${title}</b></header><div class="sk-feed">${body}</div><div class="sk-input">Message #${title}</div></main>
     </div>`;
   const msg = (a, name, time, html, cls = '', d = 0) => `<div class="sk-msg ${cls}" style="--d:${d}">${a}<div><p class="sk-who"><b>${name}</b><span>${time}</span></p>${html}</div></div>`;
