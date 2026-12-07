@@ -248,12 +248,9 @@ window.CVVisuals = window.CVVisuals || {};
     const fit = () => {
       const w = el.clientWidth, h = el.clientHeight;
       if (!w || !h) return;
-      // Fill the column edge to edge (flush with the stage tabs): scale by
-      // width, then give the canvas whatever height fits, so the app keeps
-      // its proportions and just shows a little more or less of itself.
-      const k = w / W;
-      canvas.style.height = Math.floor(Math.max(H * 0.55, Math.min(H * 1.3, h / k - 3))) + "px";
-      canvas.style.transform = `scale(${k.toFixed(4)})`;
+      const k = Math.min(w / W, h / H);
+      // right-aligned so the window's edge lines up with the stage tabs above it
+      canvas.style.transform = `translate(${(w - W * k).toFixed(1)}px, 0) scale(${k.toFixed(4)})`;
     };
     if (window.ResizeObserver) new ResizeObserver(fit).observe(el);
     fit();
