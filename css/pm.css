@@ -1,0 +1,316 @@
+/* PM work deck (/pm). Standalone: doesn't load cv.css, but borrows its look:
+   grey sheet, thin cell lines, Arial Narrow / ABC Areal, lowercase, default
+   blue links, sheet tabs.
+
+   Layout: every slide is drawn on a 16:9 stage that's scaled to the window.
+   The stage is a size container and each slide sets font-size: 100cqw / 160,
+   so 1em = 10px of a 1600x900 slide. Size everything inside a slide in em.
+   Phones held upright drop the 16:9 stage: slides fill the screen and scroll.
+
+   Motion lives in pm.js (which slide is in, the all-slides view) plus the
+   transitions below. Under prefers-reduced-motion, slides cross-fade only. */
+
+@font-face {
+  font-family: 'ABC Areal';
+  src: url('/assets/fonts/ABCArealVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #efefef;
+  --tab-bg: #e1e1e1;
+  --desk: #e4e4e4;
+  --line: #b4b4b4;
+  --ink: #111;
+  --muted: #6f6f6f;
+  --link: #1a0dff;
+  --select: #1f8a4c;
+  --bar: 2.25rem;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --font: 'Arial Narrow', 'ABC Areal', Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; }
+html { background: var(--desk); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body.pm {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--desk);
+  text-transform: lowercase;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+ul, ol { list-style: none; }
+.muted { color: var(--muted); }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* ======================================================================
+   Stage
+   ====================================================================== */
+.deck {
+  position: fixed; inset: 0 0 var(--bar) 0;
+  display: grid; place-items: center;
+}
+.stage {
+  --pad: clamp(0.75rem, 2.5vmin, 2rem);
+  position: relative;
+  width: min(100vw - 2 * var(--pad), (100dvh - var(--bar) - 2 * var(--pad)) * 16 / 9);
+  aspect-ratio: 16 / 9;
+  container-type: size;
+}
+
+.slide {
+  position: absolute; inset: 0;
+  font-size: calc(100cqw / 160);
+  line-height: 1.2;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  box-shadow: 0 0.2em 1.6em rgba(0, 0, 0, 0.06);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  transform-origin: 0 0;
+  /* hidden by default; pm.js marks the current one */
+  opacity: 0; visibility: hidden;
+  transition:
+    opacity 420ms var(--ease),
+    transform 560ms var(--ease),
+    visibility 0s linear 560ms;
+}
+.slide.is-on {
+  opacity: 1; visibility: visible;
+  transition: opacity 420ms var(--ease) 60ms, transform 560ms var(--ease), visibility 0s;
+  z-index: 2;
+}
+/* Direction of travel: the leaving slide drifts out the way we're going,
+   the arriving one drifts in from the other side. */
+.slide.from-r { transform: translateX(3%); }
+.slide.from-l { transform: translateX(-3%); }
+.slide.to-l { transform: translateX(-3%); }
+.slide.to-r { transform: translateX(3%); }
+
+/* Content builds in after the slide lands. pm.js numbers [data-in] (--i). */
+.slide [data-in] {
+  opacity: 0; transform: translateY(0.8em);
+  transition: opacity 380ms var(--ease), transform 520ms var(--ease);
+}
+.slide.is-in [data-in] {
+  opacity: 1; transform: none;
+  transition-delay: calc(140ms + var(--i, 0) * 55ms);
+}
+
+/* ---------- Header row: reads like a row of spreadsheet cells ---------- */
+.s-row {
+  display: flex; flex: none;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.6em; height: 2.75em;
+}
+.s-row .c {
+  display: flex; align-items: center; padding: 0 0.7em;
+  border-right: 1px solid var(--line); white-space: nowrap;
+}
+.s-row .c:last-child { border-right: 0; }
+.s-row .num { width: 3.4em; justify-content: center; padding: 0; font-variant-numeric: tabular-nums; color: var(--muted); }
+.s-row .kicker { color: var(--link); }
+.s-row .fill { flex: 1; }
+.s-row .who { color: var(--muted); }
+
+.s-body { position: relative; flex: 1; min-height: 0; padding: 6.4em 8em 6em 8em; }
+
+/* ======================================================================
+   Slides
+   ====================================================================== */
+.cover-name { font-size: 16em; font-weight: normal; line-height: 0.95; letter-spacing: -0.01em; }
+.s-title { font-size: 5.6em; font-weight: normal; line-height: 1.05; max-width: 22em; text-wrap: balance; }
+
+/* 1 · cover */
+.s-cover .s-body, .s-contact .s-body { display: flex; flex-direction: column; justify-content: flex-end; }
+.cover-line { font-size: 4.4em; margin-top: 0.5em; max-width: 26em; }
+.cover-links { display: flex; flex-wrap: wrap; gap: 0.6em 2.2em; margin-top: 2em; font-size: 2.4em; }
+
+/* 2 · process */
+.steps {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: 4em; border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+}
+.steps li {
+  display: flex; flex-direction: column; gap: 0.6em;
+  padding: 1.6em 1.6em 2.2em; min-height: 18em;
+  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background: #f7f7f7;
+}
+.steps .step-n { font-size: 1.6em; color: var(--link); font-variant-numeric: tabular-nums; }
+.steps b { font-size: 3em; font-weight: normal; }
+.steps li > span:last-child { font-size: 2em; line-height: 1.3; color: #444; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 3em; margin-top: 4em; }
+.stats dt { font-size: 7.2em; line-height: 1; font-variant-numeric: tabular-nums; }
+.stats dd { font-size: 2em; color: var(--muted); margin-top: 0.4em; line-height: 1.3; }
+
+/* 3–5, 7 · case slides: text left, live visual right */
+.s-case .s-body { display: grid; grid-template-columns: 52em minmax(0, 1fr); gap: 0 6em; padding-right: 6em; align-items: start; }
+.case-title { font-size: 10em; font-weight: normal; line-height: 0.95; }
+.case-what { font-size: 3.6em; line-height: 1.15; margin-top: 0.5em; }
+.case-role { font-size: 2.4em; margin-top: 0.9em; }
+.case-facts { margin-top: 1.4em; font-size: 2.2em; line-height: 1.35; display: grid; gap: 0.5em; }
+.case-facts li { padding-left: 1em; text-indent: -1em; }
+.case-facts li::before { content: '– '; }
+.case-quote { margin-top: 1.4em; padding-left: 1em; border-left: 0.12em solid var(--ink); font-size: 2.2em; line-height: 1.35; }
+.case-quote cite { display: block; font-style: normal; color: var(--muted); font-size: 0.8em; margin-top: 0.4em; }
+.case-link { font-size: 2.4em; margin-top: 1.4em; }
+.case-visual { margin: 0; align-self: stretch; display: flex; min-height: 0; }
+.v-stage {
+  position: relative; flex: 1; overflow: hidden;
+  background: #e8e8e8; border: 1px solid var(--line);
+  font-size: 1rem; /* the CV visuals size themselves in rem / px */
+}
+/* The CV demos bring their own frame */
+.v-stage[data-visual] { border: 0; }
+/* Still screenshot in a thin browser frame (for sites without a code demo) */
+.v-shot { display: flex; flex-direction: column; background: #fff; }
+.shot-bar {
+  flex: none; display: flex; align-items: center; gap: 0.35rem;
+  height: 1.9rem; padding: 0 0.7rem; border-bottom: 1px solid #e3e3e3; background: #f6f6f6;
+  font-size: 0.75rem; color: #888;
+}
+.shot-bar i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #d6d6d6; }
+.shot-bar span { margin-left: auto; margin-right: auto; padding-right: 2rem; }
+.v-shot img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: top; }
+
+/* Placeholders while content is pending (remove before going public) */
+.todo { color: #b06a00; }
+.todo-quote { outline: 1px dashed #d79a3c; outline-offset: 0.4em; }
+
+/* 6 · studio tools */
+.tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 3.2em; margin-top: 4em; }
+.tool-vis {
+  aspect-ratio: 16 / 9; border: 1px solid var(--line); background: #e8e8e8;
+  display: grid; place-items: center; color: #999; font-size: 1.6em;
+}
+.tools h3 { font-size: 3em; font-weight: normal; margin-top: 0.7em; }
+.tools p { font-size: 2em; line-height: 1.35; color: #444; margin-top: 0.5em; }
+
+/* 8 · also */
+.names { display: grid; grid-template-columns: 1fr 1fr; margin-top: 4em; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.names a {
+  display: flex; flex-direction: column; gap: 0.8em; padding: 3.2em;
+  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #f7f7f7;
+  color: var(--ink);
+}
+.names a:hover { text-decoration: none; background: #fff; }
+.names b { font-size: 7.2em; font-weight: normal; line-height: 1; }
+.names span { font-size: 2.2em; color: var(--link); }
+.also-line { font-size: 3em; line-height: 1.3; margin-top: 2em; max-width: 30em; }
+
+/* 9 · contact */
+.contact { margin-top: 2.4em; font-size: 3em; display: grid; border-top: 1px solid var(--line); max-width: 36em; }
+.contact div { display: grid; grid-template-columns: 9em 1fr; border-bottom: 1px solid var(--line); padding: 0.35em 0; }
+.contact dt { color: var(--muted); }
+
+/* ======================================================================
+   All-slides view: the slides shrink into a 3 x 3 grid on the same stage.
+   pm.js sets --c / --r (column, row) on each slide.
+   ====================================================================== */
+.deck.is-grid .slide {
+  opacity: 1; visibility: visible;
+  transform: translate(calc(var(--c) * 34.5%), calc(var(--r) * 34.5%)) scale(0.31);
+  cursor: pointer;
+  transition: opacity 300ms var(--ease), transform 560ms var(--ease), visibility 0s, box-shadow 200ms ease;
+}
+.deck.is-grid .slide [data-in] { opacity: 1; transform: none; transition: none; }
+.deck.is-grid .slide > * { pointer-events: none; }
+.deck.is-grid .slide:hover { box-shadow: 0 0 0 0.4em var(--line); }
+.deck.is-grid .slide.is-pick { box-shadow: 0 0 0 0.6em var(--select); }
+
+/* ======================================================================
+   Bar: sheet tabs along the bottom, like the CV's tab strip
+   ====================================================================== */
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: content-box;
+  display: flex; align-items: stretch;
+  background: var(--tab-bg); border-top: 1px solid var(--line);
+  font-size: 0.9375rem; z-index: 10;
+}
+.b-btn {
+  flex: none; width: var(--bar); display: grid; place-items: center;
+  border-right: 1px solid var(--line); color: #444;
+}
+.b-btn svg { width: 0.9rem; height: 0.9rem; }
+.b-btn:hover { color: var(--link); background: var(--bg); }
+.b-btn:disabled { color: #aaa; background: none; cursor: default; }
+.b-btn[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: inset 0 2px 0 var(--select); }
+#b-prev { border-left: 1px solid var(--line); }
+#b-next { border-right: 0; }
+.b-tabs { display: flex; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.b-tabs::-webkit-scrollbar { display: none; }
+.b-tab {
+  flex: none; display: flex; align-items: center; gap: 0.45rem; padding: 0 0.85rem;
+  border-right: 1px solid var(--line); color: #333; white-space: nowrap;
+}
+.b-tab i { font-style: normal; color: #888; font-variant-numeric: tabular-nums; font-size: 0.8125rem; }
+.b-tab:hover { color: var(--link); }
+.b-tab.on { background: var(--bg); color: var(--ink); box-shadow: inset 0 2px 0 var(--select); }
+.b-tab:focus-visible, .b-btn:focus-visible { outline: 2px solid var(--select); outline-offset: -2px; }
+.b-fill { flex: 1; }
+.b-count { display: flex; align-items: center; padding: 0 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ======================================================================
+   Phones held upright: no 16:9 stage. Each slide fills the screen and
+   scrolls on its own; sizes switch from em-of-stage to plain px.
+   ====================================================================== */
+@media (max-width: 720px) and (orientation: portrait) {
+  .stage { --pad: 0; width: 100vw; height: 100%; aspect-ratio: auto; container-type: normal; }
+  .slide { font-size: 6px; border: 0; box-shadow: none; overflow-y: auto; overscroll-behavior: contain; }
+  .s-row { font-size: 13px; height: 2.5em; position: sticky; top: 0; background: var(--bg); z-index: 1; }
+  .s-row .num { width: 2.6em; }
+  .s-body { padding: 4em 3.2em 6em; }
+  .cover-name { font-size: 10em; }
+  .s-title { font-size: 4.4em; }
+  .cover-line { font-size: 4em; }
+  .cover-links { flex-direction: column; font-size: 2.8em; }
+  .steps { grid-template-columns: 1fr; margin-top: 3em; }
+  .steps li { min-height: 0; padding: 1.6em 2em; display: grid; grid-template-columns: 4em 1fr; gap: 0.2em 1em; }
+  .steps .step-n { grid-row: span 2; padding-top: 0.6em; }
+  .steps li > span:last-child { font-size: 2.6em; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 3em 2em; }
+  .stats dt { font-size: 6.4em; }
+  .stats dd { font-size: 2.6em; }
+  .s-case .s-body { display: flex; flex-direction: column; padding-right: 3.2em; }
+  .case-title { font-size: 9em; }
+  .case-what { font-size: 3.6em; }
+  .case-role, .case-link { font-size: 2.8em; }
+  .case-facts, .case-quote { font-size: 2.8em; }
+  .case-visual { order: 3; margin-top: 4em; }
+  .v-stage { min-height: 22rem; }
+  .tools { grid-template-columns: 1fr; gap: 4em; }
+  .tools p { font-size: 2.6em; }
+  .names { grid-template-columns: 1fr; }
+  .names b { font-size: 6em; }
+  .also-line { font-size: 3em; }
+  .contact { font-size: 2.8em; }
+  .contact div { grid-template-columns: 1fr; }
+  .b-tab { padding: 0 0.7rem; }
+  .b-tab span { display: none; }
+  .b-tab.on span { display: inline; }
+  .b-count { display: none; }
+  /* grid view on a phone: 3 x 3 still, just smaller */
+}
+
+/* ======================================================================
+   Reduced motion: slides cross-fade, nothing drifts or builds in.
+   ====================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .slide.from-r, .slide.from-l, .slide.to-l, .slide.to-r { transform: none; }
+  .slide [data-in] { transform: none; transition: opacity 200ms linear; }
+  .slide.is-in [data-in] { transition-delay: 0ms; }
+  .deck.is-grid .slide { transition: opacity 200ms linear; }
+}
