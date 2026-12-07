@@ -1,7 +1,7 @@
 // Featured-work visuals: moment. Registers window.CVVisuals[name] = (el) => { ... }.
 //
-// Two code-built miniatures of client sites Griffin built at MOMENT, each in a
-// thin browser frame:
+// Code-built miniatures of client sites from MOMENT, each in a thin browser
+// frame (musubi was added for the /pm work deck):
 //   g360: g360technologies.com. The hero (risk chips floating over the arcs),
 //         then PromptVault screening a prompt (sensitive values are caught and
 //         masked before the model sees them), then RepoAudit findings ticking
@@ -233,7 +233,7 @@ window.CVVisuals = window.CVVisuals || {};
     ['low', 'LOW', 'Unhandled promise rejection', 'jobs/sync.ts:63'],
   ];
   const G = { // timeline (seconds)
-    loop: 15.5, typeA: 4.9, typeB: 6.6, send: 6.95, flag: 7.35, mask: 8.0, reply: 8.5,
+    loop: 19, typeA: 4.9, typeB: 6.6, send: 6.95, flag: 7.35, mask: 8.0, reply: 8.5,
     cmdA: 10.7, cmdB: 11.4, scan: 11.55, find: [12.0, 12.4, 12.8, 13.2], sum: 13.6,
   };
 
@@ -302,7 +302,7 @@ window.CVVisuals = window.CVVisuals || {};
           </div>
         </section>
       </div>
-      <section class="g-dark">
+      <section class="g-dark" data-k="dark">
         <div class="g-dark-head"><h2>Solutions built for operational excellence</h2><p>G360 Technologies helps enterprises streamline operations, secure AI adoption, and accelerate growth through modern cloud and data solutions.</p></div>
         <div class="g-cards">
           <div><i class="g-orb">${G_ICONS.spark}</i><b>AI Implementation</b><p>Helping organizations optimize AI across internal systems and workflows.</p></div>
@@ -312,9 +312,9 @@ window.CVVisuals = window.CVVisuals || {};
       </section>`,
     scroll: (c) => {
       const top = c.reveal('cta');
-      const pv = c.fit('pv', 'chat', 46), ra = c.fit('ra', 'term', 46);
+      const pv = c.fit('pv', 'chat', 46), ra = c.fit('ra', 'term', 46), dark = c.fit('dark', 'dark', 46);
       // ends where it starts (hero) so the loop has no jump
-      return [[0, top], [3.7, top], [4.7, pv], [9.5, pv], [10.5, ra], [14.2, ra], [15.2, top]];
+      return [[0, top], [3.7, top], [4.7, pv], [9.5, pv], [10.5, ra], [14.2, ra], [15.2, dark], [17.8, dark], [18.8, top]];
     },
     cursor: [
       { t: 0.9, at: [640, 420] }, { t: 2.0, at: 'cta' }, { t: 3.6, at: 'cta', ax: 0.8 },
@@ -341,6 +341,7 @@ window.CVVisuals = window.CVVisuals || {};
       c.sum = c.q('.g-sum');
       c.term = c.q('.g-term');
       c.ralink = c.q('.g-link');
+      c.dcards = c.qa('.g-cards > div');
       c.typedNode = document.createElement('span');
       // typed text goes before the caret, so the caret follows it
       c.typed.insertBefore(c.typedNode, c.typed.querySelector('.g-caret'));
@@ -379,6 +380,8 @@ window.CVVisuals = window.CVVisuals || {};
       c.finds.forEach((el, i) => on(el, 'show', t >= G.find[i]));
       on(c.sum, 'show', t >= G.sum);
       on(c.ralink, 'is-hover', t > 10.5 && t < 13.4);
+      // solutions band: each card lifts in turn
+      c.dcards.forEach((el, i) => { const a = 15.7 + i * 0.55; on(el, 'is-hl', t >= a && t < a + 0.9); });
     },
   });
 
@@ -433,7 +436,7 @@ window.CVVisuals = window.CVVisuals || {};
     return `M${sx} ${y}H${mx - r}Q${mx} ${y} ${mx} ${y + dir * r}V${CY - dir * r}Q${mx} ${CY} ${mx + r} ${CY}H${CX}`;
   }
   const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
-  const L = { loop: 15.5, getA: 7.0, getB: 8.9, combine: 9.0, tab: 10.2, askA: 10.6, askB: 11.8, enter: 12.0, refresh: 12.3 };
+  const L = { loop: 18, getA: 7.0, getB: 8.9, combine: 9.0, tab: 10.2, askA: 10.6, askB: 11.8, enter: 12.0, refresh: 12.3 };
   const ASK = 'Can you update the budgets for Q4?';
 
   window.CVVisuals.less = (stage) => mount(stage, {
@@ -499,7 +502,7 @@ window.CVVisuals = window.CVVisuals || {};
           </div>
         </div>
       </section>
-      <section class="l-pills-sec"><div class="l-board">
+      <section class="l-pills-sec"><div class="l-board" data-k="board">
         ${['Append', 'Group by', 'Replace', 'Columns', 'Combine', 'Cumulative', 'Pivot', 'Create rows', 'Loop', 'Transpose', 'Date Transform', 'Directions', 'Describe', 'Transform', 'Stack'].map((p, i) => `<span class="l-bp l-${['sand', 'mint', 'beige', 'blue', 'lilacp'][i % 5]}" style="transform:rotate(${[-8, 9, 10, -6, 11, 0, 0, -7, 0, 5, -8, 0, 0, 0, 0][i]}deg)"><i class="l-dot"></i>${p}<i class="l-dot"></i></span>`).join('')}
       </div></section>`,
     scroll: (c) => {
@@ -510,7 +513,8 @@ window.CVVisuals = window.CVVisuals || {};
       // heading to the tabs instead of leaving it half cut off.
       let feat = c.fit('feat', 'panels', 52, 6);
       if (c.pos.feat && c.pos.ltabs && feat > c.pos.feat.y - 58 + 1) feat = Math.max(0, c.pos.ltabs.y - 58);
-      return [[0, top], [3.1, top], [4.1, pipeStop], [5.9, pipeStop], [6.9, feat], [13.7, feat], [14.8, top]];
+      const board = c.fit('board', 'board', 52);
+      return [[0, top], [3.1, top], [4.1, pipeStop], [5.9, pipeStop], [6.9, feat], [13.7, feat], [14.7, board], [16.8, board], [17.8, top]];
     },
     cursor: [
       { t: 0.8, at: [620, 380] }, { t: 1.8, at: 'cta' }, { t: 3.0, at: 'cta', ax: 0.75 },
@@ -539,6 +543,7 @@ window.CVVisuals = window.CVVisuals || {};
       c.vals = c.qa('.l-val');
       c.rows = c.qa('.l-table .l-tr:not(.l-th)');
       c.enter = c.q('.l-enter');
+      c.bps = c.qa('.l-bp');
     },
     measure(c) {
       // wire span + pill extents per row, in unscaled canvas px
@@ -595,6 +600,332 @@ window.CVVisuals = window.CVVisuals || {};
         on(row, 'flash', t >= t0 && t < t0 + 0.55);
         txt(c.vals[i], money(lerp(BUDGET[i][1], BUDGET[i][2], ease(seg(t, t0, t0 + 0.5)))));
       });
+      // step board: a wave runs across the pills
+      c.bps.forEach((el, i) => { const a = 14.9 + i * 0.09; on(el, 'lit', t >= a && t < a + 0.7); });
+    },
+  });
+  // ======================================================================
+  // Musubi (musubilabs.ai): hero with the signal field and detail cards
+  // stacking in, the customer-impact numbers counting up, the four "Musubi
+  // Way" cards, then the enterprise line with its 850 million count.
+  // ======================================================================
+  const M = { loop: 16.4, cardA: 0.6, cardB: 1.9, cardC: 3.0, impA: 4.6, impB: 6.6, way: 8.7, ent: 12.6 };
+  // Signal field: deterministic dots (x %, y %, size px, tone)
+  const M_DOTS = (() => {
+    let seed = 7;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const tones = ['r', 'r', 'b', 'p', 'k', 'r', 'b'];
+    return Array.from({ length: 78 }, (_, i) => [rnd() * 100, 8 + rnd() * 84, 3 + Math.round(rnd() * 4), tones[i % tones.length], rnd() * 6.28]);
+  })();
+  // The cards: what a moderator would see on a flagged cluster
+  const M_CARDS = [
+    { left: 9, top: 14, title: 'Fake recruiter job scam', body: 'Posting job offers to harvest personal data from applicants.', tag: 'Identity Theft', tone: 'b' },
+    { left: 58, top: 30, title: 'Coordinated spam ring', body: '41 new accounts posting the same link within 6 minutes.', tag: 'Spam', tone: 'r' },
+    { left: 30, top: 52, title: 'Romance scam pattern', body: 'Moves chats off-platform, then asks for gift cards.', tag: 'Fraud', tone: 'p' },
+  ];
+  const M_IMPACT = [
+    ['<i class="m-mark m-bsky"></i>Bluesky removes spam ', ['60', 'x'], ' faster with ', ['99.8', '%'], ' accuracy.'],
+    ['<b class="m-wm">FEELD</b> catches ', ['83', '%'], ' of fraud in ', ['1.4', ' seconds'], '.'],
+    ['<b class="m-wm m-st">stocktwits</b> cut moderation costs by over ', ['90', '%'], '.'],
+  ];
+  const M_WAY = [
+    ['Human-in-the-loop', 'Catch issues early, and fix them. Observe. Iterate. Improve. Every step of the way.', 'm-ic-dot'],
+    ['Customization', 'This is your system, not ours. Build it with your expertise at the foundation.', 'm-ic-bars'],
+    ['Steerability', 'Your policies, your call. As nuanced as you need them to be.', 'm-ic-q'],
+    ['Benchmarking', 'What works today? Test the latest models on your own content.', 'm-ic-col'],
+  ];
+  const fmtNum = (target, p) => (target.includes('.') ? (parseFloat(target) * p).toFixed(1) : String(Math.round(parseFloat(target) * p)));
+
+  window.CVVisuals.musubi = (stage) => mount(stage, {
+    name: 'musubi', url: 'musubilabs.ai', loop: M.loop, still: 6.8,
+    label: 'Animated recreation of the Musubi website: flagged-content cards stacking over the hero signal field, customer results counting up, the four Musubi Way cards, and the 850 million users line.',
+    nav: `<header class="m-nav"><span class="m-logo">musubi</span><nav><span>Platform${CHEV}</span><span class="m-hide-n">Capabilities${CHEV}</span><span class="m-hide-n">Industries</span><span>Resources${CHEV}</span></nav><span class="m-sign">Sign In</span><span class="m-btn m-btn-o">Book a demo</span></header>`,
+    page: `
+      <section class="m-hero">
+        <h1>Clear the path for authentic experiences.</h1>
+        <p>Musubi gives Trust &amp; Safety teams everything they need to moderate content, stop fraud, and keep AI in line.</p>
+        <span class="m-btn m-btn-d m-cta" data-k="cta">Talk with the team</span>
+        <div class="m-field" data-k="field">
+          <svg class="m-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          ${M_DOTS.map(([x, y, sz, tone]) => `<i class="m-dot m-${tone}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:${sz}px;height:${sz}px"></i>`).join('')}
+          ${M_CARDS.map((k) => `<div class="m-card" style="left:${k.left}%;top:${k.top}%"><b>${k.title}</b><p>${k.body}</p><span class="m-tag m-tag-${k.tone}">${k.tag}</span></div>`).join('')}
+        </div>
+      </section>
+      <div class="m-logos" data-k="logos"><span class="m-l1">Bluesky</span><span class="m-l2">muzz</span><span class="m-l3">Grindr</span><span class="m-l4">FEELD</span><span class="m-l5 m-hide-n">HORNET</span><span class="m-l6">Bumble</span><span class="m-l7 m-hide-n">Fanvue</span></div>
+      <section class="m-impact" data-k="impact">
+        <div class="m-imp-side"><p>Musubi is built by T&amp;S experts and trusted by T&amp;S experts. Don’t just take our word for it, see what our customers have to say about us.</p><span class="m-btn m-btn-d m-sm">Read case studies</span></div>
+        <div class="m-imp-main"><p class="m-kick"><i></i>Customer impact</p>
+          <p class="m-imp">${M_IMPACT.map((line) => `<span class="m-line">${line.map((part) => Array.isArray(part) ? `<b class="m-num" data-n="${part[0]}">${part[0]}</b>${part[1]}` : part).join('')}</span>`).join(' ')}</p>
+        </div>
+      </section>
+      <section class="m-stack"><h2>Build the right AI stack for every T&amp;S problem.</h2><p>Move faster with the models, agents, evals, and workflows you need to defend your platform.</p></section>
+      <section class="m-way" data-k="way">
+        <div class="m-way-head"><div><p class="m-kick"><i></i>The Musubi Way</p><h2>Complex problems need solutions built around you.</h2></div><p class="m-way-side">No black boxes. No one-size-fits-all. No siloed tools. No waiting on engineering. We give you the tools you need, when you need them.</p></div>
+        <div class="m-cards" data-k="cards">${M_WAY.map(([h, b, ic], i) => `<div class="m-wc" data-k="wc${i}"><i class="m-ic ${ic}"></i><b>${h}</b><p>${b}</p></div>`).join('')}</div>
+      </section>
+      <section class="m-ent" data-k="ent">
+        <p class="m-kick"><i></i>Enterprise-Ready</p>
+        <h2>Built to pass the audit and the stress test. <span>Platforms with Musubi have protected <b class="m-850">850</b> million users and counting.</span></h2>
+        <span class="m-btn m-btn-d m-sm">Book a demo</span>
+        <div class="m-badges"><span><i>SLA</i>99.9–99.99% uptime SLAs</span><span><i>SOC2</i>SOC 2 Type II Certified</span><span><i>GDPR</i>GDPR Compliant</span></div>
+      </section>`,
+    scroll: (c) => {
+      const top = c.reveal('cta');
+      const imp = c.fit('logos', 'impact', 46);
+      const way = c.fit('way', 'cards', 46);
+      const ent = c.fit('ent', 'ent', 46);
+      return [[0, top], [3.6, top], [4.4, imp], [7.6, imp], [8.4, way], [11.6, way], [12.4, ent], [15.2, ent], [16.2, top]];
+    },
+    cursor: [
+      { t: 0.8, at: [600, 360] }, { t: 1.7, at: 'cta' }, { t: 3.2, at: 'cta', ax: 0.75 },
+      { t: 5.2, at: 'impact', ax: 0.78, ay: 0.95 }, { t: 7.4, at: 'impact', ax: 0.8, ay: 1.05 },
+      { t: 8.9, at: 'wc0', ax: 0.5, ay: 0.55 }, { t: 9.7, at: 'wc1', ax: 0.5, ay: 0.55 }, { t: 10.5, at: 'wc2', ax: 0.5, ay: 0.55 }, { t: 11.3, at: 'wc3', ax: 0.45, ay: 0.55 },
+      { t: 13.2, at: 'ent', ax: 0.6, ay: 1.1 }, { t: 14.8, at: [640, 300] },
+    ],
+    cursorIn: [0.85, 14.6],
+    clicks: [],
+    init(c) {
+      c.cta = c.q('.m-cta');
+      c.dots = c.qa('.m-dot');
+      c.cards = c.qa('.m-card');
+      c.links = c.q('.m-links');
+      c.lines = c.qa('.m-line');
+      c.nums = c.qa('.m-num');
+      c.wcs = c.qa('.m-wc');
+      c.n850 = c.q('.m-850');
+      c.badges = c.qa('.m-badges span');
+      // links from each card to the nearest dots of its cluster
+      let svg = '';
+      M_CARDS.forEach((k, ci) => {
+        const ax = k.left + 8, ay = k.top + 22;
+        const near = M_DOTS.map((d, i) => [Math.hypot(d[0] - ax, (d[1] - ay) * 0.6), i]).sort((a, b) => a[0] - b[0]).slice(1, 8);
+        near.forEach(([, i]) => { svg += `<path class="m-ln m-ln${ci}" pathLength="1" d="M${ax} ${ay}L${M_DOTS[i][0].toFixed(2)} ${M_DOTS[i][1].toFixed(2)}"/>`; });
+      });
+      c.links.innerHTML = svg;
+      c.lnSets = M_CARDS.map((_, ci) => c.qa('.m-ln' + ci));
+    },
+    frame(c, t) {
+      on(c.cta, 'is-hover', t > 1.65 && t < 3.3);
+      // signal field: each dot drifts on a small loop, whole cycles per loop so the wrap is seamless
+      const w = (2 * Math.PI * 2) / M.loop;
+      c.dots.forEach((d, i) => {
+        const ph = M_DOTS[i][4];
+        d.style.transform = `translate3d(${(Math.sin(t * w + ph) * 3).toFixed(2)}px,${(Math.cos(t * w * 1 + ph * 1.3) * 2.5).toFixed(2)}px,0)`;
+      });
+      // detail cards stack in, each pulling a cluster of links; all gone by the time we're back at the top
+      [M.cardA, M.cardB, M.cardC].forEach((a, i) => {
+        const shown = t >= a && t < 15;
+        on(c.cards[i], 'show', shown);
+        c.lnSets[i].forEach((ln, j) => {
+          const p = shown ? ease(seg(t, a + 0.15 + j * 0.05, a + 0.7 + j * 0.05)) : 0;
+          ln.style.strokeDashoffset = (1 - p).toFixed(3);
+        });
+      });
+      // customer impact: each sentence lights in turn and its numbers count up (zero while away)
+      c.lines.forEach((ln, i) => on(ln, 'lit', t >= M.impA + i * 0.7 && t < 12));
+      c.nums.forEach((n) => {
+        const li = c.lines.indexOf(n.closest('.m-line'));
+        const a = M.impA + li * 0.7;
+        const p = t < 12 ? ease(seg(t, a, a + 1.1)) : 0;
+        txt(n, fmtNum(n.dataset.n, p));
+      });
+      // the Musubi Way: the card under the cursor lifts
+      c.wcs.forEach((el, i) => { const a = M.way + i * 0.8; on(el, 'is-hl', t >= a && t < a + 0.8); });
+      // enterprise: 850 million counts up, badges come in
+      txt(c.n850, String(Math.round(850 * (t < 15.6 ? ease(seg(t, M.ent, M.ent + 1.6)) : 1))));
+      c.badges.forEach((b, i) => on(b, 'show', t >= M.ent + 0.4 + i * 0.25 || t < 0));
+    },
+  });
+  // ======================================================================
+  // Peec: the sales deck system, shown as a design-file canvas (the decks
+  // are internal, so the slides are abstract: no client copy). Slide types
+  // land, review comments pile up, a font check catches Inter vs Geist,
+  // then the sprint's review timeline runs.
+  // ======================================================================
+  const P = { loop: 15.6, slides: 0.4, pins: 4.4, qa: 8.6, swap: 10.0, tl: 11.8 };
+  const P_SLIDES = [
+    ['title', '01 · title'], ['feature', '02 · feature'], ['chart', '03 · product chart'], ['quote', '04 · customer quote'], ['close', '05 · closing'],
+  ];
+  // comment pins: [slide index, x %, y %]
+  const P_PINS = [[0, 70, 30], [0, 22, 74], [1, 60, 20], [1, 82, 66], [1, 30, 52], [2, 46, 30], [2, 76, 72], [2, 18, 60], [3, 64, 40], [3, 30, 78], [4, 50, 30], [4, 78, 70]];
+  const P_TL = [['day 1', 'kickoff'], ['day 2', 'timeline'], ['day 4', 'first review'], ['day 8', 'sync'], ['day 12', 'check-in']];
+  const slideBody = (kind) => ({
+    title: '<i class="p-k">sales deck</i><i class="p-h p-h1"></i><i class="p-h p-h2"></i><i class="p-mark"></i>',
+    feature: '<i class="p-h p-h3"></i><i class="p-ln"></i><i class="p-ln p-s"></i><i class="p-img"></i>',
+    chart: '<i class="p-h p-h3"></i><span class="p-bars">' + [38, 52, 46, 70, 64, 88].map((h) => `<b style="--h:${h}%"></b>`).join('') + '</span>',
+    quote: '<i class="p-q">“</i><i class="p-ln p-l2"></i><i class="p-ln p-l2 p-s"></i><i class="p-who"></i>',
+    close: '<i class="p-h p-h1 p-c"></i><i class="p-btn"></i>',
+  }[kind]);
+
+  window.CVVisuals.peec = (stage) => mount(stage, {
+    name: 'peec', url: 'figma.com · peec sales deck', loop: P.loop, still: 9.4,
+    label: 'Animated sketch of the Peec sales deck system in a design file: five core slide types land, review comments pile up to 111 open threads, a font check swaps Inter for Geist, and the two-week review timeline runs.',
+    nav: `<header class="p-bar"><span class="p-tools"><i></i><i></i><i></i></span><span class="p-file">Peec sales deck · core slide types</span><span class="p-threads" data-k="threads"><i></i><b class="p-tc">0</b> open threads</span></header>`,
+    page: `
+      <div class="p-canvas">
+        <div class="p-grid">
+          ${P_SLIDES.map(([k, lab], i) => `<figure class="p-slide p-${k}" data-k="ps${i}"><figcaption>${lab}</figcaption><div class="p-frame">${slideBody(k)}</div></figure>`).join('')}
+          <aside class="p-insp" data-k="insp">
+            <p class="p-ih">text · slide title</p>
+            <div class="p-font"><span>font</span><b class="p-fname">Inter</b><i class="p-flag">product uses geist</i></div>
+            <div class="p-font"><span>weight</span><b>Medium</b></div>
+            <div class="p-font"><span>size</span><b>64</b></div>
+          </aside>
+        </div>
+        <div class="p-pins">${P_PINS.map(([s, x, y]) => `<i class="p-pin" data-s="${s}" style="--x:${x};--y:${y}"></i>`).join('')}</div>
+        <div class="p-tl" data-k="tl">${P_TL.map(([d, l]) => `<span><b>${d}</b>${l}</span>`).join('')}<i class="p-tlbar"><i></i></i></div>
+      </div>`,
+    scroll: () => [[0, 0]],
+    cursor: [
+      { t: 0.6, at: [520, 330] }, { t: 4.6, at: 'ps1', ax: 0.6, ay: 0.4 }, { t: 6.0, at: 'ps2', ax: 0.75, ay: 0.7 }, { t: 7.4, at: 'threads', ax: 0.5 },
+      { t: 8.8, at: 'ps0', ax: 0.35, ay: 0.45 }, { t: 9.7, at: 'insp', ax: 0.55, ay: 0.3 }, { t: 11.0, at: 'insp', ax: 0.6, ay: 0.33 },
+      { t: 12.6, at: 'tl', ax: 0.2, ay: 0.5 }, { t: 14.4, at: 'tl', ax: 0.9, ay: 0.5 },
+    ],
+    cursorIn: [0.7, 14.8],
+    clicks: [P.swap],
+    init(c) {
+      c.slides = c.qa('.p-slide');
+      c.pins = c.qa('.p-pin');
+      c.tc = c.q('.p-tc');
+      c.insp = c.q('.p-insp');
+      c.fname = c.q('.p-fname');
+      c.flag = c.q('.p-flag');
+      c.title = c.q('.p-title');
+      c.tls = c.qa('.p-tl span');
+      c.tlbar = c.q('.p-tlbar i');
+    },
+    measure(c) {
+      // pins sit on their slide: convert slide-relative % to canvas px
+      const base = c.canvas.getBoundingClientRect();
+      c.pins.forEach((p) => {
+        const f = c.slides[+p.dataset.s].querySelector('.p-frame').getBoundingClientRect();
+        p.style.left = ((f.left - base.left) / c.scale + (f.width / c.scale) * (+p.style.getPropertyValue('--x')) / 100) + 'px';
+        p.style.top = ((f.top - base.top) / c.scale + (f.height / c.scale) * (+p.style.getPropertyValue('--y')) / 100) + 'px';
+      });
+    },
+    frame(c, t) {
+      const end = t > P.loop - 0.7;
+      c.slides.forEach((s, i) => on(s, 'show', t >= P.slides + i * 0.45 && !end));
+      on(c.slides[2], 'grow', t >= P.slides + 1.4 && !end);
+      // review comments pile up; the counter runs to 111
+      const pinP = seg(t, P.pins, P.pins + 2.6);
+      c.pins.forEach((p, i) => on(p, 'show', pinP * c.pins.length > i && !end));
+      txt(c.tc, String(end ? 0 : Math.round(111 * ease(pinP))));
+      // font QA: the title is selected, the inspector flags Inter, then it becomes Geist
+      const qa = t >= P.qa && !end;
+      on(c.slides[0], 'sel', qa && t < P.tl);
+      on(c.insp, 'show', qa && t < P.tl + 0.4);
+      const swapped = t >= P.swap && !end;
+      txt(c.fname, swapped ? 'Geist' : 'Inter');
+      on(c.flag, 'show', qa && !swapped);
+      on(c.insp, 'ok', swapped);
+      c.slides.forEach((s) => on(s, 'geist', swapped));
+      // the two-week review timeline
+      const tp = seg(t, P.tl, P.tl + 2.6);
+      c.tlbar.style.transform = `scaleX(${(end ? 0 : ease(tp)).toFixed(3)})`;
+      c.tls.forEach((el, i) => on(el, 'on', !end && tp * (c.tls.length - 1) >= i - 0.01 && t >= P.tl));
+    },
+  });
+
+  // ======================================================================
+  // Default (default.com): the homepage. Hero and customer logos, then the
+  // live inbound workflow (a demo form is filled and submitted, and the run
+  // lights trigger → enrich → qualify → route), then "Automate everything"
+  // with its motion tabs.
+  // ======================================================================
+  const D = { loop: 16.4, typeA: 3.0, typeB: 4.6, submit: 4.9, node: [5.3, 6.0, 6.7, 7.4, 8.0], tabs: 10.2 };
+  const D_FORM = [['Work email', 'maya@northwindlabs.com'], ['Name', 'Maya Lin'], ['Company', 'Northwind Labs']];
+  const D_FORM_LEN = D_FORM.reduce((n, f) => n + f[1].length, 0);
+  const D_LOGOS = ['Air', 'cortex', 'DUST', 'Decagon', 'Owner', 'Airbyte', 'Listen', 'Profound'];
+  const D_TABS = ['Inbound Automation', 'Intent Signals', 'Lead Routing', 'CRM Hygiene', 'Outbound Agents', 'Demo Booking'];
+  const di = (d) => `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const D_IC = {
+    form: di('<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/>'), grid: di('<path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4z"/>'),
+    agent: di('<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>'), route: di('<path d="M4 12h6l4-6h6M10 12l4 6h6"/>'), cal: di('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
+    check: di('<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'), bolt: di('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),
+  };
+  const D_NODES = [
+    ['form', 'New Form Submission', 'Inbound Demo Form', 'd-green', 'Trigger'],
+    ['grid', 'Enrich Data', 'Primary Waterfall', 'd-amber', 'up to 4 credits'],
+    ['agent', 'Qualification Agent', 'ICP fit', 'd-violet', ''],
+    ['route', 'Round Robin', 'AE team · West', 'd-blue', ''],
+    ['cal', 'Book Meeting', 'Tue 10:30 · 30 min', 'd-green', ''],
+  ];
+
+  window.CVVisuals.default = (stage) => mount(stage, {
+    name: 'default', url: 'default.com', loop: D.loop, still: 7.8,
+    label: 'Animated recreation of the Default homepage: the hero and customer logos, a demo form submitted into the live inbound workflow (enrich, qualify, route, book), then the Automate everything section and its tabs.',
+    nav: `<header class="d-nav"><span class="d-logo"><i></i>Default</span><nav><span>Product${CHEV}</span><span>Solutions${CHEV}</span><span class="d-hide-n">Resources${CHEV}</span><span class="d-hide-n">Docs</span></nav><span class="d-login">Login</span></header>`,
+    page: `
+      <section class="d-hero">
+        <div class="d-hero-row"><h1>Build demand engines for revenue growth</h1><p>Deployed GTM engineers and infrastructure across your entire revenue engine, from inbound to closed-won.</p></div>
+        <div class="d-logos">${D_LOGOS.map((l, i) => `<span class="d-lg d-lg${i}${i > 5 ? ' d-hide-n' : ''}">${l}</span>`).join('')}</div>
+      </section>
+      <section class="d-live" data-k="live">
+        <span class="d-badge"><i></i>Live<b>Inbound workflow</b></span>
+        <div class="d-live-row">
+          <div class="d-flow">
+            <span class="d-trig"><i></i>Triggering</span>
+            ${D_NODES.map(([ic, h, sub, tone, tag], i) => `${i ? `<i class="d-wire${i === 3 ? ' d-wire-q' : ''}"><i></i>${i === 3 ? '<em>Qualified</em>' : ''}</i>` : ''}<div class="d-node ${tone}" data-k="dn${i}">${i === 0 ? `<p class="d-nh">${D_IC.bolt}Trigger</p>` : ''}<div class="d-nrow"><span class="d-ic">${D_IC[ic]}</span><b>${h}</b>${tag && i ? `<em>${tag}</em>` : ''}</div><span class="d-sub">${sub}</span></div>`).join('')}
+          </div>
+          <div class="d-form" data-k="form">
+            <div class="d-fh"><span class="d-ic d-green">${D_IC.form}</span><div><b>Inbound Demo Form</b><span>acme.com/demo</span></div></div>
+            ${D_FORM.map(([l]) => `<label>${l}</label><div class="d-field"><span class="d-fv"></span><i class="d-fc"></i></div>`).join('')}
+            <span class="d-submit" data-k="submit"><span class="d-s1">Submit</span><span class="d-s2">${D_IC.check}Submitted</span></span>
+          </div>
+        </div>
+      </section>
+      <section class="d-auto" data-k="auto">
+        <p class="d-kick">Built for your next stage</p>
+        <h2>Automate everything.<br><span>From inbound to closed-won.</span></h2>
+        <p class="d-p">Default books demos on your website, with enrichment and routing before the calendar opens.</p>
+        <div class="d-tabs" data-k="tabs">${D_TABS.map((t, i) => `<span class="d-tab${i > 3 ? ' d-hide-n' : ''}" data-k="dt${i}">${t}</span>`).join('')}</div>
+        <div class="d-steps">${[['New Form Submission', 'Form submission', 'The workflow starts the moment a visitor submits your demo form.'], ['Enrich Data', 'Enrichment', 'Each demo request runs through a waterfall of providers, so routing can use company size and job title.'], ['Qualification Agent', 'Qualification', 'Score every inbound lead against your ideal customer profile before a rep sees it.']].map(([k, h, b]) => `<div><span>${k}</span><b>${h}</b><p>${b}</p></div>`).join('')}</div>
+      </section>`,
+    scroll: (c) => {
+      const live = c.fit('live', 'live', 46);
+      const auto = c.fit('auto', 'tabs', 46);
+      return [[0, 0], [1.8, 0], [2.6, live], [9.0, live], [9.8, auto], [15.0, auto], [15.9, 0]];
+    },
+    cursor: [
+      { t: 0.8, at: [560, 300] }, { t: 2.8, at: 'form', ax: 0.55, ay: 0.35 }, { t: 4.4, at: 'submit', ax: 0.45, ay: 0.4 }, { t: 4.9, at: 'submit', ax: 0.5, ay: 0.5 },
+      { t: 6.4, at: 'dn1', ax: 0.75, ay: 0.6 }, { t: 8.4, at: 'dn4', ax: 0.8, ay: 0.6 },
+      { t: 10.4, at: 'dt0', ax: 0.5, ay: 0.6 }, { t: 11.4, at: 'dt1', ax: 0.5, ay: 0.6 }, { t: 12.4, at: 'dt2', ax: 0.5, ay: 0.6 }, { t: 13.4, at: 'dt3', ax: 0.5, ay: 0.6 },
+      { t: 14.6, at: [600, 280] },
+    ],
+    cursorIn: [0.9, 14.5],
+    clicks: [D.submit, D.tabs + 1, D.tabs + 2, D.tabs + 3],
+    init(c) {
+      c.fvs = c.qa('.d-fv');
+      c.fields = c.qa('.d-field');
+      c.submit = c.q('.d-submit');
+      c.trig = c.q('.d-trig');
+      c.nodes = c.qa('.d-node');
+      c.wires = c.qa('.d-wire');
+      c.tabsEl = c.qa('.d-tab');
+    },
+    frame(c, t) {
+      const live = t < 15.6;
+      // the demo form fills in, then submits
+      let left = Math.round(D_FORM_LEN * seg(t, D.typeA, D.typeB));
+      D_FORM.forEach(([, v], i) => {
+        const n = live ? Math.max(0, Math.min(v.length, left)) : 0;
+        left -= v.length;
+        txt(c.fvs[i], v.slice(0, n));
+        on(c.fields[i], 'is-typing', live && n > 0 && n < v.length);
+      });
+      on(c.submit, 'is-hover', live && t > 4.4 && t < D.submit);
+      on(c.submit, 'is-done', live && t >= D.submit);
+      // the run lights each node in turn
+      on(c.trig, 'show', live && t >= D.node[0] && t < D.node[1]);
+      c.nodes.forEach((n, i) => {
+        on(n, 'on', live && t >= D.node[i] && t < (D.node[i + 1] ?? 9.4));
+        on(n, 'done', live && t >= (D.node[i + 1] ?? 9.4));
+      });
+      c.wires.forEach((w, i) => on(w, 'run', live && t >= D.node[i + 1] - 0.3));
+      // Automate everything: the tabs step through
+      const k = t < D.tabs ? 0 : Math.min(3, Math.floor(t - D.tabs));
+      c.tabsEl.forEach((el, i) => on(el, 'on', i === k));
     },
   });
 })();

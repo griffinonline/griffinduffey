@@ -1,0 +1,238 @@
+// Studio-tools slide: three small code-built mock-ups of the ops tools Griffin
+// built at the studio. No real client names: projects are described by kind.
+// They play with CSS (see .tv-* in pm.css), keyed to the slide's .is-in, so
+// they replay each time the slide comes up and sit still in the end state.
+window.CVVisuals = window.CVVisuals || {};
+
+(function () {
+  const frame = (title, body) =>
+    `<div class="tv-win"><div class="tv-bar"><i></i><i></i><i></i><span>${title}</span></div><div class="tv-body">${body}</div></div>`;
+
+  // Project dashboard: rows fill in, then the AI status rollup lands in Slack.
+  window.CVVisuals['pm-dashboard'] = (el) => {
+    const rows = [
+      ['ai security site', 'build', 0.72, 'on track'],
+      ['data tool site', 'review', 0.55, 'client review'],
+      ['dev tool brand', 'direction', 0.3, 'on track'],
+      ['fintech site', 'launch', 0.92, 'launching fri'],
+    ];
+    el.classList.add('tv', 'tv-dash');
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', 'Mock-up of the project dashboard: four projects with their phase and progress, and an automatic status summary posted to Slack.');
+    el.innerHTML = frame('dashboard', `
+      <div class="tv-head"><span>project</span><span>phase</span><span>week</span></div>
+      ${rows.map(([n, ph, p, st], i) => `
+        <div class="tv-row" style="--d:${i}">
+          <span class="tv-name">${n}</span>
+          <span class="tv-phase">${ph}</span>
+          <span class="tv-prog"><b style="--p:${p}"></b></span>
+          <span class="tv-st${st === 'client review' ? ' wait' : ''}">${st}</span>
+        </div>`).join('')}
+      <div class="tv-slack">
+        <span class="tv-av">ai</span>
+        <p><b>status rollup</b> · 4 active: 2 on track, 1 waiting on client feedback, 1 launching friday.</p>
+      </div>`);
+  };
+
+  // Client intake: the short version, answers filling in, count ticking up.
+  window.CVVisuals['pm-intake'] = (el) => {
+    const qs = [
+      ['what does a great launch look like?', 'a site sales can send on day one'],
+      ['who signs off on design?', 'founder + head of marketing'],
+      ['what do you already have?', 'logo, rough copy, a figma file'],
+      ['hard dates?', 'live before the conference, week 6'],
+    ];
+    el.classList.add('tv', 'tv-intake');
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', 'Mock-up of the short client intake: questions about launch goals, sign-off, existing assets and dates, answered one by one.');
+    el.innerHTML = frame('intake · short version', `
+      <div class="tv-qhead"><span>sprint intake</span><span class="tv-count"><i></i> / 17</span></div>
+      <div class="tv-meter"><b></b></div>
+      ${qs.map(([q, a], i) => `
+        <div class="tv-q" style="--d:${i}">
+          <span class="tv-qn">${i + 1}</span>
+          <span class="tv-qt">${q}</span>
+          <span class="tv-qa"><span>${a}</span></span>
+        </div>`).join('')}`);
+  };
+
+  // Handoff checklist: items tick off, then the sign-off line.
+  window.CVVisuals['pm-handoff'] = (el) => {
+    const items = [
+      'domain + dns moved to the client',
+      'cms owner invited, our seats removed',
+      'secrets rotated, env vars handed over',
+      'analytics + forms on their accounts',
+      'nothing still running on our side',
+    ];
+    el.classList.add('tv', 'tv-hand');
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', 'Mock-up of the handoff checklist: domain, CMS, secrets, analytics and leftover services each checked off before the client takes over.');
+    el.innerHTML = frame('handoff checklist', `
+      ${items.map((t, i) => `
+        <div class="tv-item" style="--d:${i}">
+          <span class="tv-box"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <span>${t}</span>
+        </div>`).join('')}
+      <div class="tv-sign"><span>ready for handoff</span><b>5 / 5</b></div>`);
+  };
+})();
+
+// ---------------------------------------------------------------------------
+// "How I run it" slide: one big frame, six scenes that play in turn, each a
+// believable app moment (Slack, a call with Figma, the studio dashboard,
+// Vercel comments + a Slack canvas, a handoff call into Sheaf). Generic
+// example client ("Acme"), no real names. Scenes are display:none until
+// active, so their CSS animations restart each time. Tabs above the frame
+// show progress and can be clicked; hovering the frame pauses it.
+// pm.js calls el.__restart() when the slide comes up.
+// ---------------------------------------------------------------------------
+(function () {
+  const SCENE_MS = 8500;
+  const ic = (d, w = 2) => `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const I = {
+    hash: ic('<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>'), form: ic('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
+    sheet: ic('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>'), check: ic('<path d="m5 12 5 5 9-10"/>'),
+    mic: ic('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'), cam: ic('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>'),
+    share: ic('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 14V8M9 11l3-3 3 3M8 21h8"/>'), end: ic('<path d="M3 15c5-5 13-5 18 0l-2 3-4-2v-3c-2-1-4-1-6 0v3l-4 2z"/>'),
+    gh: '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>',
+    canvas: ic('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h3M8 12h8M8 16h8"/>'), comment: ic('<path d="M4 5h16v11H9l-5 4z"/>'),
+  };
+  const av = (t, c) => `<span class="sk-av" style="--c:${c}">${t}</span>`;
+  const G = av('G', '#111'), C = av('D', '#7a5af8'), DS = av('S', '#1a0dff'), DV = av('J', '#e0702e'), BOT = av('◆', '#1f8a4c');
+  const slack = (title, side, body, cls = '') => `
+    <div class="sk ${cls}">
+      <aside class="sk-side"><p class="sk-ws">studio</p>${side.map(([n, on, b]) => `<p class="sk-ch${on ? ' on' : ''}">${I.hash}<span>${n}</span>${b ? `<b>${b}</b>` : ''}</p>`).join('')}</aside>
+      <main class="sk-main"><header class="sk-head">${I.hash}<b>${title}</b></header><div class="sk-feed">${body}</div><div class="sk-input">Message #${title}</div></main>
+    </div>`;
+  const msg = (a, name, time, html, cls = '', d = 0) => `<div class="sk-msg ${cls}" style="--d:${d}">${a}<div><p class="sk-who"><b>${name}</b><span>${time}</span></p>${html}</div></div>`;
+  const CH = (on) => [['acme-moment', on === 0], ['acme-internal', on === 1], ['team-roundup', false], ['brand-reviews', false], ['qa-canvas', on === 2]];
+
+  // 1 · intake: welcome message with the intake form, then the client submits it
+  const intake = () => slack('acme-moment', CH(0), `
+    <p class="sk-day"><span>Monday</span></p>
+    <div class="sk-typing" style="--d:0">${G}<span><i></i><i></i><i></i></span></div>
+    ${msg(G, 'Griffin Duffey', '9:02 AM', `<p>Welcome to the channel, Dana! Before Thursday’s kickoff, three quick things:</p>
+      <ol class="sk-ol"><li><b>Intake form:</b> 17 questions, about 15 minutes</li><li><b>Inspiration sheet:</b> drop in sites you love and why</li><li>I’ll start a thread per homepage section for product imagery</li></ol>
+      <div class="sk-cards"><a class="sk-unfurl">${I.form}<span><b>Sprint intake · short version</b><em>17 questions · goals, sign-off, assets, dates</em></span></a><a class="sk-unfurl">${I.sheet}<span><b>Inspiration sheet</b><em>Google Sheets · Acme × MOMENT</em></span></a></div>`, 'sk-in', 1)}
+    ${msg(C, 'Dana (Acme)', '9:20 AM', `<p>Love this. Filling it out today!</p>`, 'sk-in', 2)}
+    ${msg(BOT, 'Intake', '2:47 PM', `<div class="sk-done">${I.check}<span><b>Sprint intake submitted</b><em>Dana · 17 of 17 answered · sign-off, assets and launch date captured</em></span></div>`, 'sk-in', 3)}`);
+
+  // 2 · kickoff: a call with Figma shared, cursors walking the directions
+  const kickoff = () => `
+    <div class="mt">
+      <div class="mt-stage">
+        <div class="fg"><div class="fg-bar"><span class="fg-logo"></span><span>Acme × MOMENT · Concepts</span><span class="fg-share">Presenting</span></div>
+          <div class="fg-canvas">
+            ${['A · Signal', 'B · Ledger', 'C · Field'].map((t, i) => `<figure class="fg-frame fg-f${i}"><figcaption>${t}</figcaption><div><i></i><i></i><i></i><b></b></div></figure>`).join('')}
+            <span class="fg-cur fg-c1"><svg viewBox="0 0 12 16"><path d="M1 1v12l3-3 2 5 2-1-2-5h4z"/></svg><em>Griffin</em></span>
+            <span class="fg-cur fg-c2"><svg viewBox="0 0 12 16"><path d="M1 1v12l3-3 2 5 2-1-2-5h4z"/></svg><em>Dana</em></span>
+            <span class="fg-note">Dana: B feels most like us ✦</span>
+            <div class="fg-plan"><b>Timeline confirmed</b><span>wk 1 concepts · wk 2 homepage · wk 3–4 build · wk 5 extra pages · wk 6 qa + launch</span><span>Review dates sent to everyone’s calendar</span></div>
+          </div></div>
+      </div>
+      <div class="mt-tiles">${[['G', '#111', 'Griffin'], ['D', '#7a5af8', 'Dana · Acme'], ['S', '#1a0dff', 'Designer'], ['M', '#0e7490', 'Marcus · Acme']].map(([t, c, n], i) => `<div class="mt-tile${i === 1 ? ' talk' : ''}"><span style="--c:${c}">${t}</span><em>${n}</em></div>`).join('')}</div>
+      <div class="mt-bar"><span>Kickoff · Acme × MOMENT · 32:14</span><i>${I.mic}</i><i>${I.cam}</i><i class="on">${I.share}</i><i class="mt-end">${I.end}</i></div>
+    </div>`;
+
+  // 3 · assigning work: briefs in Slack update the studio dashboard
+  const assign = () => `
+    <div class="as2">
+      ${slack('acme-internal', CH(1), `
+        ${msg(G, 'Griffin Duffey', '10:14 AM', `<p><span class="sk-at">@Sam</span> can you take <b>homepage v2</b>? Kickoff notes + Figma in the thread. Due Thu.</p><p class="sk-thread">3 replies · brief, figma link, client notes</p>`, 'sk-in', 0)}
+        ${msg(BOT, 'Dashboard', '10:14 AM', `<p class="sk-sys">Assigned <b>Homepage v2</b> → Sam · due Thu · Acme</p>`, 'sk-in', 1)}
+        ${msg(G, 'Griffin Duffey', '10:21 AM', `<p><span class="sk-at">@Jo</span> build starts Fri once v2 is signed off. Stack is Next.js + Sanity.</p>`, 'sk-in', 2)}
+        ${msg(BOT, 'Dashboard', '10:21 AM', `<p class="sk-sys">Scheduled <b>Homepage build</b> → Jo · starts Fri · Acme</p>`, 'sk-in', 3)}`, 'sk-narrow')}
+      <div class="db">
+        <div class="db-head"><b>Studio dashboard</b><span>Acme · week 2 of 6</span><em class="db-sync">↻ synced from Slack</em></div>
+        <div class="db-tl"><span class="db-wk">${[1, 2, 3, 4, 5, 6].map((w) => `<i${w === 2 ? ' class="now"' : ''}>wk ${w}</i>`).join('')}</span></div>
+        <div class="db-rows">
+          <div class="db-row"><span>Concept boards</span><em class="ok">done</em><i style="--a:0;--b:1"></i></div>
+          <div class="db-row db-new" style="--d:0"><span>Homepage v2</span>${DS}<em>due Thu</em><i style="--a:1;--b:2"></i></div>
+          <div class="db-row db-new" style="--d:1"><span>Homepage build</span>${DV}<em>starts Fri</em><i style="--a:2;--b:4"></i></div>
+          <div class="db-row"><span>Extra pages</span><em class="mut">wk 5</em><i style="--a:4;--b:5"></i></div>
+          <div class="db-row"><span>QA + launch</span><em class="mut">wk 6</em><i style="--a:5;--b:6"></i></div>
+        </div>
+        <p class="db-roll"><b>AI status rollup</b> Acme on track: v2 with design, build queued for Fri, client owes logo files.</p>
+      </div>
+    </div>`;
+
+  // 4 · client update: the recap, a staging link, the client replies in thread
+  const updates = () => slack('acme-moment', CH(0), `
+    <p class="sk-day"><span>Wednesday</span></p>
+    ${msg(G, 'Griffin Duffey', '4:30 PM', `<p class="sk-l" style="--d:0"><b>What we did</b> Homepage v2 is in Figma with your notes from Monday folded in.</p>
+      <p class="sk-l" style="--d:1"><b>What we need</b> Final logo files and your sign-off on v2 by <b>Fri</b>.</p>
+      <p class="sk-l" style="--d:2"><b>What’s next</b> Build starts Fri; staging link early next week.</p>
+      <div class="sk-cards sk-l" style="--d:3"><a class="sk-unfurl">${I.share}<span><b>Homepage v2 · Figma</b><em>Acme × MOMENT · 3 frames</em></span></a></div>
+      <div class="sk-reacts sk-l" style="--d:4"><span>seen · 2</span><span class="mine">✓ 1</span></div>`, 'sk-in', 0)}
+    ${msg(C, 'Dana (Acme)', '4:52 PM', `<p>Super clear, thanks! Logo files coming tonight, sign-off by Thursday.</p>`, 'sk-in sk-reply', 1)}`);
+
+  // 5 · QA: Vercel comments on the preview, rolled into a Slack canvas list
+  const QA = ['Hero spacing 24 → 32px', 'Button radius matches Figma', 'Logo strip on mobile', 'Footer links 404', 'Image crop on /about', 'Form success state'];
+  const qa = () => `
+    <div class="vq">
+      <div class="vq-site">
+        <div class="vq-bar"><i></i><i></i><i></i><span>acme-git-staging.vercel.app</span></div>
+        <div class="vq-page"><div class="vq-nav"><b>acme</b><span></span><span></span><span></span></div>
+          <div class="vq-hero"><i class="h1"></i><i class="h2"></i><i class="p"></i><i class="btn"></i></div><div class="vq-grid"><i></i><i></i><i></i></div>
+          ${[[64, 22, 1], [16, 52, 2], [48, 78, 3]].map(([x, y, n], i) => `<span class="vq-pin" style="left:${x}%;top:${y}%;--d:${i}">${n}</span>`).join('')}
+          <div class="vq-pop"><p>${av('D', '#7a5af8')}<b>Dana</b><em>on Button</em></p><span>Corners look rounder than the Figma, should be 8px?</span><p class="vq-act"><i>Reply</i><i class="res">Resolve</i></p></div>
+          <div class="vq-tool"><i>${I.comment}</i><i></i><i></i><span>3 comments</span></div>
+        </div>
+      </div>
+      <div class="cv"><div class="cv-head">${I.canvas}<b>QA · Acme homepage</b><span class="cv-count"><i></i> / 6</span></div>
+        ${QA.map((t, i) => `<div class="cv-item" style="--d:${i}"><span class="cv-box">${I.check}</span><span>${t}</span><em>${['Vercel #1', 'Vercel #2', 'Vercel #3', 'Griffin', 'Griffin', 'Dana'][i]}</em></div>`).join('')}
+        <p class="cv-foot">Everything closed before launch day.</p></div>
+    </div>`;
+
+  // 6 · handoff: call + repo link, then the client sets up in Sheaf
+  const handoff = () => `
+    <div class="ho">
+      <div class="ho-call">
+        <div class="ho-tiles">${[['G', '#111'], ['D', '#7a5af8'], ['M', '#0e7490']].map(([t, c], i) => `<span class="ho-t${i === 1 ? ' talk' : ''}"><b style="--c:${c}">${t}</b></span>`).join('')}</div>
+        <div class="ho-chat"><p class="ho-ch">In-call messages</p>
+          <div class="ho-m" style="--d:0"><b>Griffin</b><span>Here’s your repo. It’s yours now:</span>
+            <a class="ho-gh">${I.gh}<span><b>acme/acme-site</b><em>Next.js + Sanity · 214 commits · main</em></span></a></div>
+          <div class="ho-m" style="--d:1"><b>Griffin</b><span>Plus HANDOVER.md, UPDATING.md and a starter prompt for your AI tool.</span></div>
+          <div class="ho-m" style="--d:2"><b>Dana</b><span>Connected!</span></div>
+        </div>
+      </div>
+      <div class="sf">
+        <div class="sf-bar"><i></i><i></i><i></i><span>Sheaf</span></div>
+        <div class="sf-app">
+          <aside class="sf-side"><p class="sf-logo">Sheaf</p><p class="sf-area on">Acme site<em>main</em></p><p class="sf-area">Blog drafts</p></aside>
+          <main class="sf-main">
+            <div class="sf-conn">${I.gh}<span>acme/acme-site</span><em>${I.check} connected</em></div>
+            <div class="sf-you">Change the hero headline to “Payments, without the paperwork.”</div>
+            <div class="sf-ai"><span class="sf-step">Edited <b>app/page.tsx</b> · ran the build</span><span class="sf-step">Preview ready · <u>acme-site-git-hero.vercel.app</u></span><p>Done. The new headline is live on the preview; merge when you’re happy.</p></div>
+          </main>
+        </div>
+      </div>
+    </div>`;
+
+  window.CVVisuals['pm-ops'] = (el) => {
+    const slide = el.closest('.slide');
+    const tabs = Array.from(slide.querySelectorAll('.ops-tabs li'));
+    const caps = Array.from(slide.querySelectorAll('.ops-cap'));
+    el.classList.add('ops-frame');
+    const build = [intake, kickoff, assign, updates, qa, handoff];
+    el.innerHTML = build.map((f, i) => `<div class="ops-scene ops-s${i}">${f()}</div>`).join('');
+    const scenes = Array.from(el.children);
+    let cur = 0, timer = 0, startedAt = 0, left = SCENE_MS, paused = false;
+    const arm = (ms) => { clearTimeout(timer); startedAt = performance.now(); left = ms; timer = setTimeout(() => { if (el.isConnected && slide.classList.contains('is-on')) show(cur + 1); }, ms); };
+    const show = (i) => {
+      cur = (i + scenes.length) % scenes.length;
+      scenes.forEach((s, k) => s.classList.toggle('on', k === cur));
+      caps.forEach((c, k) => c.classList.toggle('on', k === cur));
+      tabs.forEach((t, k) => { t.classList.toggle('on', k === cur); t.classList.toggle('done', k < cur); t.classList.remove('run'); });
+      void el.offsetWidth;
+      tabs[cur] && tabs[cur].classList.add('run');
+      if (!paused) arm(SCENE_MS);
+    };
+    tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
+    el.addEventListener('mouseenter', () => { paused = true; slide.classList.add('ops-paused'); clearTimeout(timer); left = Math.max(800, left - (performance.now() - startedAt)); });
+    el.addEventListener('mouseleave', () => { paused = false; slide.classList.remove('ops-paused'); arm(left); });
+    el.__restart = () => { paused = false; slide.classList.remove('ops-paused'); show(0); };
+    show(0);
+  };
+})();
