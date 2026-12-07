@@ -633,19 +633,8 @@ body.is-touch .help .k-keys { display: none; }
 
 /* abstract pass: the scenes keep their shape but drop the brand chrome,
    so they read as sketches in the deck's own look rather than screenshots */
-.ops-scene { font-family: var(--font); color: #111; }
+.ops-scene { font-family: 'ABC Areal', Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif; color: #1d1c1d; letter-spacing: -0.005em; }
 .ops-stage { background: #fafafa; }
-.sk-side { background: #f1f1f1; color: #6f6f6f; border-right: 1px solid #e3e3e3; }
-.sk-ws { color: #111; font-weight: normal; border-bottom-color: #e3e3e3; }
-.sk-ch.on { background: #111; color: #fff; }
-.sk-head { font-weight: normal; } .sk-head b { font-weight: normal; }
-.sk-who b { font-weight: normal; } .sk-who span { color: #8a8a8a; }
-.sk-av { border-radius: 50%; font-weight: normal; }
-.sk-unfurl { border-left-color: var(--link); } .sk-unfurl svg { color: var(--link); } .sk-unfurl b, .sk-done b { color: var(--link); font-weight: normal; }
-.sk-done { background: #f3f9f5; border-color: #cfe6d7; } .sk-done b { color: var(--select); }
-.sk-l b:first-child, .sk-ol b { font-weight: normal; color: var(--link); }
-.sk-at { background: none; color: var(--link); } .sk-thread { font-weight: normal; color: var(--link); }
-.sk-input, .sk-day span { border-color: #e3e3e3; }
 .mt { background: #ececec; color: #111; }
 .fg { background: #fff; border: 1px solid #ddd; } .fg-bar { color: #6f6f6f; border-bottom: 1px solid #eee; } .fg-share { background: var(--link); }
 .fg-canvas { background: #f4f4f4; }
@@ -655,7 +644,7 @@ body.is-touch .help .k-keys { display: none; }
 .ho { background: #ececec; } .ho-t { background: #fff; border: 1px solid #e0e0e0; } .ho-chat { border: 1px solid #e0e0e0; } .ho-gh b { color: var(--link); }
 .vq { background: #f1f1f1; } .vq-pin { background: var(--link); } .vq-tool i:first-child { background: var(--link); }
 .cv-head svg { color: #111; } .cv-head b { font-weight: normal; }
-.db { font-family: var(--font); }
+.db { font-family: 'ABC Areal', Inter, Arial, sans-serif; }
 
 /* chapters: a bracket over the active chapter's tabs with its name on a
    small flag. Hovering the bar shows every chapter. */
@@ -668,3 +657,15 @@ body.is-touch .help .k-keys { display: none; }
 .bar:hover ~ .b-chaps .b-chap:not(.on) b { background: #fff; color: #555; border: 1px solid var(--line); border-bottom: 0; }
 .deck.is-grid ~ .bar ~ .b-chaps .b-chap { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .b-chap { transition: opacity 0.2s linear; transform: none; } }
+
+/* slack-faithful messaging: aubergine sidebar, bold names, rounded-square
+   avatars, blue link unfurls, mention chips, hover-style reactions */
+.sk-side { background: #3f0e40; color: #d1c4d1; }
+.sk-ws { font-weight: 800; font-size: 1.05em; letter-spacing: -0.01em; }
+.sk-ch { font-weight: 400; } .sk-ch.on { background: #1164a3; color: #fff; font-weight: 600; }
+.sk-head b { font-weight: 800; }
+.sk-who b { font-weight: 800; } .sk-who span { color: #616061; }
+.sk-msg p { line-height: 1.42; }
+.sk-l b:first-child, .sk-ol b { font-weight: 700; }
+.sk-at { background: rgba(29, 155, 209, 0.1); color: #1264a3; font-weight: 500; border-radius: 0.25em; padding: 0 0.2em; }
+.sk-unfurl { background: #fff; } .sk-unfurl b, .sk-done b { font-weight: 700; }
