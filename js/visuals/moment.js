@@ -828,81 +828,104 @@ window.CVVisuals = window.CVVisuals || {};
   });
 
   // ======================================================================
-  // Default (default.com): a solution page. The workflow illustration
-  // follows the steps down the page, then the MCP terminal runs a cleanup.
+  // Default (default.com): the homepage. Hero and customer logos, then the
+  // live inbound workflow (a demo form is filled and submitted, and the run
+  // lights trigger → enrich → qualify → route), then "Automate everything"
+  // with its motion tabs.
   // ======================================================================
-  const D = { loop: 16.4, steps: 3.8, step: 1.25, cmdA: 11.0, cmdB: 12.3 };
-  const D_STEPS = [
-    ['Trigger', 'New record created', 'The workflow starts when a new record is created in Salesforce.'],
-    ['Match', 'Lead-to-account matching', 'Match each new lead to its Salesforce account.'],
-    ['Enrich', 'Data enrichment', 'Fill missing fields from a waterfall of data providers.'],
-    ['Update', 'Safe field updates', 'Only empty or stale fields get written, never good data.'],
-    ['MCP', 'Duplicate scans over MCP', 'Find and merge duplicates from your terminal or AI tools.'],
-  ];
-  const D_NODES = [['bolt', 'CRM Record Created'], ['link', 'Match to account'], ['plus', 'Enrich · 12 fields'], ['pen', 'Update safe fields'], ['term', 'Scan duplicates']];
+  const D = { loop: 16.4, typeA: 3.0, typeB: 4.6, submit: 4.9, node: [5.3, 6.0, 6.7, 7.4, 8.0], tabs: 10.2 };
+  const D_FORM = [['Work email', 'maya@northwindlabs.com'], ['Name', 'Maya Lin'], ['Company', 'Northwind Labs']];
+  const D_FORM_LEN = D_FORM.reduce((n, f) => n + f[1].length, 0);
+  const D_LOGOS = ['Air', 'cortex', 'DUST', 'Decagon', 'Owner', 'Airbyte', 'Listen', 'Profound'];
+  const D_TABS = ['Inbound Automation', 'Intent Signals', 'Lead Routing', 'CRM Hygiene', 'Outbound Agents', 'Demo Booking'];
   const di = (d) => `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const D_IC = {
-    bolt: di('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'), link: di('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
-    plus: di('<path d="M12 5v14M5 12h14"/>'), pen: di('<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>'), term: di('<path d="m5 8 4 4-4 4M12 16h7"/>'),
+    form: di('<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/>'), grid: di('<path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4z"/>'),
+    agent: di('<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>'), route: di('<path d="M4 12h6l4-6h6M10 12l4 6h6"/>'), cal: di('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
+    check: di('<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'), bolt: di('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),
   };
-  const D_CMD = 'default mcp query --object=contacts --filter="duplicates"';
+  const D_NODES = [
+    ['form', 'New Form Submission', 'Inbound Demo Form', 'd-green', 'Trigger'],
+    ['grid', 'Enrich Data', 'Primary Waterfall', 'd-amber', 'up to 4 credits'],
+    ['agent', 'Qualification Agent', 'ICP fit', 'd-violet', ''],
+    ['route', 'Round Robin', 'AE team · West', 'd-blue', ''],
+    ['cal', 'Book Meeting', 'Tue 10:30 · 30 min', 'd-green', ''],
+  ];
 
   window.CVVisuals.default = (stage) => mount(stage, {
-    name: 'default', url: 'default.com/solutions/crm-hygiene-software', loop: D.loop, still: 7.6,
-    label: 'Animated recreation of a Default solution page: the workflow illustration lights each step as the page walks through it, then the MCP terminal finds and merges duplicate contacts.',
+    name: 'default', url: 'default.com', loop: D.loop, still: 7.8,
+    label: 'Animated recreation of the Default homepage: the hero and customer logos, a demo form submitted into the live inbound workflow (enrich, qualify, route, book), then the Automate everything section and its tabs.',
     nav: `<header class="d-nav"><span class="d-logo"><i></i>Default</span><nav><span>Product${CHEV}</span><span>Solutions${CHEV}</span><span class="d-hide-n">Resources${CHEV}</span><span class="d-hide-n">Docs</span></nav><span class="d-login">Login</span></header>`,
     page: `
-      <section class="d-hero" data-k="hero">
-        <p class="d-kick">More than a CRM hygiene software</p>
-        <div class="d-hero-row"><h1>CRM hygiene for scaling teams</h1><p>Keep your CRM clean with a data layer that merges your go-to-market systems into trusted records.</p></div>
+      <section class="d-hero">
+        <div class="d-hero-row"><h1>Build demand engines for revenue growth</h1><p>Deployed GTM engineers and infrastructure across your entire revenue engine, from inbound to closed-won.</p></div>
+        <div class="d-logos">${D_LOGOS.map((l, i) => `<span class="d-lg d-lg${i}${i > 5 ? ' d-hide-n' : ''}">${l}</span>`).join('')}</div>
       </section>
-      <section class="d-flow" data-k="flow">
-        <ol class="d-steps">${D_STEPS.map(([k, h, b]) => `<li><span>${k}</span><b>${h}</b><p>${b}</p></li>`).join('')}</ol>
-        <div class="d-ill" data-k="ill">
-          <div class="d-tabs"><span class="on">CRM hygiene</span></div>
-          ${D_NODES.map(([ic, l], i) => `${i ? '<i class="d-wire"><i></i></i>' : ''}<div class="d-node"><span class="d-ic">${D_IC[ic]}</span><span>${l}</span><em>${i === 0 ? 'Trigger' : 'Step ' + i}</em></div>`).join('')}
+      <section class="d-live" data-k="live">
+        <span class="d-badge"><i></i>Live<b>Inbound workflow</b></span>
+        <div class="d-live-row">
+          <div class="d-flow">
+            <span class="d-trig"><i></i>Triggering</span>
+            ${D_NODES.map(([ic, h, sub, tone, tag], i) => `${i ? `<i class="d-wire${i === 3 ? ' d-wire-q' : ''}"><i></i>${i === 3 ? '<em>Qualified</em>' : ''}</i>` : ''}<div class="d-node ${tone}" data-k="dn${i}">${i === 0 ? `<p class="d-nh">${D_IC.bolt}Trigger</p>` : ''}<div class="d-nrow"><span class="d-ic">${D_IC[ic]}</span><b>${h}</b>${tag && i ? `<em>${tag}</em>` : ''}</div><span class="d-sub">${sub}</span></div>`).join('')}
+          </div>
+          <div class="d-form" data-k="form">
+            <div class="d-fh"><span class="d-ic d-green">${D_IC.form}</span><div><b>Inbound Demo Form</b><span>acme.com/demo</span></div></div>
+            ${D_FORM.map(([l]) => `<label>${l}</label><div class="d-field"><span class="d-fv"></span><i class="d-fc"></i></div>`).join('')}
+            <span class="d-submit" data-k="submit"><span class="d-s1">Submit</span><span class="d-s2">${D_IC.check}Submitted</span></span>
+          </div>
         </div>
       </section>
-      <section class="d-term-sec" data-k="termsec">
-        <h2>Manage cleanup<br>from your terminal</h2>
-        <p>Build scheduled workflows from your terminal to fuzzy match accounts, merge duplicates, and enrich records with first- and third-party data.</p>
-        <div class="d-term" data-k="term"><div class="d-tbar"><i></i><i></i><i></i></div>
-          <div class="d-tbody"><div><span class="d-pr">$</span> <span class="d-cmd"></span><span class="d-car"></span></div>
-            <div class="d-out d-o1">Scanning 18,204 contacts…</div>
-            <div class="d-out d-o2">Found <b>14 duplicate</b> contacts across 6 accounts</div>
-            <div class="d-out d-o3">Merged 12 · 2 sent for review</div>
-          </div></div>
+      <section class="d-auto" data-k="auto">
+        <p class="d-kick">Built for your next stage</p>
+        <h2>Automate everything.<br><span>From inbound to closed-won.</span></h2>
+        <p class="d-p">Default books demos on your website, with enrichment and routing before the calendar opens.</p>
+        <div class="d-tabs" data-k="tabs">${D_TABS.map((t, i) => `<span class="d-tab${i > 3 ? ' d-hide-n' : ''}" data-k="dt${i}">${t}</span>`).join('')}</div>
+        <div class="d-steps">${[['New Form Submission', 'Form submission', 'The workflow starts the moment a visitor submits your demo form.'], ['Enrich Data', 'Enrichment', 'Each demo request runs through a waterfall of providers, so routing can use company size and job title.'], ['Qualification Agent', 'Qualification', 'Score every inbound lead against your ideal customer profile before a rep sees it.']].map(([k, h, b]) => `<div><span>${k}</span><b>${h}</b><p>${b}</p></div>`).join('')}</div>
       </section>`,
     scroll: (c) => {
-      const flow = c.fit('flow', 'flow', 46);
-      const term = c.fit('termsec', 'term', 46);
-      return [[0, 0], [2.6, 0], [3.4, flow], [10.0, flow], [10.8, term], [15.2, term], [16.1, 0]];
+      const live = c.fit('live', 'live', 46);
+      const auto = c.fit('auto', 'tabs', 46);
+      return [[0, 0], [1.8, 0], [2.6, live], [9.0, live], [9.8, auto], [15.0, auto], [15.9, 0]];
     },
     cursor: [
-      { t: 0.8, at: [560, 340] }, { t: 2.4, at: 'hero', ax: 0.3, ay: 0.8 }, { t: 4.6, at: 'ill', ax: 0.7, ay: 0.2 }, { t: 9.4, at: 'ill', ax: 0.75, ay: 0.85 },
-      { t: 11.4, at: 'term', ax: 0.82, ay: 0.3 }, { t: 14.6, at: 'term', ax: 0.86, ay: 0.36 },
+      { t: 0.8, at: [560, 300] }, { t: 2.8, at: 'form', ax: 0.55, ay: 0.35 }, { t: 4.4, at: 'submit', ax: 0.45, ay: 0.4 }, { t: 4.9, at: 'submit', ax: 0.5, ay: 0.5 },
+      { t: 6.4, at: 'dn1', ax: 0.75, ay: 0.6 }, { t: 8.4, at: 'dn4', ax: 0.8, ay: 0.6 },
+      { t: 10.4, at: 'dt0', ax: 0.5, ay: 0.6 }, { t: 11.4, at: 'dt1', ax: 0.5, ay: 0.6 }, { t: 12.4, at: 'dt2', ax: 0.5, ay: 0.6 }, { t: 13.4, at: 'dt3', ax: 0.5, ay: 0.6 },
+      { t: 14.6, at: [600, 280] },
     ],
-    cursorIn: [0.9, 14.9],
-    clicks: [],
+    cursorIn: [0.9, 14.5],
+    clicks: [D.submit, D.tabs + 1, D.tabs + 2, D.tabs + 3],
     init(c) {
-      c.steps = c.qa('.d-steps li');
+      c.fvs = c.qa('.d-fv');
+      c.fields = c.qa('.d-field');
+      c.submit = c.q('.d-submit');
+      c.trig = c.q('.d-trig');
       c.nodes = c.qa('.d-node');
-      c.wires = c.qa('.d-wire i');
-      c.cmd = c.q('.d-cmd');
-      c.outs = c.qa('.d-out');
+      c.wires = c.qa('.d-wire');
+      c.tabsEl = c.qa('.d-tab');
     },
     frame(c, t) {
-      // one step every 1.25s; the matching node lights and the wire into it fills
-      const k = t < D.steps ? -1 : Math.min(D_STEPS.length - 1, Math.floor((t - D.steps) / D.step));
       const live = t < 15.6;
-      c.steps.forEach((s, i) => on(s, 'on', live && i === k));
-      c.nodes.forEach((n, i) => { on(n, 'on', live && i === k); on(n, 'done', live && i < k); });
-      c.wires.forEach((w, i) => {
-        const a = D.steps + (i + 1) * D.step - 0.35;
-        w.style.transform = `scaleY(${(live ? ease(seg(t, a, a + 0.35)) : 0).toFixed(3)})`;
+      // the demo form fills in, then submits
+      let left = Math.round(D_FORM_LEN * seg(t, D.typeA, D.typeB));
+      D_FORM.forEach(([, v], i) => {
+        const n = live ? Math.max(0, Math.min(v.length, left)) : 0;
+        left -= v.length;
+        txt(c.fvs[i], v.slice(0, n));
+        on(c.fields[i], 'is-typing', live && n > 0 && n < v.length);
       });
-      txt(c.cmd, D_CMD.slice(0, Math.round(D_CMD.length * seg(t, D.cmdA, D.cmdB))));
-      c.outs.forEach((o, i) => on(o, 'show', live && t >= D.cmdB + 0.35 + i * 0.6));
+      on(c.submit, 'is-hover', live && t > 4.4 && t < D.submit);
+      on(c.submit, 'is-done', live && t >= D.submit);
+      // the run lights each node in turn
+      on(c.trig, 'show', live && t >= D.node[0] && t < D.node[1]);
+      c.nodes.forEach((n, i) => {
+        on(n, 'on', live && t >= D.node[i] && t < (D.node[i + 1] ?? 9.4));
+        on(n, 'done', live && t >= (D.node[i + 1] ?? 9.4));
+      });
+      c.wires.forEach((w, i) => on(w, 'run', live && t >= D.node[i + 1] - 0.3));
+      // Automate everything: the tabs step through
+      const k = t < D.tabs ? 0 : Math.min(3, Math.floor(t - D.tabs));
+      c.tabsEl.forEach((el, i) => on(el, 'on', i === k));
     },
   });
 })();
