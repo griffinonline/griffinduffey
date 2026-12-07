@@ -283,7 +283,7 @@ window.CV = {
           // check: contract paper was Oratory's; branded MOMENT from 11/2.
           id: 'vitally', title: 'Vitally', sub: 'Project lead', year: 2026, start: '2026-11',
           what: 'site for a new vitally product, brand by studio freight', studio: 'moment', type: 'brand + site sprint',
-          status: 'started: i ran kickoff and the first week before i left', see: 'not public yet',
+          status: 'still ongoing when i left', see: 'not public yet',
           body: ['Website for a new Vitally product, with the brand by Studio Freight. I ran the kickoff, gathered the client\'s positioning and product UI into one place, and set up the stack conversation. I left a week in.'],
           links: [],
         },
@@ -292,7 +292,7 @@ window.CV = {
           // check: confirm how much of NetBird's kickoff Griffin ran.
           id: 'netbird', title: 'NetBird', sub: 'Project lead, research', year: 2026, start: '2026-10', end: '2026-11',
           what: 'brand + site for an open-source networking company', studio: 'moment', type: 'brand + site sprint',
-          status: 'early phase: i set up kickoff and ran the first weeks',
+          status: 'still ongoing when i left',
           body: ['Brand and website sprint, the first run on the 4-week model. I set up the project hub, booked the reviews and gathered inspiration and product UI for the team. I left before the build.'],
           links: [],
         },
@@ -300,14 +300,14 @@ window.CV = {
           // check: stack unknown; I left before the build.
           id: 'emdash', title: 'Emdash', sub: 'Project lead', year: 2026, start: '2026-10', end: '2026-11',
           what: 'the first [MOMENT] brand + site sprint', studio: 'moment', type: 'brand + site sprint',
-          status: 'early phase: i wrote the intake and ran the first weeks',
+          status: 'still ongoing when i left',
           body: ['The first [MOMENT] brand and site sprint. I wrote the client intake it ran on (a long and a short version) and was on it until I left.'],
           links: [],
         },
         {
           // check: default.com (11/23) is Next.js + Sanity, but the only repo is a static preview; can't tell if the MOMENT homepage shipped. Stack left blank.
           // check: status after Sept; oratory-ops still had it active.
-          id: 'default', title: 'Default', sub: 'Project lead', year: 2026, start: '2026-08',
+          id: 'default', title: 'Default', sub: 'Shared project support', year: 2026, start: '2026-08',
           what: 'brand + homepage', studio: 'moment', type: 'brand + site sprint', status: 'handed off',
           body: ['Brand and homepage.'],
           links: [],
