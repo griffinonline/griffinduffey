@@ -818,3 +818,8 @@ body.is-touch .help .k-keys { display: none; }
 
 /* stats removed from the how-i-ran-projects head: title and line take the full width */
 .ops-head { grid-template-columns: 1fr; }
+
+.ops-stage { overflow: hidden; }
+/* keep the slack window inside its canvas whatever its height */
+.sk { grid-template-rows: 40px minmax(0, 1fr); }
+.sk-main, .sk-side, .sk-rail { min-height: 0; overflow: hidden; }
