@@ -228,7 +228,6 @@ window.CV = {
         {
           // Started Oct 2023 per LinkedIn, confirmed by Griffin 12/7.
           id: 'votive-job', title: 'Votive', sub: 'Owner', year: 2023, start: '2023-10', end: 'now',
-          img: '/assets/visuals/votive/wordmark-star.webp',
           body: [
             'A non-alcoholic beverage company in Greenville: chai concentrate and single-origin tea kombucha. 15+ wholesale accounts across the southeast in the first year.',
             'I do all of it: recipes, production, labels, the website, social content, orders and the books.',
