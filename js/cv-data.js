@@ -57,6 +57,8 @@ window.CV = {
   // Links with an empty href stay hidden until set.
   welcome: {
     replayEveryLoad: true, // TESTING: shows on every refresh. Set false before launch (then once per browser).
+    hi: 'hi',
+    linksLabel: 'quick links', // small grey label above the buttons
     text: 'this is my full work index: every project, job and side thing in one sheet.',
     links: [
       ['work deck', '/pm'],

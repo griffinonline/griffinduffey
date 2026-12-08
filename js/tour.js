@@ -20,7 +20,9 @@
         <button class="comment-close" type="button" data-close aria-label="Close">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="1.2"/></svg>
         </button>
-        <p id="welcome-text" style="padding-right:2rem">${esc(w.text)}</p>
+        ${w.hi ? `<p class="welcome-hi">${esc(w.hi)}</p>` : ''}
+        <p id="welcome-text">${esc(w.text)}</p>
+        ${links.length && w.linksLabel ? `<p class="welcome-label">${esc(w.linksLabel)}</p>` : ''}
         ${links.length ? `<p class="welcome-links">${links.map(([l, h]) => `<a href="${esc(h)}"${ext(h)}>${esc(l)}</a>`).join('')}</p>` : ''}
         ${w.featured ? `<p>${rich(w.featured)}</p>` : ''}
         <button class="welcome-go" type="button" data-close>${esc(w.button || 'look around')}</button>
