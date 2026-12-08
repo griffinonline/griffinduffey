@@ -23,6 +23,9 @@
     card.setAttribute('aria-live', 'polite');
     card.setAttribute('aria-label', 'site walkthrough');
     card.addEventListener('click', (e) => {
+      // Clicks inside the card never count as "outside" (next/back redraw the
+      // card, so the clicked button is gone by the time the page sees the click).
+      e.stopPropagation();
       const b = e.target.closest('[data-tour]');
       if (!b) return;
       if (b.dataset.tour === 'next') go(at + 1);
