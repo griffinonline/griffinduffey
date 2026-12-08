@@ -308,7 +308,8 @@ window.CV = {
           id: 'netbird', title: 'NetBird', sub: 'Project lead', year: 2026, start: '2026-10', end: '2026-11',
           what: 'brand + site for an open-source networking company', studio: 'moment', type: 'brand + site sprint',
           status: 'still ongoing when i left',
-          body: ['Brand and website sprint, the first run on the 4-week model. I set up the project hub, booked the reviews and gathered inspiration and product UI for the team. I left before the build.'],
+          factsBrief: true, // popup shows only "MOMENT · brand + site sprint" (12/8)
+          body: ['Contributed to kickoff, onboarding, and first iterations before team restructured.'],
           links: [],
         },
         {
@@ -316,6 +317,7 @@ window.CV = {
           id: 'emdash', title: 'Emdash', sub: 'Project lead', year: 2026, start: '2026-10', end: '2026-11',
           what: 'the first [MOMENT] brand + site sprint', studio: 'moment', type: 'brand + site sprint',
           status: 'still ongoing when i left',
+          factsBrief: true, // same as NetBird (12/8)
           body: ['The first [MOMENT] brand and site sprint. I wrote the client intake it ran on (a long and a short version) and was on it until I left.'],
           links: [],
         },

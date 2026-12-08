@@ -729,7 +729,7 @@
     }
     const links = (item.links || []).map(([l, h]) => `<a href="${esc(h)}"${ext(h)}>${esc(l)}</a>`);
     const facts = item.studio
-      ? `<p class="c-facts">${brandLink(item.studio === 'moment' ? 'MOMENT' : 'Oratory')} · ${esc(item.type)}<br>${esc(item.status)}${item.see ? '<br>' + esc(item.see) : !item.site ? '<br>walkthrough on request' : ''}</p>`
+      ? `<p class="c-facts">${brandLink(item.studio === 'moment' ? 'MOMENT' : 'Oratory')} · ${esc(item.type)}${item.factsBrief ? '' : `<br>${esc(item.status)}${item.see ? '<br>' + esc(item.see) : !item.site ? '<br>walkthrough on request' : ''}`}</p>`
       : '';
     const siteLink = item.site && !(item.links || []).some(([, h]) => h === item.site[1])
       ? `<p class="c-site"><a href="${esc(item.site[1])}"${ext(item.site[1])}>${esc(item.site[0])} ↗</a></p>`
