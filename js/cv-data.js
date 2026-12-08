@@ -166,7 +166,6 @@ window.CV = {
   // Month zoom shows months back to here; older time folds into "earlier".
   monthsFrom: '2024-01',
   nav: [
-    ['guide', '#start'], // reopens the welcome modal (js/tour.js)
     ['email', 'mailto:hey@griffinduffey.com?subject=work'],
     ['print', '#print'],
   ],
@@ -305,7 +304,7 @@ window.CV = {
           id: 'vitally', title: 'Vitally', sub: 'Project lead', year: 2026, start: '2026-11',
           what: 'site for a new vitally product, brand by studio freight', studio: 'moment', type: 'brand + site sprint',
           status: 'still ongoing when i left', see: 'not public yet',
-          body: ['Website for a new Vitally product, with the brand by Studio Freight. I ran the kickoff, gathered the client\'s positioning and product UI into one place, and set up the stack conversation. I left a week in.'],
+          body: ['Website for a new Vitally product, with the brand by Studio Freight. I ran the kickoff, gathered the client\'s positioning and product UI into one place, and set up the stack conversation.'],
           links: [],
         },
         {
