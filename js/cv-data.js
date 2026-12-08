@@ -58,15 +58,14 @@ window.CV = {
   welcome: {
     replayEveryLoad: false, // true = shows on every refresh (for testing); false = once per browser
     hi: "hi, i'm griffin :)",
-    linksLabel: 'quick links', // small grey label above the buttons
-    text: 'this is my full work index: every project, job and side thing in one sheet.',
-    links: [
-      ['work deck', '/pm'],
-      ['resume (pdf)', '/assets/griffin-duffey-resume.pdf'],
+    // One paragraph per line. [text](/path or #tab) becomes a link.
+    body: [
+      'this is my full work index: every project, job and side thing in one sheet.',
+      'for a quick overview of the kind of work i do, see my [work deck](/pm), or grab my [resume](/assets/griffin-duffey-resume.pdf) if you want a simple doc.',
+      'my proudest work is under [featured work](#featured). otherwise, feel free to thumb through and get a feel for my work and interests.',
     ],
-    featured: 'or start with [featured work](#featured) for an overview of what i get into.',
     button: 'cool thanks',
-    seconds: 10, // closes itself after this long (hover pauses it)
+    seconds: 15, // closes itself after this long (hover pauses it); ~55 words to read
   },
   elsewhere: [
     ['email', '@nav'], // reuses the email link from nav above

@@ -825,7 +825,7 @@ body.viewing-media .row.entry:not(.is-open) .t-name a.open { color: transparent;
 .welcome-timer {
   position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
   background: var(--go); transform-origin: left;
-  animation: welcome-timer 10s linear forwards;
+  animation: welcome-timer 15s linear forwards;
 }
 .welcome-card:hover .welcome-timer,
 .welcome-card:focus-within .welcome-timer { animation-play-state: paused; }
