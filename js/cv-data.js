@@ -65,7 +65,7 @@ window.CV = {
       ['resume (pdf)', '/assets/griffin-duffey-resume.pdf'],
     ],
     featured: 'or start with [featured work](#featured) for an overview of what i get into.',
-    button: 'okay thanks griff',
+    button: 'cool thanks',
     seconds: 7, // closes itself after this long (hover pauses it)
   },
   elsewhere: [
