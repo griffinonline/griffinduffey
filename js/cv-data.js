@@ -304,6 +304,7 @@ window.CV = {
           id: 'vitally', title: 'Vitally', sub: 'Project lead', year: 2026, start: '2026-11',
           what: 'site for a new vitally product, brand by studio freight', studio: 'moment', type: 'brand + site sprint',
           status: 'still ongoing when i left', see: 'not public yet',
+          factsBrief: true, // popup shows only "MOMENT · brand + site sprint" (12/8)
           body: ['Website for a new Vitally product, with the brand by Studio Freight. I ran the kickoff, gathered the client\'s positioning and product UI into one place, and set up the stack conversation.'],
           links: [],
         },
