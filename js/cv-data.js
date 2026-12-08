@@ -47,6 +47,21 @@ window.CV = {
     ['rocket', 'alex g', '/assets/cv/albums/alex-g-rocket.jpg'],
     ['all set the bone', 'greg freeman', '/assets/cv/albums/freeman-all-set-the-bone.jpg'],
   ],
+  // First-visit guide card: says this page is the full index and points to
+  // the shorter ways in. Links with an empty href are left out until set.
+  guide: {
+    title: 'start here',
+    body: [
+      'this page is my whole work index: every project, job and side thing, all in one sheet. the whole buffalo.',
+      'looking for something shorter?',
+    ],
+    links: [
+      ['technical project lead work: the pm deck', '/pm'],
+      ['resume', ''],
+      ['design work: the design deck', ''],
+    ],
+    after: 'or click any row to read about it.',
+  },
   elsewhere: [
     ['email', '@nav'], // reuses the email link from nav above
     ['linkedin', 'https://www.linkedin.com/in/griffinduffey/'],
@@ -138,13 +153,14 @@ window.CV = {
     { label: 'design engineer', blurb: 'figma to production: real sites with a cms, forms and deploys.',
       ids: ['allobrain', 'g360', 'handled', 'suppli', 'musubi', 'devinci', 'throw', 'votive-site', 'wescarroll'] },
     { label: 'forward-deployed engineer', blurb: 'sitting with a client, finding the real problem, shipping the fix.',
-      ids: ['tahoe', 'allobrain', 'g360', 'nps-prism', 'votive-back-office', 'handoff-checklist'] },
+      ids: ['tahoe', 'allobrain', 'g360', 'nps-prism', 'votive-back-office'] },
   ],
   note: 'draft',
   now: '2026-11',
   // Month zoom shows months back to here; older time folds into "earlier".
   monthsFrom: '2024-01',
   nav: [
+    ['guide', '#start'], // reopens the first-visit guide card (cv.js openGuide)
     ['email', 'mailto:hey@griffinduffey.com?subject=work'],
     ['print', '#print'],
   ],
@@ -167,10 +183,10 @@ window.CV = {
       // One paragraph, [oratory] / [moment] become links (see cv.js `rich`).
       // check: "in the fall of 2026" (the rebrand) and "march to november
       // 2026" (my dates there) aren't confirmed yet.
-      intro: '[oratory] was a design studio making brands and websites for ai and software companies. in the fall of 2026 it rebranded to [MOMENT], offering the same service: brand + site sprints. i was technical project manager and main point of contact on all of these projects, and routinely worked inside them too, doing design and development.',
+      intro: '[oratory] was a design studio making brands and websites for ai and software companies. in the fall of 2026 it rebranded to [MOMENT], offering the same service: brand + site sprints. i was technical project manager and main point of contact on all of these projects, and routinely worked inside them too, doing design and development. for how i ran them, see [the pm deck](/pm).',
       groups: [
         { section: 'moment + oratory', label: 'client projects', kind: 'client' },
-        { section: 'moment + oratory', label: 'how i ran projects', kind: 'internal' },
+        { section: 'moment + oratory', label: 'internal projects', kind: 'internal' },
       ],
     },
     {
@@ -573,46 +589,8 @@ window.CV = {
           body: ['Marketing site.'],
           links: [],
         },
-        // ---- how i ran projects (kind: internal) ----
-        // 12/7 (Griffin): this group shows how the pm, client success, docs,
-        // qa and handoff work went, with the studio dashboards kept below.
-        // Facts match the resume (career/resume-pm.md); add nothing it doesn't say.
-        {
-          id: 'pm-practice', title: 'Project management', sub: 'Project lead', year: 2026, start: '2026-03', end: '2026-11', kind: 'internal',
-          what: 'fixed sprints, up to 12 projects at a time', studio: 'moment', type: 'how i ran projects', status: 'every project', see: 'examples on request',
-          body: [
-            'Each project ran as a fixed sprint: scoping, kickoff, weekly check-ins, approval gates, launch and handoff. I ran up to 12 at a time.',
-            'The team was a 5-person core plus a rotating bench of contract designers and developers, fully async across time zones. I turned each day\'s decisions into briefs anyone could pick up cold.',
-          ],
-          links: [],
-        },
-        {
-          id: 'client-success', title: 'Client success', sub: 'Client contact', year: 2026, start: '2026-03', end: '2026-11', kind: 'internal',
-          what: 'the client relationship, kickoff to handoff', studio: 'moment', type: 'how i ran projects', status: 'every project', see: 'examples on request',
-          body: ['I owned the client relationship on my projects, working directly with founders, CEOs and marketing teams. When a project outgrew its scope, I worked out a new arrangement with the client.'],
-          links: [],
-        },
-        {
-          id: 'intake', title: 'Project docs', sub: 'Writer', year: 2026, start: '2026-03', end: '2026-11', kind: 'internal',
-          what: 'intake, launch terms and daily briefs', studio: 'moment', type: 'how i ran projects', status: 'internal', see: 'examples on request',
-          body: ['The client intake for [MOMENT] sprints, in a long contract-driven version and a short 17-question one, plus the launch doc that set out delivery terms, and the daily briefs that kept the team in step.'],
-          links: [],
-        },
-        {
-          id: 'qa', title: 'QA', sub: 'Reviewer', year: 2026, start: '2026-03', end: '2026-11', kind: 'internal',
-          what: 'every build checked against the approved design', studio: 'moment', type: 'how i ran projects', status: 'every project', see: 'examples on request',
-          body: ['Before launch, I checked every build against the approved Figma and the design-system rules.'],
-          links: [],
-        },
-        {
-          id: 'handoff-checklist', title: 'Handoff', sub: 'Project lead + writer', year: 2026, start: '2026-03', end: '2026-11', kind: 'internal',
-          what: 'handoff calls, a checklist, clients set up to run their own site', studio: 'moment', type: 'how i ran projects', status: 'every project', see: 'examples on request',
-          body: [
-            'Every client was set up to own and run their site after handoff, including non-technical teams who edit with AI tools. Handoff calls walked them through it.',
-            'The handoff checklist covered the steps before a site goes to the client: accounts, domains, secrets, what still runs on our side, and a check for what a repo transfer leaves connected.',
-          ],
-          links: [],
-        },
+        // ---- internal projects (kind: internal) ----
+        // 12/8 (Griffin): only the two studio tools; the pm practice lives in the pm deck (/pm).
         {
           id: 'oratory-ops', title: 'Studio ops system', sub: 'Developer', year: 2026, start: '2026-09', end: '2026-10', kind: 'internal',
           what: 'measures scope and timelines from repos + slack', studio: 'oratory', type: 'internal tool', status: 'internal (retired)',

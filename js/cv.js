@@ -116,7 +116,7 @@
   const brandLink = (w) => `<a class="ext brand" href="${BRANDS[w.toLowerCase()]}" target="_blank" rel="noopener noreferrer">${esc(w)}</a>`;
   // [name](#tab/item) links to an entry on this page (12/7: point at the projects i built).
   const rich = (s) => esc(s).replace(TOKEN, (_, w) => brandLink(w))
-    .replace(/\[([^\]]+)\]\((#[\w\/-]+|mailto:[^)\s]+)\)/g, (_, t, h) => `<a href="${h}">${t}</a>`);
+    .replace(/\[([^\]]+)\]\((#[\w\/-]+|\/[\w\/-]*|mailto:[^)\s]+)\)/g, (_, t, h) => `<a href="${h}">${t}</a>`);
   // Featured points: [name](https://…) becomes an outside link (11/25).
   const pointHtml = (s) => rich(s).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, (_, t, h) => `<a href="${h}" target="_blank" rel="noopener noreferrer">${t}</a>`);
   const plain = (s) => String(s == null ? '' : s).replace(TOKEN, '$1');
@@ -751,6 +751,27 @@
     if (focus) closeBtn.focus({ preventScroll: true });
   }
 
+  // First-visit guide: the comment card with no row behind it.
+  const GUIDE_KEY = 'cv-guide-seen';
+  function openGuide({ focus = true } = {}) {
+    const g = CV.guide;
+    if (!g) return;
+    if (current >= 0) close();
+    lastFocus = document.activeElement;
+    media.replaceChildren(); media.hidden = true;
+    const links = (g.links || []).filter(([, h]) => h).map(([l, h]) => `<a href="${esc(h)}"${ext(h)}>${esc(l)}</a>`);
+    commentBody.innerHTML = `
+      <h2 id="comment-title">${esc(g.title)}</h2>
+      ${(g.body || []).map((p) => `<p>${rich(p)}</p>`).join('')}
+      ${links.length ? `<p class="c-links c-guide">${links.join('<br>')}</p>` : ''}
+      ${g.after ? `<p class="c-also">${esc(g.after)}</p>` : ''}`;
+    viewer.hidden = false;
+    document.body.classList.add('viewing');
+    document.body.classList.remove('viewing-media');
+    try { localStorage.setItem(GUIDE_KEY, '1'); } catch (e) {}
+    if (focus) closeBtn.focus({ preventScroll: true });
+  }
+
   function close() {
     // Always hide, even if a re-render already reset `current` (tab switches).
     if (current < 0 && viewer.hidden) return;
@@ -773,6 +794,12 @@
   }
 
   function route() {
+    if (location.hash === '#start') {
+      history.replaceState(null, '', hashFor(state.tab || CV.tabs[0].id, null, state.zoom));
+      if (!state.tab) { Object.assign(state, parse()); render(); }
+      openGuide();
+      return;
+    }
     if (location.hash === '#print') {
       history.replaceState(null, '', hashFor(state.tab || CV.tabs[0].id, null, state.zoom));
       window.print();
@@ -796,14 +823,15 @@
   // A click anywhere outside the popup closes it. Rows and links are left
   // alone: a row opens its own entry, a link navigates.
   document.addEventListener('click', (e) => {
-    if (current < 0 || viewer.hidden) return;
+    if (viewer.hidden) return;
     if (e.target.closest('#viewer, .row.entry, a, button')) return;
     closeAndClean();
   });
   document.addEventListener('keydown', (e) => {
+    if (viewer.hidden) return;
+    if (e.key === 'Escape') return closeAndClean();
     if (current < 0) return;
-    if (e.key === 'Escape') closeAndClean();
-    else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); step(1); }
     else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
   });
 
@@ -821,4 +849,8 @@
 
   buildTop();
   route();
+  // First visit to the bare page: show the guide once.
+  let seen = false;
+  try { seen = !!localStorage.getItem(GUIDE_KEY); } catch (e) { seen = true; }
+  if (!seen && !state.item && (!location.hash || location.hash === '#')) openGuide({ focus: false });
 })();
