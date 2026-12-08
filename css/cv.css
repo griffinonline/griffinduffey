@@ -263,6 +263,11 @@ h1 { font-size: inherit; font-weight: normal; }
   .trow.fact > .title { font-size: 0.875rem; padding-top: 0.3rem; padding-bottom: 0.3rem; }
   .top-col.a { flex: 1 1 100%; }
   .top-col.a .trow > .title { border-right-color: transparent; }
+  /* Below the photo, the info rows take the full width instead of keeping an
+     empty photo-width gutter (12/8). The photo spans the name, subtitle and
+     first info row, so only the rows after that drop their gutter. */
+  .top-col.a > .trow.fact ~ .trow.fact > .gutter { display: none; }
+  .top-col.a > .trow.fact ~ .trow.fact > .title { padding-left: 0.75rem; }
   /* listening + reading: small squares with their labels beside them */
   .sc { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 0.6rem; align-items: start; }
   .sc .sq { grid-column: 1; grid-row: 1 / span 2; }
