@@ -179,7 +179,7 @@ h1 { font-size: inherit; font-weight: normal; }
 .top-col.c .trow.sub > .fill { display: none; }
 .top-col.c .trow.sub > .cell.book-call {
   flex: 1 1 auto; height: calc(var(--row) * 1.6); padding: 0 0.75rem; justify-content: center; text-decoration: none;
-  background: var(--go); color: #fff; font-size: 1.25rem; border-right-color: var(--go);
+  background: var(--go); color: #fff; font-size: 0.9375rem; /* same size as the nav links (12/8) */ border-right-color: var(--go);
 }
 .top-col.c .trow.sub > .cell.book-call:hover { background: #155a2e; text-decoration: none; }
 .cell.book-call .ext-mark { color: #cfe8d7; }
@@ -282,7 +282,7 @@ h1 { font-size: inherit; font-weight: normal; }
   .top-col.c .trow.sub > .cell { height: calc(var(--row) * 1.25); }
   .top-col.c .trow.sub > .fill { display: none; }
   .top-col.c .trow.head > .cell.nav { padding: 0 0.3rem; }
-  .top-col.c .trow.sub > .cell.book-call { padding: 0 0.7rem; font-size: 1.0625rem; height: calc(var(--row) * 1.25); }
+  .top-col.c .trow.sub > .cell.book-call { padding: 0 0.7rem; font-size: 0.9375rem; height: calc(var(--row) * 1.25); }
   .cell.bio { order: 4; }
   .bio-inner { flex-direction: column; padding: 0.55rem 0.6rem 0.6rem; gap: 0.45rem; }
   .bio-text { flex: none; }
