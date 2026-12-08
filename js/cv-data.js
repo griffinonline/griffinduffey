@@ -346,6 +346,7 @@ window.CV = {
         },
         {
           id: 'allobrain', title: 'AlloBrain', sub: 'Project lead + main builder', year: 2026, start: '2026-08', end: '2026-09',
+          also: 'copywriting + positioning', // 12/8 (Griffin)
           what: 'site for an ai contact-center platform', studio: 'oratory', type: 'brand + site sprint', status: 'live',
           site: ['allobrain.com', 'https://www.allobrain.com'], featured: true,
           body: [
@@ -356,6 +357,7 @@ window.CV = {
         },
         {
           id: 'g360', title: 'G360 Technologies', sub: 'Project lead + main builder', year: 2026, start: '2026-07', end: '2026-09',
+          also: 'copywriting + positioning', // 12/8 (Griffin)
           what: 'site for an ai security company', studio: 'oratory', type: 'brand + site sprint', status: 'live',
           site: ['g360technologies.com', 'https://www.g360technologies.com'], featured: true,
           body: ['Site for an AI security company (PromptVault, Repo Audit). Wrote their positioning, wireframes and copy for the shift from services to products. Others committed too, but I did most of the development, built from the Figma file, then handed the domain, DNS and services over to the client.'],
@@ -365,6 +367,7 @@ window.CV = {
         {
           // npsprism.com on 11/23 is still the old site (no Next.js), so the Oratory build isn't live yet. Stack from the repo.
           id: 'nps-prism', title: 'NPS Prism (Bain)', sub: 'Project lead + main builder', year: 2026, start: '2026-07', end: '2026-10',
+          also: 'copywriting + positioning', // 12/8 (Griffin)
           what: 'site for bain\'s cx benchmarking product', studio: 'oratory', type: 'brand + site sprint', status: 'launching soon',
           body: [
             'Marketing site for Bain\'s customer-experience benchmarking product. Helped shape its positioning. Only the homepage was designed, so I skinned every interior page from wireframes using the homepage\'s system, plus Sanity, forms and handoff docs. About 158 of roughly 190 commits.',
@@ -378,7 +381,7 @@ window.CV = {
           what: 'site for an ai research assistant', studio: 'oratory', type: 'brand + site sprint', status: 'launching soon',
           body: ['New marketing site for an AI research assistant.'],
           links: [],
-          also: 'design + imagery support',
+          also: 'copywriting + positioning, design + imagery support',
           stack: 'custom · next.js',
         },
         {
