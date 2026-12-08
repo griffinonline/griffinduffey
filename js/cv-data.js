@@ -50,7 +50,7 @@ window.CV = {
   // Quick links: a cell beside book a call. Empty href = hidden until set.
   quickLinks: [
     ['pm deck', '/pm'],
-    ['resume (pdf)', '/assets/griffin-duffey-resume.pdf'],
+    ['resume', '/assets/griffin-duffey-resume.pdf'], // the ↓ says it's a download
     ['design deck', ''],
   ],
   // Welcome note (js/tour.js): bottom-right card on first visit, closes itself.

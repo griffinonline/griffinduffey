@@ -367,7 +367,14 @@
     subRow.append(call);
     // Quick links share the row with book a call (decks, resume). Empty hrefs stay hidden.
     const ql = (CV.quickLinks || []).filter(([, h]) => h);
-    if (ql.length) subRow.append(el('div', 'cell quick', `<span class="quick-label">quick links</span><span class="quick-list">${ql.map(([l, h]) => `<a href="${esc(h)}"${ext(h)}>${esc(l)}</a>`).join('<span class="quick-sep"> · </span>')}</span>`));
+    // Each one is its own cell, like the nav links above but filled white so it stands out.
+    ql.forEach(([l, h]) => {
+      const mark = /\.pdf$/.test(h) ? '↓' : '→';
+      const a = el('a', 'cell quick', `${esc(l)}<span class="quick-mark" aria-hidden="true">${mark}</span>`);
+      a.href = h;
+      if (/^https?:|\.pdf$/.test(h)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      subRow.append(a);
+    });
     // Listening + reading: two plain cells side by side under that.
     const side = el('div', 'cell fill side', `<div class="side-inner">
       <section class="sc sc-listen"><p class="sc-h">top albums&nbsp;<span>this month</span></p>
