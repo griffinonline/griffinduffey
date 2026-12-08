@@ -1,126 +1,76 @@
-// Walkthrough: a few short steps, each outlining one part of the page with a
-// sentence next to it. Steps live in CV.tour (js/cv-data.js). Loaded before
-// cv.js, which calls cvTour.auto() on load and cvTour.start() from #start.
+// Welcome modal: a short note centered over a blurred page, saying this is
+// the full work index and pointing to the shorter ways in. Content lives in
+// CV.welcome (js/cv-data.js). Loaded before cv.js, which calls cvTour.auto()
+// on load and cvTour.start() from the "guide" link (#start).
 (function () {
-  const KEY = 'cv-tour-seen';
-  const phone = () => window.matchMedia('(max-width: 720px)').matches;
-  let ring = null, card = null, steps = [], at = -1, lastFocus = null;
-  const ro = 'ResizeObserver' in window ? new ResizeObserver(() => place()) : null;
-  if (document.fonts) document.fonts.ready.then(() => place());
+  const KEY = 'cv-welcome-seen';
+  let wrap = null, lastFocus = null;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ext = (h) => (/^https?:/.test(h) ? ' target="_blank" rel="noopener noreferrer"' : '');
+  // [text](#tab) → in-page link
+  const rich = (s) => esc(s).replace(/\[([^\]]+)\]\((#[\w\/-]+|\/[\w\/.-]*)\)/g, (_, t, h) => `<a href="${h}">${t}</a>`);
 
-  function stepsNow() {
-    const all = (window.CV && CV.tour && CV.tour.steps) || [];
-    return all.filter((s) => !(phone() && s.phone === false) && document.querySelector(s.target));
-  }
-
-  function build() {
-    ring = document.createElement('div');
-    ring.className = 'tour-ring';
-    ring.setAttribute('aria-hidden', 'true');
-    card = document.createElement('div');
-    card.className = 'tour-card';
-    card.setAttribute('role', 'dialog');
-    card.setAttribute('aria-live', 'polite');
-    card.setAttribute('aria-label', 'site walkthrough');
-    card.addEventListener('click', (e) => {
-      // Clicks inside the card never count as "outside" (next/back redraw the
-      // card, so the clicked button is gone by the time the page sees the click).
-      e.stopPropagation();
-      const b = e.target.closest('[data-tour]');
-      if (!b) return;
-      if (b.dataset.tour === 'next') go(at + 1);
-      else if (b.dataset.tour === 'back') go(at - 1);
-      else end();
+  function build(w) {
+    wrap = document.createElement('div');
+    wrap.className = 'welcome';
+    wrap.hidden = true;
+    const links = (w.links || []).filter(([, h]) => h);
+    wrap.innerHTML = `
+      <div class="welcome-card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="welcome-text">
+        <button class="comment-close" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+        <p id="welcome-text" style="padding-right:2rem">${esc(w.text)}</p>
+        ${links.length ? `<p class="welcome-links">${links.map(([l, h]) => `<a href="${esc(h)}"${ext(h)}>${esc(l)}</a>`).join('')}</p>` : ''}
+        ${w.featured ? `<p>${rich(w.featured)}</p>` : ''}
+        <button class="welcome-go" type="button" data-close>${esc(w.button || 'look around')}</button>
+      </div>`;
+    // Backdrop, the X, the button or any link closes it (links still go where they point).
+    wrap.addEventListener('click', (e) => {
+      if (e.target === wrap || e.target.closest('[data-close], a')) end();
     });
-    document.body.append(ring, card);
-  }
-
-  function place() {
-    if (at < 0) return;
-    const t = document.querySelector(steps[at].target);
-    if (!t) return;
-    const r = t.getBoundingClientRect();
-    const pad = 4;
-    // Keep the outline inside the window (targets often touch the right edge).
-    const vw = document.documentElement.clientWidth;
-    const L = Math.max(2, r.left - pad), R = Math.min(vw - 2, r.right + pad);
-    Object.assign(ring.style, {
-      top: r.top - pad + 'px', left: L + 'px',
-      width: R - L + 'px', height: r.height + pad * 2 + 'px',
-    });
-    const cw = card.offsetWidth, ch = card.offsetHeight, gap = 12, m = 8;
-    const below = r.bottom + pad + gap;
-    const top = below + ch < window.innerHeight - m ? below : Math.max(m, r.top - pad - gap - ch);
-    const left = Math.min(Math.max(m, r.left), window.innerWidth - cw - m);
-    card.style.top = top + 'px';
-    card.style.left = left + 'px';
-  }
-
-  function go(i) {
-    if (i >= steps.length) return end();
-    if (i < 0) return;
-    at = i;
-    const s = steps[i];
-    const t = document.querySelector(s.target);
-    const last = i === steps.length - 1;
-    card.innerHTML = `
-      <p class="tour-text">${s.text}</p>
-      <p class="tour-nav">
-        <span class="tour-count">${i + 1} / ${steps.length}</span>
-        ${last ? '' : '<button type="button" data-tour="skip">skip</button>'}
-        ${i > 0 ? '<button type="button" data-tour="back">back</button>' : ''}
-        <button type="button" data-tour="next" class="tour-next">${last ? 'done' : 'next'}</button>
-      </p>`;
-    if (t) t.scrollIntoView({ block: 'nearest', behavior: 'auto' });
-    // Re-place when the target's box changes (fonts loading shift the header).
-    if (ro) { ro.disconnect(); if (t) ro.observe(t); }
-    const first = ring.hidden !== false || ring.dataset.on !== '1';
-    ring.classList.toggle('no-move', first); // jump to the first target, glide between later ones
-    ring.hidden = false; card.hidden = false; ring.dataset.on = '1';
-    document.body.classList.add('touring');
-    place();
-    const next = card.querySelector('.tour-next');
-    if (next) next.focus({ preventScroll: true });
-  }
-
-  function end() {
-    at = -1;
-    if (ro) ro.disconnect();
-    if (ring) { ring.hidden = true; ring.dataset.on = ''; }
-    if (card) card.hidden = true;
-    document.body.classList.remove('touring');
-    try { localStorage.setItem(KEY, '1'); } catch (e) {}
-    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+    document.body.append(wrap);
   }
 
   function start() {
-    steps = stepsNow();
-    if (!steps.length) return;
-    if (!card) build();
+    const w = window.CV && CV.welcome;
+    if (!w) return;
+    if (!wrap) build(w);
     lastFocus = document.activeElement;
-    go(0);
+    wrap.hidden = false;
+    document.body.classList.add('welcoming');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    // Focus the card itself (no ring drawn on a button nobody chose); Tab moves into it.
+    wrap.querySelector('.welcome-card').focus({ preventScroll: true });
   }
 
-  // On load: every time while CV.tour.replayEveryLoad is on (testing), else once.
+  function end() {
+    if (!wrap || wrap.hidden) return;
+    wrap.hidden = true;
+    document.body.classList.remove('welcoming');
+    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+  }
+
+  // On load: every time while CV.welcome.replayEveryLoad is on (testing), else once.
   function auto() {
-    const t = window.CV && CV.tour;
-    if (!t) return;
+    const w = window.CV && CV.welcome;
+    if (!w) return;
     let seen = false;
     try { seen = !!localStorage.getItem(KEY); } catch (e) { seen = true; }
-    if (t.replayEveryLoad || !seen) requestAnimationFrame(() => requestAnimationFrame(start));
+    if (w.replayEveryLoad || !seen) start();
   }
 
-  window.addEventListener('resize', place);
-  window.addEventListener('scroll', place, true);
   document.addEventListener('keydown', (e) => {
-    if (at < 0) return;
+    if (!wrap || wrap.hidden) return;
     if (e.key === 'Escape') { e.stopPropagation(); end(); }
+    // Keep Tab inside the card.
+    if (e.key === 'Tab') {
+      const f = [...wrap.querySelectorAll('a, button')];
+      const i = f.indexOf(document.activeElement); // -1 when the card itself has focus
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
   }, true);
-  // Clicking the outlined thing itself (a link, a tab) ends the tour and lets the click through.
-  document.addEventListener('click', (e) => {
-    if (at < 0 || e.target.closest('.tour-card')) return;
-    end();
-  });
 
   window.cvTour = { start, auto, end };
 })();

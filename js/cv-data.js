@@ -53,15 +53,17 @@ window.CV = {
     ['resume (pdf)', ''],
     ['design deck', ''],
   ],
-  // Walkthrough (js/tour.js): one sentence per step, pointing at part of the page.
-  // target = a CSS selector; phone: false skips the step on narrow screens.
-  tour: {
-    replayEveryLoad: true, // TESTING: runs on every refresh. Set false before launch (then it shows once per browser).
-    steps: [
-      { target: '.cell.quick', text: 'short on time? the decks and my resume are here.' },
-      { target: 'nav.tabs', text: 'featured work is the short version. each tab is one slice of the work, and everything is the whole index.', phone: false },
-      { target: '.book-call', text: 'want to talk it through? book a call.', phone: false },
+  // Welcome modal (js/tour.js): centered over a blurred page on first visit.
+  // Links with an empty href stay hidden until set.
+  welcome: {
+    replayEveryLoad: true, // TESTING: shows on every refresh. Set false before launch (then once per browser).
+    text: 'this is my full work index: every project, job and side thing in one sheet.',
+    links: [
+      ['work deck', '/pm'],
+      ['resume', ''],
     ],
+    featured: 'or start with [featured work](#featured) for an overview of what i get into.',
+    button: 'look around',
   },
   elsewhere: [
     ['email', '@nav'], // reuses the email link from nav above
@@ -161,7 +163,7 @@ window.CV = {
   // Month zoom shows months back to here; older time folds into "earlier".
   monthsFrom: '2024-01',
   nav: [
-    ['guide', '#start'], // replays the walkthrough (js/tour.js)
+    ['guide', '#start'], // reopens the welcome modal (js/tour.js)
     ['email', 'mailto:hey@griffinduffey.com?subject=work'],
     ['print', '#print'],
   ],
