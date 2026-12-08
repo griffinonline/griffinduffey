@@ -53,11 +53,11 @@ window.CV = {
     ['resume (pdf)', '/assets/griffin-duffey-resume.pdf'],
     ['design deck', ''],
   ],
-  // Welcome modal (js/tour.js): centered over a blurred page on first visit.
+  // Welcome note (js/tour.js): bottom-right card on first visit, closes itself.
   // Links with an empty href stay hidden until set.
   welcome: {
     replayEveryLoad: true, // TESTING: shows on every refresh. Set false before launch (then once per browser).
-    hi: 'hi',
+    hi: "hi, i'm griffin :)",
     linksLabel: 'quick links', // small grey label above the buttons
     text: 'this is my full work index: every project, job and side thing in one sheet.',
     links: [
@@ -65,7 +65,8 @@ window.CV = {
       ['resume (pdf)', '/assets/griffin-duffey-resume.pdf'],
     ],
     featured: 'or start with [featured work](#featured) for an overview of what i get into.',
-    button: 'look around',
+    button: 'okay thanks griff',
+    seconds: 7, // closes itself after this long (hover pauses it)
   },
   elsewhere: [
     ['email', '@nav'], // reuses the email link from nav above
