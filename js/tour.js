@@ -50,8 +50,36 @@
     // Restart the clock each time it opens.
     bar.style.animationName = 'none'; void bar.offsetWidth; bar.style.animationName = '';
     wrap.hidden = false;
+    place();
     try { localStorage.setItem(KEY, '1'); } catch (e) {}
     if (focus) wrap.querySelector('.welcome-card').focus({ preventScroll: true });
+  }
+
+  // Sit just under the quick links (top right of the header), with a small
+  // notch pointing up at them. Placed in page coordinates so it scrolls away
+  // with the header instead of following the reader down the page.
+  function place() {
+    const qs = [...document.querySelectorAll('.cell.quick')];
+    if (!qs.length || !wrap) return;
+    const r = qs[0].parentElement.getBoundingClientRect(); // the book a call + quick links row
+    // Point at the middle of the quick link cells together.
+    const qr = { left: qs[0].getBoundingClientRect().left, right: qs[qs.length - 1].getBoundingClientRect().right };
+    const vw = document.documentElement.clientWidth;
+    const w = wrap.offsetWidth;
+    const right = Math.max(8, vw - r.right + 8);
+    wrap.style.top = r.bottom + window.scrollY + 10 + 'px';
+    wrap.style.right = right + 'px';
+    // Notch under the middle of the quick links, measured from the card's right edge.
+    const notch = Math.min(Math.max(vw - right - (qr.left + qr.right) / 2, 16), w - 16);
+    wrap.style.setProperty('--notch', (w - notch) + 'px');
+  }
+  window.addEventListener('resize', () => { if (wrap && !wrap.hidden) place(); });
+  // Fonts loading can shift the header after it opens; follow it.
+  if (document.fonts) document.fonts.ready.then(() => { if (wrap && !wrap.hidden) place(); });
+  // …and any later header reflow (phone font swaps in after load).
+  if ('ResizeObserver' in window) {
+    const top = document.getElementById('top');
+    if (top) new ResizeObserver(() => { if (wrap && !wrap.hidden) place(); }).observe(top);
   }
 
   function end() {
@@ -67,7 +95,9 @@
     if (!w) return;
     let seen = false;
     try { seen = !!localStorage.getItem(KEY); } catch (e) { seen = true; }
-    if (w.replayEveryLoad || !seen) start();
+    // ?welcome in the address shows it again (for checking it after it's been seen).
+    const force = /[?&]welcome\b/.test(location.search);
+    if (w.replayEveryLoad || force || !seen) start();
   }
 
   document.addEventListener('keydown', (e) => {
