@@ -364,6 +364,9 @@
     call.href = callHref;
     if (CV.bookCall) { call.target = '_blank'; call.rel = 'noopener noreferrer'; }
     subRow.append(call);
+    // Quick links share the row with book a call (decks, resume). Empty hrefs stay hidden.
+    const ql = (CV.quickLinks || []).filter(([, h]) => h);
+    if (ql.length) subRow.append(el('div', 'cell quick', `<span class="quick-label">quick links</span><span class="quick-list">${ql.map(([l, h]) => `<a href="${esc(h)}"${ext(h)}>${esc(l)}</a>`).join('<span class="quick-sep"> · </span>')}</span>`));
     // Listening + reading: two plain cells side by side under that.
     const side = el('div', 'cell fill side', `<div class="side-inner">
       <section class="sc sc-listen"><p class="sc-h">top albums&nbsp;<span>this month</span></p>
@@ -751,27 +754,6 @@
     if (focus) closeBtn.focus({ preventScroll: true });
   }
 
-  // First-visit guide: the comment card with no row behind it.
-  const GUIDE_KEY = 'cv-guide-seen';
-  function openGuide({ focus = true } = {}) {
-    const g = CV.guide;
-    if (!g) return;
-    if (current >= 0) close();
-    lastFocus = document.activeElement;
-    media.replaceChildren(); media.hidden = true;
-    const links = (g.links || []).filter(([, h]) => h).map(([l, h]) => `<a href="${esc(h)}"${ext(h)}>${esc(l)}</a>`);
-    commentBody.innerHTML = `
-      <h2 id="comment-title">${esc(g.title)}</h2>
-      ${(g.body || []).map((p) => `<p>${rich(p)}</p>`).join('')}
-      ${links.length ? `<p class="c-links c-guide">${links.join('<br>')}</p>` : ''}
-      ${g.after ? `<p class="c-also">${esc(g.after)}</p>` : ''}`;
-    viewer.hidden = false;
-    document.body.classList.add('viewing');
-    document.body.classList.remove('viewing-media');
-    try { localStorage.setItem(GUIDE_KEY, '1'); } catch (e) {}
-    if (focus) closeBtn.focus({ preventScroll: true });
-  }
-
   function close() {
     // Always hide, even if a re-render already reset `current` (tab switches).
     if (current < 0 && viewer.hidden) return;
@@ -797,7 +779,8 @@
     if (location.hash === '#start') {
       history.replaceState(null, '', hashFor(state.tab || CV.tabs[0].id, null, state.zoom));
       if (!state.tab) { Object.assign(state, parse()); render(); }
-      openGuide();
+      close();
+      if (window.cvTour) window.cvTour.start();
       return;
     }
     if (location.hash === '#print') {
@@ -849,8 +832,6 @@
 
   buildTop();
   route();
-  // First visit to the bare page: show the guide once.
-  let seen = false;
-  try { seen = !!localStorage.getItem(GUIDE_KEY); } catch (e) { seen = true; }
-  if (!seen && !state.item && (!location.hash || location.hash === '#')) openGuide({ focus: false });
+  // First visit to the bare page: the walkthrough (js/tour.js) decides.
+  if (window.cvTour && !state.item) window.cvTour.auto();
 })();

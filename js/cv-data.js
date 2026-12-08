@@ -47,20 +47,21 @@ window.CV = {
     ['rocket', 'alex g', '/assets/cv/albums/alex-g-rocket.jpg'],
     ['all set the bone', 'greg freeman', '/assets/cv/albums/freeman-all-set-the-bone.jpg'],
   ],
-  // First-visit guide card: says this page is the full index and points to
-  // the shorter ways in. Links with an empty href are left out until set.
-  guide: {
-    title: 'start here',
-    body: [
-      'this page is my whole work index: every project, job and side thing, all in one sheet. the whole buffalo.',
-      'looking for something shorter?',
+  // Quick links: a cell beside book a call. Empty href = hidden until set.
+  quickLinks: [
+    ['pm deck', '/pm'],
+    ['resume (pdf)', ''],
+    ['design deck', ''],
+  ],
+  // Walkthrough (js/tour.js): one sentence per step, pointing at part of the page.
+  // target = a CSS selector; phone: false skips the step on narrow screens.
+  tour: {
+    replayEveryLoad: true, // TESTING: runs on every refresh. Set false before launch (then it shows once per browser).
+    steps: [
+      { target: '.cell.quick', text: 'short on time? the decks and my resume are here.' },
+      { target: 'nav.tabs', text: 'featured work is the short version. each tab is one slice of the work, and everything is the whole index.', phone: false },
+      { target: '.book-call', text: 'want to talk it through? book a call.', phone: false },
     ],
-    links: [
-      ['technical project lead work: the pm deck', '/pm'],
-      ['resume', ''],
-      ['design work: the design deck', ''],
-    ],
-    after: 'or click any row to read about it.',
   },
   elsewhere: [
     ['email', '@nav'], // reuses the email link from nav above
@@ -160,7 +161,7 @@ window.CV = {
   // Month zoom shows months back to here; older time folds into "earlier".
   monthsFrom: '2024-01',
   nav: [
-    ['guide', '#start'], // reopens the first-visit guide card (cv.js openGuide)
+    ['guide', '#start'], // replays the walkthrough (js/tour.js)
     ['email', 'mailto:hey@griffinduffey.com?subject=work'],
     ['print', '#print'],
   ],
