@@ -49,7 +49,7 @@ window.CV = {
   ],
   elsewhere: [
     ['email', '@nav'], // reuses the email link from nav above
-    ['linkedin', 'https://www.linkedin.com/in/griffin-duffey-a5b268186/'],
+    ['linkedin', 'https://www.linkedin.com/in/griffinduffey/'],
     ['x', 'https://x.com/griffinonline'],
     ['are.na', 'https://www.are.na/griffin-duffey'],
   ],
@@ -305,17 +305,26 @@ window.CV = {
         {
           // check: default.com (11/23) is Next.js + Sanity, but the only repo is a static preview; can't tell if the MOMENT homepage shipped. Stack left blank.
           // check: status after Sept; oratory-ops still had it active.
-          id: 'default', title: 'Default', sub: 'Shared project support', year: 2026, start: '2026-08',
-          what: 'brand + homepage', studio: 'moment', type: 'brand + site sprint', status: 'handed off',
-          body: ['Brand and homepage.'],
-          links: [],
+          // Sub-projects alongside the site work, both led by Griffin (12/7–12/8): Default = product imagery, Peec = sales deck design.
+          id: 'default', title: 'Default', sub: 'Project lead', year: 2026, start: '2026-08',
+          what: 'product imagery for the solution pages', studio: 'moment', type: 'design sub-project', status: 'handed off',
+          body: ['Product imagery for Default\'s solution pages: an illustration system for six pages and an MCP page, in light and dark. I ran the project and wrote the briefs for a contract designer.'],
+          site: ['default.com', 'https://www.default.com'],
+          links: [['default.com', 'https://www.default.com']],
+        },
+        {
+          id: 'peec', title: 'Peec', sub: 'Project lead', year: 2026, start: '2026-08',
+          what: 'sales deck design', studio: 'moment', type: 'design sub-project', status: 'handed off',
+          body: ['A sales deck system for Peec\'s account executives, designed in Figma in a two-week sprint with a partner studio. I ran the sprint and tracked 111 review threads across four reviewers.'],
+          site: ['peec.ai', 'https://peec.ai'],
+          links: [['peec.ai', 'https://peec.ai']],
         },
         {
           id: 'allobrain', title: 'AlloBrain', sub: 'Project lead + main builder', year: 2026, start: '2026-08', end: '2026-09',
           what: 'site for an ai contact-center platform', studio: 'oratory', type: 'brand + site sprint', status: 'live',
           site: ['allobrain.com', 'https://www.allobrain.com'], featured: true,
           body: [
-            'Marketing site for an AI contact-center platform. Built the site and its Sanity setup, ran motion prototypes for the review calls, and handed it off so a non-technical owner can keep editing it with AI.',
+            'Marketing site for an AI contact-center platform. Helped shape its positioning, built the site and its Sanity setup, ran motion prototypes for the review calls, and handed it off so a non-technical owner can keep editing it with AI.',
           ],
           links: [['allobrain.com', 'https://www.allobrain.com']],
           stack: 'custom · astro · sanity',
@@ -324,7 +333,7 @@ window.CV = {
           id: 'g360', title: 'G360 Technologies', sub: 'Project lead + main builder', year: 2026, start: '2026-07', end: '2026-09',
           what: 'site for an ai security company', studio: 'oratory', type: 'brand + site sprint', status: 'live',
           site: ['g360technologies.com', 'https://www.g360technologies.com'], featured: true,
-          body: ['Site for an AI security company (PromptVault, Repo Audit). Others committed too, but I did most of the development, built from the Figma file, then handed the domain, DNS and services over to the client.'],
+          body: ['Site for an AI security company (PromptVault, Repo Audit). Wrote their positioning, wireframes and copy for the shift from services to products. Others committed too, but I did most of the development, built from the Figma file, then handed the domain, DNS and services over to the client.'],
           links: [['g360technologies.com', 'https://www.g360technologies.com']],
           stack: 'custom · next.js',
         },
@@ -333,7 +342,7 @@ window.CV = {
           id: 'nps-prism', title: 'NPS Prism (Bain)', sub: 'Project lead + main builder', year: 2026, start: '2026-07', end: '2026-10',
           what: 'site for bain\'s cx benchmarking product', studio: 'oratory', type: 'brand + site sprint', status: 'launching soon',
           body: [
-            'Marketing site for Bain\'s customer-experience benchmarking product. Only the homepage was designed, so I skinned every interior page from wireframes using the homepage\'s system, plus Sanity, forms and handoff docs. About 158 of roughly 190 commits.',
+            'Marketing site for Bain\'s customer-experience benchmarking product. Helped shape its positioning. Only the homepage was designed, so I skinned every interior page from wireframes using the homepage\'s system, plus Sanity, forms and handoff docs. About 158 of roughly 190 commits.',
           ],
           links: [],
           stack: 'custom · next.js · sanity',
@@ -485,7 +494,7 @@ window.CV = {
         {
           // musubilabs.ai sits behind a Vercel bot check; stack from the oratorydesign/musubi-marketing repo.
           // check: musubilabs.ai is inferred from the client's email domain.
-          id: 'musubi', title: 'Musubi', sub: 'Project lead + builder', year: 2026, start: '2026-04',
+          id: 'musubi', title: 'Musubi', sub: 'Project lead, design + dev support', year: 2026, start: '2026-04',
           what: 'marketing site', studio: 'oratory', type: 'brand + site sprint', status: 'live',
           site: ['musubilabs.ai', 'https://www.musubilabs.ai'], featured: true,
           body: ['Marketing site.'],
