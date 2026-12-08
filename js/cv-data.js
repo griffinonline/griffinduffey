@@ -114,7 +114,7 @@ window.CV = {
     },
     {
       id: 'ft-sheaf',
-      kicker: 'my own product · 2026 → now',
+      kicker: '2026 → now',
       title: 'sheaf: a calm front end for working with agents, from anywhere',
       role: 'designer + builder',
       body: [
