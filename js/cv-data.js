@@ -32,7 +32,7 @@ window.CV = {
   subtitle: 'cv: designer, builder, project lead',
   // Bio: one merged cell to the right of the name block. Draft, Griffin to edit.
   bio: [
-    "i design and build websites, tools and the systems behind them, and i'm usually the person on the call with you too. most recently i led projects at [oratory], which became [MOMENT], making sites for ai and software companies: 32 brand and website projects in nine months, from scoping and client calls to launch and handoff, and i often built the sites myself. before that i started votive, a chai company, and built its whole back office.",
+    "i design and build websites, tools and the systems behind them, and i'm usually the person on the call with you too. most recently i led projects at [oratory], which became [MOMENT], making sites for ai and software companies: 32 brand and website projects in nine months.",
     "i studied religion and philosophy at clemson and still read philosophy with friends. i play in bands, help put on local diy shows, and try to show up for my community however i can.",
     "i genuinely like working with people. [let's talk](mailto:hey@griffinduffey.com?subject=hi).",
   ],
