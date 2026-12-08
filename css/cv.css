@@ -150,7 +150,9 @@ h1 { font-size: inherit; font-weight: normal; }
   flex: 0 0 var(--biow); min-width: 0; height: auto; position: relative;
   display: block; white-space: normal; overflow: hidden; padding: 0;
 }
-.bio-inner { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.45rem 0.9rem; }
+/* 12/8: the bio can now set the header's height when it's the tallest
+   column (it's fixed-width, so the photo growing with it can't rewrap it). */
+.bio-inner { position: relative; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.45rem 0.9rem; height: 100%; box-sizing: border-box; }
 .bio-text { font-size: 0.875rem; line-height: 1.38; }
 .bio-text p + p { margin-top: 0.5em; }
 .artifacts {
