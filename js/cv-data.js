@@ -50,7 +50,7 @@ window.CV = {
   // Quick links: a cell beside book a call. Empty href = hidden until set.
   quickLinks: [
     ['pm deck', '/pm'],
-    ['resume (pdf)', ''],
+    ['resume (pdf)', '/assets/griffin-duffey-resume.pdf'],
     ['design deck', ''],
   ],
   // Welcome modal (js/tour.js): centered over a blurred page on first visit.
@@ -62,7 +62,7 @@ window.CV = {
     text: 'this is my full work index: every project, job and side thing in one sheet.',
     links: [
       ['work deck', '/pm'],
-      ['resume', ''],
+      ['resume (pdf)', '/assets/griffin-duffey-resume.pdf'],
     ],
     featured: 'or start with [featured work](#featured) for an overview of what i get into.',
     button: 'look around',

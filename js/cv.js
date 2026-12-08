@@ -32,7 +32,8 @@
     return n;
   };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const ext = (h) => /^https?:/.test(h) ? ' target="_blank" rel="noopener noreferrer"' : '';
+  // Outside links and PDFs open in a new tab.
+  const ext = (h) => (/^https?:|\.pdf$/.test(h) ? ' target="_blank" rel="noopener noreferrer"' : '');
 
   // ---------- Data ----------
   const byId = new Map();

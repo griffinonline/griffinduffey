@@ -6,7 +6,8 @@
   const KEY = 'cv-welcome-seen';
   let wrap = null, lastFocus = null;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const ext = (h) => (/^https?:/.test(h) ? ' target="_blank" rel="noopener noreferrer"' : '');
+  // Outside links and PDFs open in a new tab.
+  const ext = (h) => (/^https?:|\.pdf$/.test(h) ? ' target="_blank" rel="noopener noreferrer"' : '');
   // [text](#tab) → in-page link
   const rich = (s) => esc(s).replace(/\[([^\]]+)\]\((#[\w\/-]+|\/[\w\/.-]*)\)/g, (_, t, h) => `<a href="${h}">${t}</a>`);
 
