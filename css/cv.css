@@ -891,3 +891,15 @@ body.resume-open-body { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .resume-modal { animation: none; } }
 @media print { .resume-modal { display: none !important; } }
+/* Link areas + selectable text over the resume image (js/resume.js) */
+.resume-sheet { position: relative; container-type: inline-size; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); }
+.resume-page .resume-sheet img { box-shadow: none; }
+.resume-link { position: absolute; z-index: 2; border-radius: 2px; }
+.resume-link:hover { background: rgba(0, 0, 238, 0.08); outline: 1px solid rgba(0, 0, 238, 0.35); }
+.resume-link:focus-visible { outline: 2px solid var(--select); outline-offset: 1px; }
+.resume-text { position: absolute; inset: 0; z-index: 1; overflow: hidden; line-height: 1; }
+.resume-text span {
+  position: absolute; white-space: pre; color: transparent; transform-origin: 0 0;
+  font-family: Arial, Helvetica, sans-serif; cursor: text;
+}
+.resume-text span::selection { background: rgba(31, 138, 76, 0.28); color: transparent; }

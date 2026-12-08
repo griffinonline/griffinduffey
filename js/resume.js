@@ -1,12 +1,18 @@
 // Resume viewer: any link to the resume PDF opens it in a modal (a rendered
 // image of the page, so it shows the same on every phone and browser) with a
 // download button for the PDF itself. Cmd/ctrl/shift/middle-click still opens
-// the PDF directly. The image is assets/griffin-duffey-resume.webp, rendered
-// from the PDF; re-render it whenever the PDF changes.
+// the PDF directly.
+// On top of the image: the PDF's own links as clickable areas (everywhere),
+// and on desktop an invisible text layer so the text can be selected, copied
+// and found with Cmd+F, like the PDF. Both come from
+// assets/griffin-duffey-resume.json, pulled out of the PDF along with the
+// .webp image; regenerate all three together whenever the PDF changes.
 (function () {
   const PDF = '/assets/griffin-duffey-resume.pdf';
   const IMG = '/assets/griffin-duffey-resume.webp';
   const FILE = 'Griffin-Duffey-Resume.pdf';
+  const MAP = '/assets/griffin-duffey-resume.json';
+  const desktop = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   let wrap = null, lastFocus = null;
 
   function build() {
@@ -24,14 +30,63 @@
           </button>
         </div>
         <div class="resume-page">
-          <img src="${IMG}" width="1530" height="1980" alt="Griffin Duffey's resume. Download the PDF for the text version.">
+          <div class="resume-sheet">
+            <img src="${IMG}" width="1530" height="1980" alt="Griffin Duffey's resume. Download the PDF for the text version.">
+          </div>
         </div>
       </div>`;
     wrap.addEventListener('click', (e) => {
       if (e.target === wrap || e.target.closest('[data-close]')) close();
     });
     document.body.append(wrap);
+    layers();
   }
+
+  // Links (everywhere) + selectable text (desktop) over the page image.
+  function layers() {
+    fetch(MAP).then((r) => (r.ok ? r.json() : null)).then((m) => {
+      if (!m) return;
+      const sheet = wrap.querySelector('.resume-sheet');
+      const pct = (n) => n + '%';
+      if (desktop() && m.text) {
+        const tl = document.createElement('div');
+        tl.className = 'resume-text';
+        m.text.forEach((t) => {
+          const sp = document.createElement('span');
+          sp.textContent = t.s;
+          sp.dataset.w = t.w;
+          Object.assign(sp.style, { left: pct(t.l), top: pct(t.t), fontSize: t.fs + 'cqw' });
+          tl.append(sp, ' '); // a space between pieces, so copied text doesn't run together
+        });
+        sheet.append(tl);
+        wrap.querySelector('img').alt = '';
+        fitText();
+      }
+      (m.links || []).forEach((k) => {
+        const a = document.createElement('a');
+        a.className = 'resume-link';
+        a.href = k.url;
+        if (/^https?:/.test(k.url)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+        a.setAttribute('aria-label', k.url.replace(/^mailto:|^https?:\/\/(www\.)?/g, '').replace(/\/$/, ''));
+        Object.assign(a.style, { left: pct(k.l), top: pct(k.t), width: pct(k.w), height: pct(k.h) });
+        sheet.append(a);
+      });
+    }).catch(() => {});
+  }
+
+  // Stretch each text span to the width its words take in the PDF, so a
+  // selection lines up with the words in the image.
+  function fitText() {
+    const sheet = wrap && wrap.querySelector('.resume-sheet');
+    if (!sheet || wrap.hidden) return;
+    const W = sheet.clientWidth;
+    sheet.querySelectorAll('.resume-text span').forEach((sp) => {
+      sp.style.transform = '';
+      const natural = sp.offsetWidth;
+      if (natural) sp.style.transform = `scaleX(${(parseFloat(sp.dataset.w) / 100 * W) / natural})`;
+    });
+  }
+  window.addEventListener('resize', () => { if (wrap && !wrap.hidden) fitText(); });
 
   function open() {
     if (!wrap) build();
@@ -39,6 +94,7 @@
     wrap.hidden = false;
     wrap.querySelector('.resume-page').scrollTop = 0;
     document.body.classList.add('resume-open-body');
+    requestAnimationFrame(fitText);
     wrap.querySelector('.resume-card').focus({ preventScroll: true });
   }
 
