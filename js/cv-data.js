@@ -175,9 +175,11 @@ window.CV = {
     },
     {
       id: 'votive', label: 'votive',
+      // One paragraph, [votive] becomes a link (see cv.js `rich`).
+      intro: '[votive] is a non-alcoholic beverage company i started in greenville, sc in 2023: chai concentrate and single-origin tea kombucha, sold to 15+ cafes and shops across the southeast. i run all of it: recipes, production, labels and merch, the website, and the back office that lets one person run the whole thing.',
       groups: [
-        { section: 'work', ids: ['votive-job'] },
-        { section: 'votive' },
+        { section: 'work', label: 'the company', ids: ['votive-job'] },
+        { section: 'votive', label: 'what i made' },
       ],
     },
     {
@@ -226,7 +228,7 @@ window.CV = {
         {
           // Started Oct 2023 per LinkedIn, confirmed by Griffin 12/7.
           id: 'votive-job', title: 'Votive', sub: 'Owner', year: 2023, start: '2023-10', end: 'now',
-          img: '/assets/cv/votive-chai.jpg',
+          img: '/assets/visuals/votive/wordmark-star.webp',
           body: [
             'A non-alcoholic beverage company in Greenville: chai concentrate and single-origin tea kombucha. 15+ wholesale accounts across the southeast in the first year.',
             'I do all of it: recipes, production, labels, the website, social content, orders and the books.',
@@ -744,23 +746,23 @@ window.CV = {
           links: [],
         },
         {
-          id: 'votive-merch', title: 'Hats & hoodie', sub: 'Product designer', year: 2024, years: '2024–2025',
+          id: 'votive-merch', title: 'Hats & hoodie', img: '/assets/visuals/votive/hat-spin.webp', sub: 'Product designer', year: 2024, years: '2024–2025',
           body: ['Embroidered patches on 6-panel hats (v2 and camo) and a black hoodie. Camo hat and hoodie sold out.'],
           links: [],
         },
         {
-          id: 'kombucha-750', title: '750ml kombucha', sub: 'Product designer', year: 2024, years: '2024',
+          id: 'kombucha-750', title: '750ml kombucha', img: '/assets/visuals/votive/label-white-peony.webp', sub: 'Product designer', year: 2024, years: '2024',
           body: ['NA wine-style single-origin tea kombucha with rotating teas. Front and back labels. Online, on draft around Greenville and at Swamp Rabbit Cafe.'],
           links: [],
         },
         {
           id: 'votive-chai', title: 'Chai concentrate', sub: 'Product designer', year: 2024, years: '2024',
-          img: '/assets/cv/votive-chai.jpg',
+          img: '/assets/visuals/votive/jug-spin.webp',
           body: ['Recipe, label and a 3D scan of the jug. Served at 15 cafes across the southeast. All labels designed within SC Department of Agriculture requirements.'],
           links: [],
         },
         {
-          id: 'votive-site', title: 'drinkvotive.com', sub: 'Designer & developer', year: 2024, years: '2024',
+          id: 'votive-site', title: 'drinkvotive.com', img: '/assets/visuals/votive/nav-logo.webp', sub: 'Designer & developer', year: 2024, years: '2024',
           body: ['Where my web work started. I didn\'t want a templated site, so I learned to make my own. Brutalist and functional: GIFs of 3D product scans, marquees, bold color.'],
           site: ['drinkvotive.com', 'https://www.drinkvotive.com/'],
           links: [['drinkvotive.com', 'https://www.drinkvotive.com/']],

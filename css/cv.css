@@ -636,7 +636,9 @@ h1 { font-size: inherit; font-weight: normal; }
   cursor: zoom-out;
   animation: cv-in 140ms ease-out;
 }
-.viewer-media > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Contain, not cover: the images are small product shots and labels, so
+   they sit whole on the grey with room around them instead of blowing up. */
+.viewer-media > img { width: 100%; height: 100%; object-fit: contain; padding: clamp(1.5rem, 6%, 4rem); box-sizing: border-box; display: block; }
 
 .comment {
   position: fixed;

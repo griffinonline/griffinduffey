@@ -111,8 +111,8 @@
 
   // Inline brand links: [oratory] / [moment] tokens in the data, keeping
   // whatever case the data wrote them in (the sheet lowercases it all).
-  const BRANDS = { oratory: 'https://oratory.co', moment: 'https://moment.so' };
-  const TOKEN = /\[(oratory|moment)\]/gi;
+  const BRANDS = { oratory: 'https://oratory.co', moment: 'https://moment.so', votive: 'https://www.drinkvotive.com' };
+  const TOKEN = /\[(oratory|moment|votive)\]/gi;
   const brandLink = (w) => `<a class="ext brand" href="${BRANDS[w.toLowerCase()]}" target="_blank" rel="noopener noreferrer">${esc(w)}</a>`;
   // [name](#tab/item) links to an entry on this page (12/7: point at the projects i built).
   const rich = (s) => esc(s).replace(TOKEN, (_, w) => brandLink(w))
