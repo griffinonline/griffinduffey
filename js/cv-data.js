@@ -34,7 +34,7 @@ window.CV = {
   bio: [
     "i design and build websites, tools and the systems behind them, and i'm usually the person on the call with you too. most recently i led projects at [oratory], which became [MOMENT], making sites for ai and software companies: 32 brand and website projects in nine months.",
     "i studied religion and philosophy at clemson and still read philosophy with friends. i play in bands, help put on local diy shows, and try to show up for my community however i can.",
-    "i genuinely like working with people. [let's talk](mailto:hey@griffinduffey.com?subject=hi).",
+    "i'm a __committed lifelong learner__ and i genuinely like working with people. [let's talk](mailto:hey@griffinduffey.com?subject=hi).",
   ],
   // Right-hand header column: what i'm reading (static, update by hand; the
   // Goodreads feed is dead) + top albums (static too: Last.fm's API went

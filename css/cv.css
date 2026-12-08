@@ -903,3 +903,6 @@ body.resume-open-body { overflow: hidden; }
   font-family: Arial, Helvetica, sans-serif; cursor: text;
 }
 .resume-text span::selection { background: rgba(31, 138, 76, 0.28); color: transparent; }
+
+/* Underlined phrase in copy: __text__ in the data (js/cv.js rich) */
+.ul { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
