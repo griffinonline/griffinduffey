@@ -56,7 +56,7 @@ window.CV = {
   // Welcome note (js/tour.js): bottom-right card on first visit, closes itself.
   // Links with an empty href stay hidden until set.
   welcome: {
-    replayEveryLoad: true, // TESTING: shows on every refresh. Set false before launch (then once per browser).
+    replayEveryLoad: false, // true = shows on every refresh (for testing); false = once per browser
     hi: "hi, i'm griffin :)",
     linksLabel: 'quick links', // small grey label above the buttons
     text: 'this is my full work index: every project, job and side thing in one sheet.',
@@ -66,7 +66,7 @@ window.CV = {
     ],
     featured: 'or start with [featured work](#featured) for an overview of what i get into.',
     button: 'cool thanks',
-    seconds: 7, // closes itself after this long (hover pauses it)
+    seconds: 10, // closes itself after this long (hover pauses it)
   },
   elsewhere: [
     ['email', '@nav'], // reuses the email link from nav above
