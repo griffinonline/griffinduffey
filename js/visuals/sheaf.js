@@ -283,7 +283,12 @@ window.CVVisuals = window.CVVisuals || {};
         const ph = Math.min(H - pad * 2, 530);
         const pw = Math.round(ph * 0.49);
         phoneEl.hidden = !showPhone;
-        const winW = W - pad * 2 - (showPhone ? pw + pad : 0);
+        // 12/11: cap the window at a real app-window shape (~1.7:1). On wide, short stages
+        // (the homepage) a full-width window read squat; the window + phone center instead.
+        const maxW = Math.round((H - pad * 2) * 1.7);
+        const winW = Math.min(maxW, W - pad * 2 - (showPhone ? pw + pad : 0));
+        win.style.flex = winW < W - pad * 2 - (showPhone ? pw + pad : 0) ? `0 0 ${winW}px` : '';
+        desk.style.justifyContent = win.style.flex ? 'center' : '';
         win.classList.toggle('no-term', winW < 820);
         win.classList.toggle('roomy', winW >= 1000);
         win.classList.toggle('no-side', winW < 660);
