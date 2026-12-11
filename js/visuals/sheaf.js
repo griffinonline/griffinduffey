@@ -84,7 +84,7 @@ window.CVVisuals = window.CVVisuals || {};
     reload: '<svg viewBox="0 0 16 16"><path d="M12.5 8a4.5 4.5 0 1 1-1.4-3.3M12.5 3v2.5H10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     close: '<svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
     check: '<svg viewBox="0 0 18 18"><rect x="2.75" y="2.75" width="12.5" height="12.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m6 9.2 2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    gear: '<svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 1.9v2M9 14.1v2M1.9 9h2M14.1 9h2M4 4l1.4 1.4M12.6 12.6 14 14M4 14l1.4-1.4M12.6 5.4 14 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    gear: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.4"/><path d="M10 2.8l1.2 1.9 2.2-.5.5 2.2 1.9 1.2-1 2 1 2-1.9 1.2-.5 2.2-2.2-.5L10 17.2l-1.2-1.9-2.2.5-.5-2.2-1.9-1.2 1-2-1-2 1.9-1.2.5-2.2 2.2.5z"/></svg>',
   };
 
   const AREAS = [
@@ -140,14 +140,18 @@ window.CVVisuals = window.CVVisuals || {};
     </div>`;
   }
 
+  // 12/11: the app's slim sidebar (matches sheaf.to): Settings + hide-sidebar icons,
+  // Everything and Tasks rows, "Areas · See idle", one-line Areas (name + time),
+  // the open Area a dark card. Quick asks are gone from the app.
   function sidebarHTML() {
     return `<aside class="vs-side">
-      <div class="vs-brand"><span class="vs-word">${I.mark}<b>Sheaf</b></span><span class="vs-grow"></span><span class="vs-ib">${I.check}</span><span class="vs-ib">${I.gear}</span></div>
+      <div class="vs-brand"><span class="vs-word">${I.mark}<b>Sheaf</b></span><span class="vs-grow"></span><span class="vs-ib">${I.gear}</span><span class="vs-ib">${I.side}</span></div>
       <div class="vs-shead"><span class="vs-search">Search chats</span><span class="vs-newbtn">${I.plus12}New</span></div>
-      <div class="vs-group">Areas</div>
-      ${AREAS.map((a) => `<div class="vs-card${a.active ? ' active' : ''}"${a.line ? ` data-line="${a.line}"` : ''}><div class="vs-ctop"><b>${esc(a.n)}</b></div><div class="vs-cbot"><span>${esc(a.l)}</span><i>${esc(a.t)}</i></div></div>`).join('')}
+      <div class="vs-every"><b>Everything</b><span class="vs-every-n"></span></div>
+      <div class="vs-tasks">Tasks</div>
+      <div class="vs-group vs-areas-head"><span>Areas</span><span>See idle</span></div>
+      ${AREAS.map((a) => `<div class="vs-card${a.active ? ' active' : ''}"${a.line ? ` data-line="${a.line}"` : ''}><div class="vs-ctop"><b>${esc(a.n)}</b><i>${esc(a.t)}</i></div></div>`).join('')}
       <div class="vs-newarea">${I.plus12}<span>New area</span></div>
-      <div class="vs-group vs-qa"><span>Quick asks</span><span>2</span></div>
     </aside>`;
   }
 
@@ -197,6 +201,8 @@ window.CVVisuals = window.CVVisuals || {};
     const phoneEl = root.querySelector('.vs-phone');
     const screenIn = root.querySelector('.vs-screen-in');
     const card = root.querySelector('.vs-card.active');
+    const every = root.querySelector('.vs-every');
+    const everyN = root.querySelector('.vs-every-n');
     const tcmd = root.querySelector('.vs-tcmd-t');
     const tcur = root.querySelector('.vs-tcmd .vs-tcur');
     const tout = [...root.querySelectorAll('.vs-tout .vs-tl')];
@@ -362,6 +368,8 @@ window.CVVisuals = window.CVVisuals || {};
         }
       }
       cls(card, 'working', running);
+      cls(every, 'working', running);
+      txt(everyN, running ? '1 working' : '');
       cls(root, 'push-in', mode === 'desk' && tt >= T.toast + 0.3 && tt < T.toastOut);
 
       // Terminal
